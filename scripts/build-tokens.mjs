@@ -148,6 +148,9 @@ ${decl(theme)}
 `;
 writeFileSync(join(root, "src/styles/theme.css"), `/* GENERATED. Tailwind v4 theme mapping. */\n${themeInline}\n${sharedCss}`);
 
+const resolve = (obj, scheme) =>
+  Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, v.replace(/^var\(--([\w-]+)\)$/, (_, n) => scheme[n])]))
+
 // ---- 2. registry theme item ----------------------------------------------------
 const reg = JSON.parse(readFileSync(join(root, "registry.json"), "utf8"));
 const themeItem = {
@@ -156,10 +159,11 @@ const themeItem = {
   title: "Theme (tokens, fonts, focus ring)",
   description: "All colour, font, radius, size and focus tokens for light and dark mode. Install this first.",
   dependencies: ["tw-animate-css"],
+  // Registry gets literal values for aliases: shadcn only maps values it recognises as colours.
   cssVars: {
     theme: theme,
-    light: { ...light, ...pops, ...aliases },
-    dark: { ...dark },
+    light: { ...light, ...pops, ...resolve(aliases, light) },
+    dark: { ...dark, ...resolve(aliases, dark) },
   },
   css: {
     "@utility focus-ring": {

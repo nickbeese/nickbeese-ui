@@ -23,7 +23,7 @@
   --disabled-foreground: #6E6964;
   --focus-inner: #FFFFFF;
   --focus-outer: #111010;
-  --focus-halo: transparent;
+  --focus-halo: rgba(0,0,0,0);
   --overlay: rgba(17,16,16,.55);
   --pop-lime: #C5F035;
   --pop-lime-foreground: #111010;
