@@ -1,0 +1,17 @@
+/* Entry stylesheet for the demo app. New apps get the same thing via `shadcn add …/theme.json`. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap");
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./tokens.css";
+@import "./theme.css";
+
+/* `dark:` classes follow class="dark" on <html>, or the OS setting unless class="light". */
+@custom-variant dark {
+  &:where(.dark, .dark *) { @slot; }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not(.light), :root:not(.light) *) { @slot; }
+  }
+}
+
+@source "../../registry";
+@source "../../demo";

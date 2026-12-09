@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sonner",
+  "title": "Sonner",
+  "description": "Toast notifications (call toast() from 'sonner').",
+  "dependencies": [
+    "sonner",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/sonner.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Toaster as Sonner, type ToasterProps } from \"sonner\"\nimport { CircleAlert, CircleCheck, Info, LoaderCircle, TriangleAlert } from \"lucide-react\"\n\n/**\n * Toasts. Put <Toaster /> once near the root, then call `toast(\"Saved\")` from \"sonner\".\n * Toasts disappear, so never put the only copy of important info (or an error that\n * needs action) in one. Use <Alert> for that.\n */\nfunction Toaster({ theme = \"system\", ...props }: ToasterProps) {\n  return (\n    <Sonner\n      theme={theme}\n      className=\"toaster group\"\n      duration={6000}\n      icons={{\n        success: <CircleCheck className=\"size-5\" aria-hidden />,\n        info: <Info className=\"size-5\" aria-hidden />,\n        warning: <TriangleAlert className=\"size-5\" aria-hidden />,\n        error: <CircleAlert className=\"size-5\" aria-hidden />,\n        loading: <LoaderCircle className=\"size-5 animate-spin\" aria-hidden />,\n      }}\n      style={\n        {\n          \"--normal-bg\": \"var(--surface)\",\n          \"--normal-text\": \"var(--foreground)\",\n          \"--normal-border\": \"var(--foreground)\",\n          \"--border-radius\": \"var(--radius-md)\",\n        } as React.CSSProperties\n      }\n      toastOptions={{\n        classNames: {\n          toast: \"!border-2 !font-body !text-base !gap-3 !p-4\",\n          title: \"!font-semibold\",\n          description: \"!text-muted-foreground\",\n          error: \"!text-danger\",\n          actionButton: \"!bg-primary !text-primary-foreground !rounded-sm !min-h-9 !px-3 !font-medium\",\n          cancelButton: \"!bg-surface-2 !text-foreground !rounded-sm !min-h-9 !px-3\",\n        },\n      }}\n      {...props}\n    />\n  )\n}\n\nexport { Toaster }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

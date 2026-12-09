@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "title": "Badge",
+  "description": "Tags in outline, solid and loud colours.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/badge.tsx",
+      "content": "import * as React from \"react\"\nimport { Slot } from \"radix-ui\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst badgeVariants = cva(\n  \"inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm border-[1.5px] px-2.5 py-0.5 text-[13px] font-semibold leading-5 [&>svg]:size-3.5 [&>svg]:pointer-events-none\",\n  {\n    variants: {\n      variant: {\n        /** Outlined, inherits ink. The default tag. */\n        default: \"border-current text-foreground\",\n        solid: \"border-transparent bg-primary text-primary-foreground\",\n        brand: \"border-transparent bg-brand text-brand-foreground\",\n        danger: \"border-current text-danger\",\n        lime: \"border-transparent bg-pop-lime text-pop-lime-foreground\",\n        yellow: \"border-transparent bg-pop-yellow text-pop-yellow-foreground\",\n        orange: \"border-transparent bg-pop-orange text-pop-orange-foreground\",\n        blue: \"border-transparent bg-pop-blue text-pop-blue-foreground\",\n      },\n    },\n    defaultVariants: { variant: \"default\" },\n  }\n)\n\nfunction Badge({\n  className,\n  variant,\n  asChild = false,\n  ...props\n}: React.ComponentProps<\"span\"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {\n  const Comp = asChild ? Slot.Root : \"span\"\n  return <Comp data-slot=\"badge\" className={cn(badgeVariants({ variant }), className)} {...props} />\n}\n\nexport { Badge, badgeVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

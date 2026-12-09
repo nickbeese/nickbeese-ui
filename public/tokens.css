@@ -1,0 +1,179 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap");
+/* GENERATED from tokens/tokens.json by scripts/build-tokens.mjs. Do not edit by hand. */
+
+:root {
+  color-scheme: light;
+  --background: #FBFAF8;
+  --foreground: #111010;
+  --muted-foreground: #4A4642;
+  --surface: #FFFFFF;
+  --surface-2: #F2EFEB;
+  --border: #E3DED8;
+  --border-strong: #76716C;
+  --primary: #111010;
+  --primary-hover: #34302D;
+  --primary-foreground: #FFFFFF;
+  --brand: #00DCC8;
+  --brand-hover: #00C4B2;
+  --brand-foreground: #111010;
+  --brand-text: #00665D;
+  --danger: #B3261E;
+  --danger-foreground: #FFFFFF;
+  --disabled: #E6E2DD;
+  --disabled-foreground: #6E6964;
+  --focus-inner: #FFFFFF;
+  --focus-outer: #111010;
+  --focus-halo: transparent;
+  --overlay: rgba(17,16,16,.55);
+  --pop-lime: #C5F035;
+  --pop-lime-foreground: #111010;
+  --pop-yellow: #F4FF1A;
+  --pop-yellow-foreground: #111010;
+  --pop-orange: #FF6A13;
+  --pop-orange-foreground: #111010;
+  --pop-blue: #1F3BFF;
+  --pop-blue-foreground: #FFFFFF;
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface-2);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--danger);
+  --destructive-foreground: var(--danger-foreground);
+  --input: var(--border-strong);
+  --ring: var(--focus-outer);
+  --font-display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-label: Archivo, "Arial Black", sans-serif;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+  --text-small: 14px;
+  --text-small--line-height: 1.5;
+  --text-body: 16px;
+  --text-body--line-height: 1.55;
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.6;
+  --text-h3: 20px;
+  --text-h3--line-height: 1.2;
+  --text-h2: 28px;
+  --text-h2--line-height: 1.1;
+  --text-h1: 40px;
+  --text-h1--line-height: 1.05;
+  --text-display: 64px;
+  --text-display--line-height: 0.95;
+  --text-display-lg: 96px;
+  --text-display-lg--line-height: 0.92;
+  --spacing-control-sm: 44px;
+  --spacing-control: 56px;
+  --spacing-control-lg: 68px;
+  --spacing-input: 52px;
+  --spacing-focus-ring: 3px;
+  --ease-ds: cubic-bezier(.2,.7,.2,1);
+  --duration-fast: 150ms;
+}
+
+/* Dark mode: add class="dark" to <html>, or let the OS decide (unless class="light"). */
+.dark {
+  color-scheme: dark;
+  --background: #0E0D0D;
+  --foreground: #F4F1EC;
+  --muted-foreground: #B4AEA7;
+  --surface: #181716;
+  --surface-2: #221F1E;
+  --border: #2E2B29;
+  --border-strong: #8A847E;
+  --primary: #F4F1EC;
+  --primary-hover: #FFFFFF;
+  --primary-foreground: #0E0D0D;
+  --brand: #00DCC8;
+  --brand-hover: #4DEBDA;
+  --brand-foreground: #0E0D0D;
+  --brand-text: #2EE0CF;
+  --danger: #FF8A7E;
+  --danger-foreground: #0E0D0D;
+  --disabled: #2A2726;
+  --disabled-foreground: #9A948E;
+  --focus-inner: #0E0D0D;
+  --focus-outer: #FFFFFF;
+  --focus-halo: #FFFFFF;
+  --overlay: rgba(0,0,0,.7);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: #0E0D0D;
+    --foreground: #F4F1EC;
+    --muted-foreground: #B4AEA7;
+    --surface: #181716;
+    --surface-2: #221F1E;
+    --border: #2E2B29;
+    --border-strong: #8A847E;
+    --primary: #F4F1EC;
+    --primary-hover: #FFFFFF;
+    --primary-foreground: #0E0D0D;
+    --brand: #00DCC8;
+    --brand-hover: #4DEBDA;
+    --brand-foreground: #0E0D0D;
+    --brand-text: #2EE0CF;
+    --danger: #FF8A7E;
+    --danger-foreground: #0E0D0D;
+    --disabled: #2A2726;
+    --disabled-foreground: #9A948E;
+    --focus-inner: #0E0D0D;
+    --focus-outer: #FFFFFF;
+    --focus-halo: #FFFFFF;
+    --overlay: rgba(0,0,0,.7);
+  }
+}
+
+/* Two-tone focus ring: 3px inner + 3px outer. Never pink. */
+.focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer);
+}
+/* For bright fills (aqua, yellow, lime, orange): black ring hugging the fill,
+   white halo outside in dark mode only. Keeps white away from yellow. */
+.focus-ring-bright {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px #111010, 0 0 0 6px var(--focus-halo);
+}
+.font-label-caps {
+  font-family: var(--font-label);
+  font-stretch: 125%;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+
+  * { border-color: var(--border); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+  a { color: var(--brand-text); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid transparent; }
+  a:focus-visible { box-shadow: 0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer); border-radius: 4px; }
+  ::selection { background: var(--brand); color: var(--brand-foreground); }
+  @media (forced-colors: active) {
+    :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }

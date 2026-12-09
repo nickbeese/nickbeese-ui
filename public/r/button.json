@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "title": "Button",
+  "description": "Ink, aqua, outline, ghost, danger and loud colour buttons. 44/56/68px.",
+  "dependencies": [
+    "radix-ui",
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/button.tsx",
+      "content": "import * as React from \"react\"\nimport { Slot } from \"radix-ui\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst buttonVariants = cva(\n  [\n    \"inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-md border-2 border-transparent\",\n    \"font-display font-medium leading-none tracking-normal no-underline\",\n    \"transition-[background-color,color,box-shadow,transform] duration-fast ease-ds active:scale-[.97] motion-reduce:active:scale-100\",\n    \"outline-none focus-visible:focus-ring\",\n    \"disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-foreground disabled:border-transparent disabled:no-underline\",\n    \"[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5\",\n  ],\n  {\n    variants: {\n      variant: {\n        /** Ink fill. The default, main action. */\n        default: \"bg-primary text-primary-foreground hover:bg-primary-hover\",\n        /** Aqua fill, dark label. The brand moment: use once per view. */\n        brand: \"bg-brand text-brand-foreground hover:bg-brand-hover focus-visible:focus-ring-bright\",\n        outline: \"border-foreground bg-transparent text-foreground hover:bg-surface-2\",\n        ghost:\n          \"bg-transparent px-4.5 text-foreground underline decoration-2 underline-offset-[5px] hover:bg-surface-2\",\n        /** Destructive actions only. */\n        danger: \"bg-danger text-danger-foreground hover:brightness-95\",\n        /** Loud colours for bands and marketing moments. */\n        lime: \"bg-pop-lime text-pop-lime-foreground hover:brightness-95 focus-visible:focus-ring-bright\",\n        yellow: \"bg-pop-yellow text-pop-yellow-foreground hover:brightness-95 focus-visible:focus-ring-bright\",\n        orange: \"bg-pop-orange text-pop-orange-foreground hover:brightness-95 focus-visible:focus-ring-bright\",\n        blue: \"bg-pop-blue text-pop-blue-foreground hover:brightness-95\",\n      },\n      size: {\n        sm: \"min-h-control-sm px-5.5 text-base\",\n        default: \"min-h-control px-7.5 text-[18px]\",\n        lg: \"min-h-control-lg px-9.5 text-xl [&_svg:not([class*='size-'])]:size-6\",\n        icon: \"size-13 p-0\",\n        \"icon-sm\": \"size-control-sm p-0\",\n      },\n    },\n    defaultVariants: { variant: \"default\", size: \"default\" },\n  }\n)\n\nexport interface ButtonProps\n  extends React.ComponentProps<\"button\">,\n    VariantProps<typeof buttonVariants> {\n  /** Render the child element (e.g. a link) with button styles. */\n  asChild?: boolean\n}\n\n/**\n * Icon-only buttons MUST get an `aria-label`.\n */\nfunction Button({ className, variant, size, asChild = false, ...props }: ButtonProps) {\n  const Comp = asChild ? Slot.Root : \"button\"\n  return (\n    <Comp\n      data-slot=\"button\"\n      className={cn(buttonVariants({ variant, size, className }))}\n      {...props}\n    />\n  )\n}\n\nexport { Button, buttonVariants }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,0 +1,85 @@
+# nickbeese-ui
+
+Nick's personal design system: colours, fonts, focus rings and ready-made React components, in light and dark mode. Bold, playful, premium, and built to a very high accessibility bar.
+
+**Live preview of every component:** run it locally (below) or see the GitHub Pages demo once it's switched on.
+
+## What's in here (plain English)
+
+| Folder | What it is |
+|---|---|
+| `tokens/tokens.json` | **The one file to edit.** Every colour, font, size and corner radius lives here. |
+| `scripts/` | Small scripts that turn `tokens.json` into CSS other code can use. |
+| `src/styles/` | The generated CSS (don't edit by hand; run `npm run tokens`). |
+| `registry/default/ui/` | The 18 components (button, input, dialog…). Built on shadcn/ui + Radix, restyled with our tokens. |
+| `public/r/` | The "registry": one JSON file per component, so any new app can install them with one command. |
+| `public/tokens.css` | One stylesheet with every token + fonts, for plain HTML pages. |
+| `skill/SKILL.md` | The Claude skill, so Claude-made artifacts use this look automatically. |
+| `demo/` | The preview page showing every component. |
+
+## Use it in a new app
+
+Needs a React app with Tailwind v4 and shadcn set up (`npx shadcn@latest init`). Then:
+
+```bash
+# everything: theme + all components
+npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/all.json
+
+# or just what you need (the theme comes along automatically)
+npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/button.json
+```
+
+Add the fonts once, in your `index.html` `<head>`:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap">
+```
+
+Dark mode: add `class="dark"` to `<html>`.
+
+Tip: save a shortcut in your app's `components.json` so you can type `npx shadcn add @nick/button`:
+
+```json
+"registries": { "@nick": "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/{name}.json" }
+```
+
+## Use it in a plain HTML page
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/nickbeese/nickbeese-ui@main/public/tokens.css">
+```
+
+Then use `var(--brand)`, `var(--font-display)` and so on.
+
+## Change the design
+
+1. Edit `tokens/tokens.json`.
+2. Run `npm run registry` (rebuilds the CSS and the registry files).
+3. Commit and push. Apps pick up changes when you re-run `shadcn add`.
+
+Adding a new component: put it in `registry/default/ui/`, add a line to `scripts/make-registry.mjs`, then run `node scripts/make-registry.mjs && npm run registry`.
+
+## Work on it locally
+
+```bash
+npm install
+npm run dev        # opens the preview page
+npm run build      # checks types, rebuilds registry + demo
+```
+
+## Rules that matter
+
+- **Aqua `#00DCC8` is the brand.** Fill only, always with dark text. Ink (black/off-white) is the main button colour.
+- **Never pair white with yellow.**
+- **Red is for errors only. Pink isn't used.**
+- **Focus rings:** two tones, 3px each, black + white. Never removed.
+- **Free fonts only:** Inter Tight, Inter, Instrument Serif, Archivo.
+- **Icons:** Lucide, 2px stroke, 16/20/24/32.
+- Tap targets at least 44px. Text contrast 4.5:1 in both themes.
+
+Full rules: [`skill/SKILL.md`](skill/SKILL.md).
+
+## Credits
+
+Components adapted from [shadcn/ui](https://ui.shadcn.com) (MIT) on [Radix](https://www.radix-ui.com) (MIT). Icons by [Lucide](https://lucide.dev) (ISC). Fonts from Google Fonts (SIL OFL).

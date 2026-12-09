@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "title": "Alert",
+  "description": "Inline notice: default, brand, danger.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/alert.tsx",
+      "content": "import * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\n\nimport { cn } from \"@/lib/utils\"\n\nconst alertVariants = cva(\n  \"relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 rounded-md border-2 px-5 py-4 text-base has-[>svg]:grid-cols-[24px_1fr] has-[>svg]:gap-x-3 [&>svg]:size-6 [&>svg]:translate-y-px [&>svg]:text-current\",\n  {\n    variants: {\n      variant: {\n        default: \"border-foreground bg-surface text-foreground\",\n        brand: \"border-foreground bg-brand text-brand-foreground [&_[data-slot=alert-description]]:text-brand-foreground\",\n        danger: \"border-danger bg-surface text-danger [&_[data-slot=alert-description]]:text-foreground\",\n      },\n    },\n    defaultVariants: { variant: \"default\" },\n  }\n)\n\n/**\n * Use role=\"alert\" (default for danger) only for urgent messages that appear after a user action.\n * Static notices get role=\"status\" or no role.\n */\nfunction Alert({ className, variant, role, ...props }: React.ComponentProps<\"div\"> & VariantProps<typeof alertVariants>) {\n  return (\n    <div\n      data-slot=\"alert\"\n      role={role ?? (variant === \"danger\" ? \"alert\" : \"status\")}\n      className={cn(alertVariants({ variant }), className)}\n      {...props}\n    />\n  )\n}\n\nfunction AlertTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return <div data-slot=\"alert-title\" className={cn(\"col-start-2 font-semibold leading-snug\", className)} {...props} />\n}\n\nfunction AlertDescription({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-description\"\n      className={cn(\"col-start-2 grid gap-1 text-muted-foreground [&_p]:leading-relaxed\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Alert, AlertDescription, AlertTitle }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

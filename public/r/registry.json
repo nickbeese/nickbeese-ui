@@ -1,0 +1,550 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nickbeese-ui",
+  "homepage": "https://github.com/nickbeese/nickbeese-ui",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme (tokens, fonts, focus ring)",
+      "description": "All colour, font, radius, size and focus tokens for light and dark mode. Install this first.",
+      "dependencies": [
+        "tw-animate-css"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-display": "\"Inter Tight\", \"Helvetica Neue\", Arial, sans-serif",
+          "font-body": "Inter, system-ui, -apple-system, \"Segoe UI\", sans-serif",
+          "font-serif": "\"Instrument Serif\", Georgia, \"Times New Roman\", serif",
+          "font-label": "Archivo, \"Arial Black\", sans-serif",
+          "radius-sm": "6px",
+          "radius-md": "12px",
+          "radius-lg": "16px",
+          "radius-xl": "24px",
+          "radius-full": "999px",
+          "text-small": "14px",
+          "text-small--line-height": "1.5",
+          "text-body": "16px",
+          "text-body--line-height": "1.55",
+          "text-body-lg": "18px",
+          "text-body-lg--line-height": "1.6",
+          "text-h3": "20px",
+          "text-h3--line-height": "1.2",
+          "text-h2": "28px",
+          "text-h2--line-height": "1.1",
+          "text-h1": "40px",
+          "text-h1--line-height": "1.05",
+          "text-display": "64px",
+          "text-display--line-height": "0.95",
+          "text-display-lg": "96px",
+          "text-display-lg--line-height": "0.92",
+          "spacing-control-sm": "44px",
+          "spacing-control": "56px",
+          "spacing-control-lg": "68px",
+          "spacing-input": "52px",
+          "spacing-focus-ring": "3px",
+          "ease-ds": "cubic-bezier(.2,.7,.2,1)",
+          "duration-fast": "150ms"
+        },
+        "light": {
+          "background": "#FBFAF8",
+          "foreground": "#111010",
+          "muted-foreground": "#4A4642",
+          "surface": "#FFFFFF",
+          "surface-2": "#F2EFEB",
+          "border": "#E3DED8",
+          "border-strong": "#76716C",
+          "primary": "#111010",
+          "primary-hover": "#34302D",
+          "primary-foreground": "#FFFFFF",
+          "brand": "#00DCC8",
+          "brand-hover": "#00C4B2",
+          "brand-foreground": "#111010",
+          "brand-text": "#00665D",
+          "danger": "#B3261E",
+          "danger-foreground": "#FFFFFF",
+          "disabled": "#E6E2DD",
+          "disabled-foreground": "#6E6964",
+          "focus-inner": "#FFFFFF",
+          "focus-outer": "#111010",
+          "focus-halo": "transparent",
+          "overlay": "rgba(17,16,16,.55)",
+          "pop-lime": "#C5F035",
+          "pop-lime-foreground": "#111010",
+          "pop-yellow": "#F4FF1A",
+          "pop-yellow-foreground": "#111010",
+          "pop-orange": "#FF6A13",
+          "pop-orange-foreground": "#111010",
+          "pop-blue": "#1F3BFF",
+          "pop-blue-foreground": "#FFFFFF",
+          "card": "var(--surface)",
+          "card-foreground": "var(--foreground)",
+          "popover": "var(--surface)",
+          "popover-foreground": "var(--foreground)",
+          "secondary": "var(--surface-2)",
+          "secondary-foreground": "var(--foreground)",
+          "muted": "var(--surface-2)",
+          "accent": "var(--surface-2)",
+          "accent-foreground": "var(--foreground)",
+          "destructive": "var(--danger)",
+          "destructive-foreground": "var(--danger-foreground)",
+          "input": "var(--border-strong)",
+          "ring": "var(--focus-outer)"
+        },
+        "dark": {
+          "background": "#0E0D0D",
+          "foreground": "#F4F1EC",
+          "muted-foreground": "#B4AEA7",
+          "surface": "#181716",
+          "surface-2": "#221F1E",
+          "border": "#2E2B29",
+          "border-strong": "#8A847E",
+          "primary": "#F4F1EC",
+          "primary-hover": "#FFFFFF",
+          "primary-foreground": "#0E0D0D",
+          "brand": "#00DCC8",
+          "brand-hover": "#4DEBDA",
+          "brand-foreground": "#0E0D0D",
+          "brand-text": "#2EE0CF",
+          "danger": "#FF8A7E",
+          "danger-foreground": "#0E0D0D",
+          "disabled": "#2A2726",
+          "disabled-foreground": "#9A948E",
+          "focus-inner": "#0E0D0D",
+          "focus-outer": "#FFFFFF",
+          "focus-halo": "#FFFFFF",
+          "overlay": "rgba(0,0,0,.7)"
+        }
+      },
+      "css": {
+        "@utility focus-ring": {
+          "outline": "2px solid transparent",
+          "outline-offset": "2px",
+          "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)"
+        },
+        "@utility focus-ring-bright": {
+          "outline": "2px solid transparent",
+          "outline-offset": "2px",
+          "box-shadow": "0 0 0 3px #111010, 0 0 0 6px var(--focus-halo)"
+        },
+        "@utility font-label-caps": {
+          "font-family": "var(--font-label)",
+          "font-stretch": "125%",
+          "font-weight": "600",
+          "text-transform": "uppercase",
+          "letter-spacing": "0.06em"
+        },
+        "@layer base": {
+          "body": {
+            "font-family": "var(--font-body)",
+            "line-height": "1.55"
+          },
+          "h1, h2, h3, h4": {
+            "font-family": "var(--font-display)",
+            "letter-spacing": "-0.02em"
+          },
+          ":focus-visible": {
+            "outline": "2px solid transparent"
+          },
+          "a:focus-visible": {
+            "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)",
+            "border-radius": "4px"
+          },
+          "@media (forced-colors: active)": {
+            ":focus-visible": {
+              "outline": "3px solid CanvasText !important",
+              "outline-offset": "3px"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "cn() helper",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/default/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Ink, aqua, outline, ghost, danger and loud colour buttons. 44/56/68px.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Form label.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "52px text input with 2px border and two-tone focus ring.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Auto-growing multi-line input.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Accessible select menu.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "24px checkbox with indeterminate state.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Radio buttons.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "On/off switch.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Underlined tabs with keyboard support.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Content card.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "Modal dialog with focus trap and 44px close button.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Menu with items, checkboxes, radios and submenus.",
+      "dependencies": [
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Hint on hover/focus (supplementary info only).",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sonner",
+      "type": "registry:ui",
+      "title": "Sonner",
+      "description": "Toast notifications (call toast() from 'sonner').",
+      "dependencies": [
+        "sonner",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/sonner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Tags in outline, solid and loud colours.",
+      "dependencies": [
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Round avatar with aqua initials fallback.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Data table with caps headers and sideways scroll.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline notice: default, brand, danger.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:block",
+      "title": "Everything",
+      "description": "Theme plus every component in one go.",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/button.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/label.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/input.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/textarea.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/select.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/checkbox.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/radio-group.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/switch.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/tabs.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/card.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/dialog.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/dropdown-menu.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/tooltip.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/sonner.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/badge.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/avatar.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/table.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/alert.json"
+      ],
+      "files": []
+    }
+  ]
+}

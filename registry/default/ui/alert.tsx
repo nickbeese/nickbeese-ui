@@ -1,0 +1,49 @@
+import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { cn } from "@/lib/utils"
+
+const alertVariants = cva(
+  "relative grid w-full grid-cols-[0_1fr] items-start gap-y-1 rounded-md border-2 px-5 py-4 text-base has-[>svg]:grid-cols-[24px_1fr] has-[>svg]:gap-x-3 [&>svg]:size-6 [&>svg]:translate-y-px [&>svg]:text-current",
+  {
+    variants: {
+      variant: {
+        default: "border-foreground bg-surface text-foreground",
+        brand: "border-foreground bg-brand text-brand-foreground [&_[data-slot=alert-description]]:text-brand-foreground",
+        danger: "border-danger bg-surface text-danger [&_[data-slot=alert-description]]:text-foreground",
+      },
+    },
+    defaultVariants: { variant: "default" },
+  }
+)
+
+/**
+ * Use role="alert" (default for danger) only for urgent messages that appear after a user action.
+ * Static notices get role="status" or no role.
+ */
+function Alert({ className, variant, role, ...props }: React.ComponentProps<"div"> & VariantProps<typeof alertVariants>) {
+  return (
+    <div
+      data-slot="alert"
+      role={role ?? (variant === "danger" ? "alert" : "status")}
+      className={cn(alertVariants({ variant }), className)}
+      {...props}
+    />
+  )
+}
+
+function AlertTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return <div data-slot="alert-title" className={cn("col-start-2 font-semibold leading-snug", className)} {...props} />
+}
+
+function AlertDescription({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="alert-description"
+      className={cn("col-start-2 grid gap-1 text-muted-foreground [&_p]:leading-relaxed", className)}
+      {...props}
+    />
+  )
+}
+
+export { Alert, AlertDescription, AlertTitle }

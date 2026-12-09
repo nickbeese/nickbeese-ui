@@ -1,0 +1,198 @@
+// Turns tokens/tokens.json into:
+//   1. src/styles/tokens.css  – CSS variables (light, dark, auto) used by the demo and by Claude artifacts
+//   2. the "theme" item inside registry.json – so `shadcn add` installs the same variables into new apps
+// Run with: npm run tokens
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const t = JSON.parse(readFileSync(join(root, "tokens/tokens.json"), "utf8"));
+const skip = (k) => k.startsWith("$");
+
+// ---- colour variables -------------------------------------------------------
+const light = {};
+const dark = {};
+for (const [name, v] of Object.entries(t.color)) {
+  if (skip(name)) continue;
+  light[name] = v.light;
+  dark[name] = v.dark;
+}
+// shadcn-compatible aliases so stock shadcn components and blocks still look right
+const aliases = {
+  card: "var(--surface)",
+  "card-foreground": "var(--foreground)",
+  popover: "var(--surface)",
+  "popover-foreground": "var(--foreground)",
+  secondary: "var(--surface-2)",
+  "secondary-foreground": "var(--foreground)",
+  muted: "var(--surface-2)",
+  accent: "var(--surface-2)",
+  "accent-foreground": "var(--foreground)",
+  destructive: "var(--danger)",
+  "destructive-foreground": "var(--danger-foreground)",
+  input: "var(--border-strong)",
+  ring: "var(--focus-outer)",
+};
+// loud colours are the same in both themes
+const pops = {};
+for (const [name, v] of Object.entries(t.pop)) {
+  if (skip(name)) continue;
+  pops[`pop-${name}`] = v.value;
+  pops[`pop-${name}-foreground`] = v.foreground;
+}
+
+// ---- non-colour variables ---------------------------------------------------
+const theme = {};
+for (const [k, v] of Object.entries(t.font)) if (!skip(k)) theme[`font-${k}`] = v;
+for (const [k, v] of Object.entries(t.radius)) theme[`radius-${k}`] = v;
+for (const [k, v] of Object.entries(t.text)) {
+  theme[`text-${k}`] = v.size;
+  theme[`text-${k}--line-height`] = v.lineHeight;
+}
+for (const [k, v] of Object.entries(t.size)) theme[`spacing-${k}`] = v;
+theme["ease-ds"] = t.motion.ease;
+theme["duration-fast"] = t.motion.fast;
+
+const decl = (obj, indent = "  ") =>
+  Object.entries(obj).map(([k, v]) => `${indent}--${k}: ${v};`).join("\n");
+
+// ---- shared CSS (utilities + base) -------------------------------------------
+const sharedCss = `
+/* Two-tone focus ring: 3px inner + 3px outer. Never pink. */
+@utility focus-ring {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer);
+}
+/* For bright fills (aqua, yellow, lime, orange): black ring hugging the fill,
+   white halo outside in dark mode only. Keeps white away from yellow. */
+@utility focus-ring-bright {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px #111010, 0 0 0 6px var(--focus-halo);
+}
+@utility font-label-caps {
+  font-family: var(--font-label);
+  font-stretch: 125%;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+  a { color: var(--brand-text); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid transparent; }
+  a:focus-visible { box-shadow: 0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer); border-radius: 4px; }
+  ::selection { background: var(--brand); color: var(--brand-foreground); }
+  @media (forced-colors: active) {
+    :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+`;
+
+// ---- 1. tokens.css -------------------------------------------------------------
+const tokensCss = `/* GENERATED from tokens/tokens.json by scripts/build-tokens.mjs. Do not edit by hand. */
+
+:root {
+  color-scheme: light;
+${decl(light)}
+${decl(pops)}
+${decl(aliases)}
+${decl(theme)}
+}
+
+/* Dark mode: add class="dark" to <html>, or let the OS decide (unless class="light"). */
+.dark {
+  color-scheme: dark;
+${decl(dark)}
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+${decl(dark, "    ")}
+  }
+}
+`;
+writeFileSync(join(root, "src/styles/tokens.css"), tokensCss);
+// Standalone copy with fonts, for plain HTML pages and Claude artifacts (no Tailwind needed)
+mkdirSync(join(root, "public"), { recursive: true });
+writeFileSync(
+  join(root, "public/tokens.css"),
+  `@import url("${t.font.$googleFontsUrl}");\n${tokensCss}${sharedCss.replace(/@utility ([\w-]+)/g, ".$1").replace(/@layer base \{([\s\S]*)\}\s*$/, "$1")}`
+);
+
+// Tailwind mapping (@theme inline) so classes like bg-brand, text-muted-foreground, rounded-md work
+const colorNames = [...Object.keys(light), ...Object.keys(pops), ...Object.keys(aliases)];
+const themeInline = `@theme inline {
+${colorNames.map((n) => `  --color-${n}: var(--${n});`).join("\n")}
+}
+/* Non-colour tokens are plain values (a var() pointing at itself would be circular). */
+@theme {
+${decl(theme)}
+}
+`;
+writeFileSync(join(root, "src/styles/theme.css"), `/* GENERATED. Tailwind v4 theme mapping. */\n${themeInline}\n${sharedCss}`);
+
+// ---- 2. registry theme item ----------------------------------------------------
+const reg = JSON.parse(readFileSync(join(root, "registry.json"), "utf8"));
+const themeItem = {
+  name: "theme",
+  type: "registry:theme",
+  title: "Theme (tokens, fonts, focus ring)",
+  description: "All colour, font, radius, size and focus tokens for light and dark mode. Install this first.",
+  dependencies: ["tw-animate-css"],
+  cssVars: {
+    theme: theme,
+    light: { ...light, ...pops, ...aliases },
+    dark: { ...dark },
+  },
+  css: {
+    "@utility focus-ring": {
+      outline: "2px solid transparent",
+      "outline-offset": "2px",
+      "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)",
+    },
+    "@utility focus-ring-bright": {
+      outline: "2px solid transparent",
+      "outline-offset": "2px",
+      "box-shadow": "0 0 0 3px #111010, 0 0 0 6px var(--focus-halo)",
+    },
+    "@utility font-label-caps": {
+      "font-family": "var(--font-label)",
+      "font-stretch": "125%",
+      "font-weight": "600",
+      "text-transform": "uppercase",
+      "letter-spacing": "0.06em",
+    },
+    "@layer base": {
+      body: { "font-family": "var(--font-body)", "line-height": "1.55" },
+      "h1, h2, h3, h4": { "font-family": "var(--font-display)", "letter-spacing": "-0.02em" },
+      ":focus-visible": { outline: "2px solid transparent" },
+      "a:focus-visible": {
+        "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)",
+        "border-radius": "4px",
+      },
+      "@media (forced-colors: active)": {
+        ":focus-visible": { outline: "3px solid CanvasText !important", "outline-offset": "3px" },
+      },
+    },
+  },
+};
+reg.items = [themeItem, ...reg.items.filter((i) => i.name !== "theme")];
+writeFileSync(join(root, "registry.json"), JSON.stringify(reg, null, 2) + "\n");
+console.log(`tokens: ${colorNames.length} colours, ${Object.keys(theme).length} other tokens → tokens.css, theme.css, registry.json`);
