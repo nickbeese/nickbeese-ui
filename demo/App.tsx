@@ -1,6 +1,6 @@
 import * as React from "react"
 import { toast } from "sonner"
-import { ArrowRight, Bell, Heart, Info, Moon, MoreHorizontal, Plus, Search, Sun, Trash2, TriangleAlert } from "lucide-react"
+import { ArrowRight, Bell, CircleCheck, Heart, Info, Moon, MoreHorizontal, Plus, Search, Sun, Trash2, TriangleAlert } from "lucide-react"
 
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
@@ -40,7 +40,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="grid gap-5 border-t-2 border-foreground py-10">
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-5 border-t-2 border-foreground py-10">
       <h2 className="font-label-caps text-xs text-muted-foreground">{title}</h2>
       {children}
     </section>
@@ -62,14 +62,19 @@ export function App() {
       </a>
       <header className="bg-brand text-brand-foreground">
         <div className="mx-auto flex max-w-5xl flex-wrap items-end justify-between gap-6 px-6 py-12">
-          <h1 className="font-display text-display font-extrabold uppercase leading-[.92] tracking-[-.035em]">
+          <h1 className="font-display text-[clamp(1.75rem,9vw,4rem)] font-extrabold uppercase leading-[.92] tracking-[-.035em]">
             nickbeese<span className="font-normal">-ui</span>{" "}
             <i className="font-serif font-normal normal-case tracking-normal">components</i>
           </h1>
-          <Button variant="default" onClick={() => setDark((d) => !d)} aria-pressed={dark}>
-            {dark ? <Sun aria-hidden /> : <Moon aria-hidden />}
-            {dark ? "Light mode" : "Dark mode"}
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild variant="outline" className="border-brand-foreground text-brand-foreground hover:bg-brand-hover focus-visible:focus-ring-bright">
+              <a href="#/dashboard">See the dashboard kit</a>
+            </Button>
+            <Button variant="default" onClick={() => setDark((d) => !d)} aria-pressed={dark}>
+              {dark ? <Sun aria-hidden /> : <Moon aria-hidden />}
+              {dark ? "Light mode" : "Dark mode"}
+            </Button>
+          </div>
         </div>
       </header>
 
@@ -297,6 +302,16 @@ export function App() {
             <ArrowRight aria-hidden />
             <AlertTitle>New: dark mode</AlertTitle>
             <AlertDescription>Every component switches automatically.</AlertDescription>
+          </Alert>
+          <Alert variant="success">
+            <CircleCheck aria-hidden />
+            <AlertTitle>Changes saved</AlertTitle>
+            <AlertDescription>Your settings apply from now on.</AlertDescription>
+          </Alert>
+          <Alert variant="warning">
+            <TriangleAlert aria-hidden />
+            <AlertTitle>Your session ends in 5 minutes</AlertTitle>
+            <AlertDescription>Save your work to keep it.</AlertDescription>
           </Alert>
           <Alert variant="danger">
             <TriangleAlert aria-hidden />

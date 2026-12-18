@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "bar-chart",
+  "title": "Bar Chart",
+  "description": "Sorted horizontal bars from zero, value at each tip.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/chart-utils.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/format.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/chart-card.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/bar-chart.tsx",
+      "content": "import * as React from \"react\"\n\nimport { useChartContext, type ChartTable } from \"@/components/ui/chart-card\"\nimport { chartVar, type ChartColor } from \"@/lib/chart\"\nimport { formatCompact } from \"@/lib/format\"\nimport { cn } from \"@/lib/utils\"\n\nexport interface Bar {\n  label: string\n  value: number\n  /** The one bar the story is about: drawn in ink, the rest go muted. */\n  highlight?: boolean\n}\n\n/** Turns bars into the ChartCard `table` prop. */\nexport function barTable(bars: Bar[], format: (n: number) => string = formatCompact, columns: [string, string] = [\"Category\", \"Value\"]): ChartTable {\n  return { columns, rows: bars.map((b) => [b.label, format(b.value)]) }\n}\n\n/**\n * Horizontal bars for comparing categories. Sorted biggest first by default, starts at zero,\n * one number at each bar's tip, labels on the left in text colour (above the bar when the chart is narrower than 28rem).\n * Every value is printed, so no tooltip is needed.\n */\nfunction BarChart({\n  bars,\n  format = formatCompact,\n  sort = true,\n  color = \"series-1\",\n  label,\n  className,\n}: {\n  bars: Bar[]\n  format?: (value: number) => string\n  sort?: boolean\n  color?: ChartColor\n  /** Accessible name for the list. Defaults to the ChartCard title. */\n  label?: string\n  className?: string\n}) {\n  const ctx = useChartContext()\n  const rows = sort ? [...bars].sort((a, b) => b.value - a.value) : bars\n  const max = Math.max(0, ...rows.map((b) => b.value)) || 1\n  const anyHighlight = rows.some((b) => b.highlight)\n  return (\n    <div className=\"@container min-w-0\">\n    <ul\n      data-slot=\"bar-chart\"\n      aria-label={label ?? ctx.title}\n      aria-describedby={ctx.summaryId}\n      className={cn(\"m-0 grid list-none grid-cols-1 items-center gap-x-4 gap-y-3 p-0 @md:grid-cols-[minmax(0,max-content)_minmax(0,1fr)] @md:gap-y-2.5 dense:@md:gap-y-2\", className)}\n    >\n      {rows.map((b) => {\n        const c: ChartColor = anyHighlight ? (b.highlight ? \"ink\" : \"muted\") : color\n        const pct = Math.max(0, b.value) / max\n        return (\n          <li key={b.label} className=\"col-span-full grid grid-cols-subgrid items-center gap-y-1\">\n            <span className=\"max-w-48 text-small\">{b.label}</span>\n            <span className=\"flex min-w-0 items-center gap-2 border-l border-chart-axis\">\n              <span\n                aria-hidden\n                className=\"block h-5 min-w-px rounded-r-[4px] dense:h-4\"\n                style={{ width: `calc((100% - 4.5rem) * ${pct})`, background: chartVar(c) }}\n              />\n              <span className=\"text-small font-semibold tabular-nums\">{format(b.value)}</span>\n            </span>\n          </li>\n        )\n      })}\n    </ul>\n    </div>\n  )\n}\n\nexport { BarChart }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

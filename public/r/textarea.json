@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "registry/default/ui/textarea.tsx",
-      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { fieldStyles } from \"@/components/ui/input\"\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(fieldStyles, \"field-sizing-content min-h-32 px-4 py-3.5 leading-normal\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\nimport { fieldStyles } from \"@/components/ui/input\"\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(fieldStyles, \"field-sizing-content min-h-32 px-4 py-3.5 leading-normal dense:min-h-24 dense:px-3 dense:py-2\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n",
       "type": "registry:ui"
     }
   ],

@@ -4,6 +4,7 @@ Every accept or reject from Nick, newest first. One line each: date, decision, w
 
 | Date | Decision | Why / note | Became rule |
 |---|---|---|---|
+| 2026-12-18 | Build dashboard foundations in nickbeese-ui first (Dense tokens, status and chart tokens, dashboard blocks); Finance designed fresh later | Phase 1 of the personal dashboard plan | modes/dense.md, COL-05, COL-06 |
 | 2026-12-18 | Five anti-references approved: generic SaaS, ad-cluttered news, Dribbble-bait, corporate stock photo, dark-pattern ecommerce | Opposite of editorial confidence and the accessibility bar | taste/anti-references.md, ETHICS-01 |
 | 2026-12-18 | Taste references: vanschneider.com, NYT, Apple, GOV.UK, Monocle, Soho House | Editorial confidence with total clarity | taste/references.md |
 | 2026-12-16 | Brain lives in nickbeese-ui under `brain/`; two skills (front door + reviewer); reviewer runs as a separate agent | Keep rules and tokens together; fresh eyes on critique | |

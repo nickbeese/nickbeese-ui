@@ -1,4 +1,7 @@
 /* GENERATED. Tailwind v4 theme mapping. */
+/* `dense:` variant: styles that apply inside a .dense container. */
+@custom-variant dense (&:where(.dense, .dense *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -16,12 +19,24 @@
   --color-brand-text: var(--brand-text);
   --color-danger: var(--danger);
   --color-danger-foreground: var(--danger-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
   --color-disabled: var(--disabled);
   --color-disabled-foreground: var(--disabled-foreground);
   --color-focus-inner: var(--focus-inner);
   --color-focus-outer: var(--focus-outer);
   --color-focus-halo: var(--focus-halo);
   --color-overlay: var(--overlay);
+  --color-chart-series-1: var(--chart-series-1);
+  --color-chart-series-2: var(--chart-series-2);
+  --color-chart-series-3: var(--chart-series-3);
+  --color-chart-series-4: var(--chart-series-4);
+  --color-chart-ink: var(--chart-ink);
+  --color-chart-muted: var(--chart-muted);
+  --color-chart-grid: var(--chart-grid);
+  --color-chart-axis: var(--chart-axis);
   --color-pop-lime: var(--pop-lime);
   --color-pop-lime-foreground: var(--pop-lime-foreground);
   --color-pop-yellow: var(--pop-yellow);
@@ -76,6 +91,8 @@
   --spacing-control-lg: 68px;
   --spacing-input: 52px;
   --spacing-focus-ring: 3px;
+  --spacing-row: 48px;
+  --spacing-row-compact: 40px;
   --ease-ds: cubic-bezier(.2,.7,.2,1);
   --duration-fast: 150ms;
 }
@@ -109,8 +126,8 @@
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.55;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }

@@ -14,7 +14,9 @@
 | Motion | 150ms state changes only (MO-02) |
 | Voice | plain; personality only in empty states |
 
-These Dense sizes are not yet tokens. Until they are added to `tokens/tokens.json`, use them as literal values in Dense mode and note it in `memory/gaps.md`.
+**How to turn it on.** These sizes are tokens (`dense` in `tokens/tokens.json`). Add `class="dense"` to `<html>` for a whole app, or to any container for one area. Inside it, `--text-body`, `--text-h1..h3`, `--spacing-control*`, `--spacing-input`, `--spacing-row*` and Tailwind's `text-sm`/`text-base`/`text-lg` switch to the values above, and components use the `dense:` variant for padding and icon sizes. `DashboardShell` is Dense by default. Popovers and menus render at the end of `<body>`, so put `dense` on `<html>` when the whole app is Dense.
+
+**Building blocks:** `dashboard-shell`, `page-header` (with `DashboardSection`), `stat-tile` (with `StatGrid`), `sparkline`, `chart-card`, `line-chart`, `bar-chart`, `status-badge`, `empty-state`, `activity-list`. Install them all with `npx shadcn@latest add <REGISTRY>/dashboard.json`. Live example: the demo's `#/dashboard` page.
 
 **Look to:** GOV.UK for clarity, NYT for data tables and graphics, Apple system apps for restraint.
 

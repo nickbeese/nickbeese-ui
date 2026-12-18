@@ -6,7 +6,7 @@ function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
-      className={cn("grid gap-3.5 rounded-lg border border-border bg-surface p-7 text-foreground", className)}
+      className={cn("grid gap-3.5 rounded-lg border border-border bg-surface p-7 text-foreground dense:gap-3 dense:p-5", className)}
       {...props}
     />
   )
@@ -22,7 +22,7 @@ function CardTitle({
   as: Tag = "h3",
   ...props
 }: React.ComponentProps<"h3"> & { as?: "h2" | "h3" | "h4" }) {
-  return <Tag data-slot="card-title" className={cn("font-display text-2xl font-bold leading-tight", className)} {...props} />
+  return <Tag data-slot="card-title" className={cn("font-display text-2xl font-bold leading-tight dense:text-h3", className)} {...props} />
 }
 
 function CardDescription({ className, ...props }: React.ComponentProps<"p">) {

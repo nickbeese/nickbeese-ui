@@ -6,7 +6,7 @@ import { Tabs as TabsPrimitive } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 function Tabs({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.Root>) {
-  return <TabsPrimitive.Root data-slot="tabs" className={cn("flex flex-col", className)} {...props} />
+  return <TabsPrimitive.Root data-slot="tabs" className={cn("flex min-w-0 flex-col", className)} {...props} />
 }
 
 function TabsList({ className, ...props }: React.ComponentProps<typeof TabsPrimitive.List>) {
@@ -28,7 +28,7 @@ function TabsTrigger({ className, ...props }: React.ComponentProps<typeof TabsPr
     <TabsPrimitive.Trigger
       data-slot="tabs-trigger"
       className={cn(
-        "-mb-0.5 inline-flex min-h-12 flex-none cursor-pointer items-center gap-2 rounded-t-md border-b-[3px] border-transparent px-4.5",
+        "-mb-0.5 inline-flex min-h-12 flex-none cursor-pointer items-center gap-2 rounded-t-md border-b-[3px] border-transparent px-4.5 dense:min-h-10 dense:px-3",
         "text-base font-medium text-muted-foreground transition-colors duration-fast",
         "hover:bg-surface-2 hover:text-foreground",
         "data-[state=active]:border-foreground data-[state=active]:font-semibold data-[state=active]:text-foreground",
