@@ -150,7 +150,6 @@ Components: button, label, input, textarea, select, checkbox, radio-group, switc
 
 ## 8. Accessibility checklist (do it every time)
 
-
 - Text contrast 4.5:1 (3:1 for 24px+ or 19px bold), UI parts and borders 3:1, in BOTH themes.
 - Real elements: `<button>` for actions, `<a>` for navigation, `<label for>` on every field, `<fieldset><legend>` for radio groups, one `<h1>`, headings in order, `<main>`, a skip link on full pages.
 - Errors: `aria-invalid="true"` + `aria-describedby` pointing at a message with an icon.
