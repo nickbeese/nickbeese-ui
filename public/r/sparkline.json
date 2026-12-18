@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline",
+  "title": "Sparkline",
+  "description": "Tiny trend line for stat tiles.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/chart-utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/sparkline.tsx",
+      "content": "import * as React from \"react\"\n\nimport { chartVar, type ChartColor } from \"@/lib/chart\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * A tiny trend line for stat tiles. Decorative by default (the tile's number and change carry the meaning).\n * Pass `label` (\"Rising for 3 weeks\") to expose it to screen readers as an image.\n */\nfunction Sparkline({\n  values,\n  color = \"ink\",\n  width = 96,\n  height = 32,\n  label,\n  className,\n}: {\n  values: number[]\n  color?: ChartColor\n  width?: number\n  height?: number\n  label?: string\n  className?: string\n}) {\n  if (values.length < 2) return null\n  const pad = 4\n  const min = Math.min(...values)\n  const max = Math.max(...values)\n  const span = max - min || 1\n  const pts = values.map((v, i) => [\n    pad + (i / (values.length - 1)) * (width - pad * 2),\n    pad + (1 - (v - min) / span) * (height - pad * 2),\n  ])\n  const d = pts.map(([x, y], i) => `${i ? \"L\" : \"M\"}${x.toFixed(1)},${y.toFixed(1)}`).join(\"\")\n  const [lx, ly] = pts[pts.length - 1]\n  return (\n    <svg\n      data-slot=\"sparkline\"\n      width={width}\n      height={height}\n      viewBox={`0 0 ${width} ${height}`}\n      className={cn(\"shrink-0 overflow-visible\", className)}\n      {...(label ? { role: \"img\", \"aria-label\": label } : { \"aria-hidden\": true })}\n    >\n      <path d={d} fill=\"none\" stroke={chartVar(color)} strokeWidth={2} strokeLinecap=\"round\" strokeLinejoin=\"round\" />\n      <circle cx={lx} cy={ly} r={4} fill={chartVar(color)} stroke=\"var(--surface)\" strokeWidth={2} />\n    </svg>\n  )\n}\n\nexport { Sparkline }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

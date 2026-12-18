@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chart-utils",
+  "title": "Chart helpers",
+  "description": "Chart colour roles, nice axis ticks and a width hook.",
+  "files": [
+    {
+      "path": "registry/default/lib/chart.ts",
+      "content": "import * as React from \"react\"\n\n/** The data-viz colour roles from tokens.json (COL-06). Series 1 to 4 are assigned in this order, never cycled. */\nexport type ChartColor = \"series-1\" | \"series-2\" | \"series-3\" | \"series-4\" | \"ink\" | \"muted\"\n\nexport const SERIES_ORDER: ChartColor[] = [\"series-1\", \"series-2\", \"series-3\", \"series-4\"]\n\nexport const chartVar = (color: ChartColor) => `var(--chart-${color})`\n\n/** Measures an element's width so charts draw at real pixel sizes (text never scales with the SVG). */\nexport function useElementWidth<T extends HTMLElement>(fallback = 600) {\n  const ref = React.useRef<T>(null)\n  const [width, setWidth] = React.useState(fallback)\n  React.useLayoutEffect(() => {\n    const el = ref.current\n    if (!el) return\n    setWidth(el.getBoundingClientRect().width || fallback)\n    if (typeof ResizeObserver === \"undefined\") return\n    const ro = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width))\n    ro.observe(el)\n    return () => ro.disconnect()\n  }, [fallback])\n  return [ref, width] as const\n}\n\n/** Round, readable axis ticks (\"nice numbers\"). Includes zero when the data is all positive and starts near it. */\nexport function niceTicks(min: number, max: number, count = 4): number[] {\n  if (min === max) {\n    max = min + 1\n    min = Math.min(0, min)\n  }\n  const span = max - min\n  const raw = span / count\n  const mag = 10 ** Math.floor(Math.log10(raw))\n  const norm = raw / mag\n  const step = (norm >= 5 ? 10 : norm >= 2 ? 5 : norm >= 1 ? 2 : 1) * mag\n  const lo = Math.floor(min / step) * step\n  const hi = Math.ceil(max / step) * step\n  const ticks: number[] = []\n  for (let v = lo; v <= hi + step / 2; v += step) ticks.push(+v.toFixed(10))\n  return ticks\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

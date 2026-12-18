@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks tokens/tokens.json against the brain's hard rules (A11Y-01..04, BRAND-01, BRAND-02, SYS-03).
+// Checks tokens/tokens.json against the brain's hard rules (A11Y-01..05, BRAND-01, BRAND-02, COL-06, SYS-03).
 // Deterministic, no dependencies. Exit code 1 if any check fails.
 // Usage: node brain/review/scripts/check-tokens.mjs [--json]
 import { readFileSync } from "node:fs";
@@ -35,6 +35,7 @@ const val = (name, theme) => {
   }
   if (name === "white") return "#FFFFFF";
   if (name === "ink") return "#111010";
+  if (name.startsWith("chart-")) return t.chart?.[name.slice(6)]?.[theme];
   return t.color[name]?.[theme];
 };
 
@@ -58,6 +59,28 @@ const pairs = [
   ["A11Y-01", "pop-yellow-foreground", "pop-yellow", 4.5, "Text on yellow"],
   ["A11Y-01", "pop-orange-foreground", "pop-orange", 4.5, "Text on tangerine"],
   ["A11Y-01", "pop-blue-foreground", "pop-blue", 4.5, "Text on blue"],
+  ["A11Y-01", "success", "background", 4.5, "Success text on page"],
+  ["A11Y-01", "success", "surface", 4.5, "Success text on card"],
+  ["A11Y-01", "success", "surface-2", 4.5, "Success text on subtle panel"],
+  ["A11Y-01", "success-foreground", "success", 4.5, "Text on success fill"],
+  ["A11Y-01", "warning", "background", 4.5, "Warning text on page"],
+  ["A11Y-01", "warning", "surface", 4.5, "Warning text on card"],
+  ["A11Y-01", "warning", "surface-2", 4.5, "Warning text on subtle panel"],
+  ["A11Y-01", "warning-foreground", "warning", 4.5, "Text on warning fill"],
+  ["A11Y-01", "danger", "surface", 4.5, "Error text on card"],
+  ["A11Y-01", "danger", "surface-2", 4.5, "Error text on subtle panel"],
+  ["COL-06", "chart-series-1", "surface", 3, "Chart series 1 on card"],
+  ["COL-06", "chart-series-2", "surface", 3, "Chart series 2 on card"],
+  ["COL-06", "chart-series-3", "surface", 3, "Chart series 3 on card"],
+  ["COL-06", "chart-series-4", "surface", 3, "Chart series 4 on card"],
+  ["COL-06", "chart-series-1", "background", 3, "Chart series 1 on page"],
+  ["COL-06", "chart-series-2", "background", 3, "Chart series 2 on page"],
+  ["COL-06", "chart-series-3", "background", 3, "Chart series 3 on page"],
+  ["COL-06", "chart-series-4", "background", 3, "Chart series 4 on page"],
+  ["COL-06", "chart-series-3", "surface-2", 3, "Chart series 3 on subtle panel"],
+  ["COL-06", "chart-ink", "surface", 3, "Highlighted series on card"],
+  ["COL-06", "chart-muted", "surface", 3, "Context series on card"],
+  ["COL-06", "chart-axis", "surface", 3, "Chart axis on card"],
   ["A11Y-03", "border-strong", "background", 3, "Control border on page"],
   ["A11Y-03", "border-strong", "surface", 3, "Control border on card"],
   ["A11Y-04", "focus-outer", "background", 3, "Focus ring outer stroke on page"],
@@ -90,6 +113,20 @@ for (const theme of ["light", "dark"]) {
 // A11Y-04: focus ring width
 const ring = parseFloat(t.size["focus-ring"]);
 results.push({ id: "A11Y-04", theme: "both", label: "Focus ring stroke >= 3px", pass: ring >= 3, note: t.size["focus-ring"] });
+// SYS-03: every chart token has both themes
+for (const [name, v] of Object.entries(t.chart ?? {})) {
+  if (name.startsWith("$")) continue;
+  if (!v.light || !v.dark) results.push({ id: "SYS-03", theme: "both", label: `chart-${name} has light and dark`, pass: false });
+}
+// A11Y-05: Dense controls never shrink below 36px
+for (const [k, v] of Object.entries(t.dense?.size ?? {})) {
+  if (k.startsWith("row")) continue;
+  results.push({ id: "A11Y-05", theme: "both", label: `Dense ${k} >= 36px`, pass: parseFloat(v) >= 36, note: v });
+}
+// A11Y-01: Dense type never below 13px
+for (const [k, v] of Object.entries(t.dense?.text ?? {})) {
+  results.push({ id: "A11Y-01", theme: "both", label: `Dense text-${k} >= 13px`, pass: parseFloat(v.size) >= 13, note: v.size });
+}
 // SYS-03: every colour token has both themes
 for (const [name, v] of Object.entries(t.color)) {
   if (name.startsWith("$")) continue;

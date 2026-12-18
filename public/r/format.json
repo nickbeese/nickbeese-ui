@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "format",
+  "title": "Number formatting",
+  "description": "formatNumber, formatCompact, formatPercent, formatCurrency, formatSigned, formatMinutes.",
+  "files": [
+    {
+      "path": "registry/default/lib/format.ts",
+      "content": "/**\n * Number formatting for dashboards. One place, so every tile, axis and table agrees.\n * Uses Intl, so the user's locale decides separators. Pass `locale` to pin it.\n */\n\n/** 1284 -> \"1,284\" */\nexport function formatNumber(value: number, options: Intl.NumberFormatOptions = {}, locale?: string) {\n  return new Intl.NumberFormat(locale, { maximumFractionDigits: 1, ...options }).format(value)\n}\n\n/** 12900 -> \"12.9K\", 4200000 -> \"4.2M\". Values under 10,000 stay in full. */\nexport function formatCompact(value: number, locale?: string) {\n  if (Math.abs(value) < 10_000) return formatNumber(value, {}, locale)\n  return new Intl.NumberFormat(locale, { notation: \"compact\", maximumFractionDigits: 1 }).format(value)\n}\n\n/** 0.123 -> \"12.3%\" */\nexport function formatPercent(ratio: number, digits = 1, locale?: string) {\n  return new Intl.NumberFormat(locale, { style: \"percent\", maximumFractionDigits: digits }).format(ratio)\n}\n\n/** 4200 -> \"£4,200\". Currency defaults to GBP. */\nexport function formatCurrency(value: number, currency = \"GBP\", locale?: string) {\n  return new Intl.NumberFormat(locale, { style: \"currency\", currency, maximumFractionDigits: Math.abs(value) < 100 ? 2 : 0 }).format(value)\n}\n\n/** Signed change: 18 -> \"+18\", -3.5 -> \"−3.5\" (true minus sign). */\nexport function formatSigned(value: number, format: (n: number) => string = (n) => formatNumber(n)) {\n  if (value === 0) return format(0)\n  return `${value > 0 ? \"+\" : \"\\u2212\"}${format(Math.abs(value))}`\n}\n\n/** 432 minutes -> \"7h 12m\" */\nexport function formatMinutes(minutes: number) {\n  const m = Math.round(Math.abs(minutes))\n  const h = Math.floor(m / 60)\n  const rest = m % 60\n  const sign = minutes < 0 ? \"\\u2212\" : \"\"\n  if (!h) return `${sign}${rest}m`\n  return `${sign}${h}h${rest ? ` ${rest}m` : \"\"}`\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "type": "registry:lib"
+}

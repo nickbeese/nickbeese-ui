@@ -26,7 +26,21 @@ const ui = {
   badge: [["radix-ui", "class-variance-authority"], [], "Tags in outline, solid and loud colours."],
   avatar: [["radix-ui"], [], "Round avatar with aqua initials fallback."],
   table: [[], [], "Data table with caps headers and sideways scroll."],
-  alert: [["class-variance-authority"], [], "Inline notice: default, brand, danger."],
+  alert: [["class-variance-authority"], [], "Inline notice: default, brand, success, warning, danger."],
+}
+
+// Dashboard blocks (Dense by default). name: [npm deps, other items, description, extra lib items]
+const dashboard = {
+  "status-badge": [["lucide-react"], ["badge"], "Status with an icon and a word: success, warning, danger, progress, neutral.", []],
+  sparkline: [[], [], "Tiny trend line for stat tiles.", ["chart-utils"]],
+  "stat-tile": [["lucide-react"], [], "Headline number: label, value, change, period. StatGrid lays tiles out.", []],
+  "chart-card": [[], ["table"], "Frame for a chart: finding as title, legend, text summary, 'Show the data' table.", ["chart-utils"]],
+  "line-chart": [[], ["chart-card"], "SVG line chart with end labels, crosshair tooltip and arrow-key reading.", ["chart-utils", "format"]],
+  "bar-chart": [[], ["chart-card"], "Sorted horizontal bars from zero, value at each tip.", ["chart-utils", "format"]],
+  "dashboard-shell": [[], [], "App frame: skip link, top bar, side nav (strip on phones), main landmark. Dense by default.", []],
+  "page-header": [[], [], "PageHeader (h1, context, freshness, actions) and DashboardSection (ink rule + caps h2).", []],
+  "empty-state": [[], [], "What a block shows before there's data, with one action.", []],
+  "activity-list": [[], [], "Newest-first feed with real <time> elements.", []],
 }
 
 const items = [
@@ -37,6 +51,20 @@ const items = [
     dependencies: ["clsx", "tailwind-merge"],
     files: [{ path: "registry/default/lib/utils.ts", type: "registry:lib" }],
   },
+  {
+    name: "format",
+    type: "registry:lib",
+    title: "Number formatting",
+    description: "formatNumber, formatCompact, formatPercent, formatCurrency, formatSigned, formatMinutes.",
+    files: [{ path: "registry/default/lib/format.ts", type: "registry:lib" }],
+  },
+  {
+    name: "chart-utils",
+    type: "registry:lib",
+    title: "Chart helpers",
+    description: "Chart colour roles, nice axis ticks and a width hook.",
+    files: [{ path: "registry/default/lib/chart.ts", type: "registry:lib" }],
+  },
   ...Object.entries(ui).map(([name, [deps, reg, description]]) => ({
     name,
     type: "registry:ui",
@@ -46,12 +74,29 @@ const items = [
     registryDependencies: [u("theme"), u("utils"), ...reg.map(u)],
     files: [{ path: `registry/default/ui/${name}.tsx`, type: "registry:ui" }],
   })),
+  ...Object.entries(dashboard).map(([name, [deps, reg, description, libs]]) => ({
+    name,
+    type: "registry:ui",
+    title: name.replace(/(^|-)(\w)/g, (_, s, c) => (s ? " " : "") + c.toUpperCase()),
+    description,
+    dependencies: deps,
+    registryDependencies: [u("theme"), u("utils"), ...libs.map(u), ...reg.map(u)],
+    files: [{ path: `registry/default/ui/${name}.tsx`, type: "registry:ui" }],
+  })),
+  {
+    name: "dashboard",
+    type: "registry:block",
+    title: "Dashboard kit",
+    description: "Theme plus every dashboard block and the components they use.",
+    registryDependencies: [u("theme"), u("utils"), u("format"), u("chart-utils"), ...Object.keys(dashboard).map(u)],
+    files: [],
+  },
   {
     name: "all",
     type: "registry:block",
     title: "Everything",
-    description: "Theme plus every component in one go.",
-    registryDependencies: [u("theme"), u("utils"), ...Object.keys(ui).map(u)],
+    description: "Theme plus every component and dashboard block in one go.",
+    registryDependencies: [u("theme"), u("utils"), u("format"), u("chart-utils"), ...Object.keys(ui).map(u), ...Object.keys(dashboard).map(u)],
     files: [],
   },
 ]

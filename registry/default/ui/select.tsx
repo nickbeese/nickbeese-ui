@@ -23,7 +23,7 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
       data-slot="select-trigger"
       className={cn(
         fieldStyles,
-        "flex min-h-input cursor-pointer items-center justify-between gap-2 px-4 text-left data-[placeholder]:text-muted-foreground",
+        "flex min-h-input cursor-pointer items-center justify-between gap-2 px-4 text-left dense:px-3 data-[placeholder]:text-muted-foreground",
         "[&>span]:line-clamp-1",
         className
       )}
@@ -83,7 +83,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex min-h-11 w-full cursor-pointer select-none items-center rounded-sm py-2 pl-3 pr-10 text-base outline-none",
+        "relative flex min-h-11 w-full cursor-pointer select-none items-center rounded-sm py-2 pl-3 pr-10 text-base outline-none dense:min-h-9 dense:py-1.5",
         "data-[highlighted]:bg-surface-2 data-[highlighted]:shadow-[inset_0_0_0_2px_var(--foreground)]",
         "data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground",
         className
