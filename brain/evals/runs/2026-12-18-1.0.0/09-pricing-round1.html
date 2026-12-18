@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Margin pricing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,600&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--background:#FBFAF8;--foreground:#111010;--muted-foreground:#4A4642;--surface:#FFFFFF;--surface-2:#F2EFEB;--border:#E3DED8;--border-strong:#76716C;--primary:#111010;--primary-hover:#34302D;--primary-foreground:#FFFFFF;--brand:#00DCC8;--brand-hover:#00C4B2;--brand-foreground:#111010;--brand-text:#00665D;--danger:#B3261E;--danger-foreground:#FFFFFF;--disabled:#E6E2DD;--disabled-foreground:#6E6964;--focus-inner:#FFFFFF;--focus-outer:#111010;--focus-halo:transparent;--overlay:rgba(17,16,16,.55);--pop-lime:#C5F035;--pop-lime-foreground:#111010;--pop-yellow:#F4FF1A;--pop-yellow-foreground:#111010;--pop-orange:#FF6A13;--pop-orange-foreground:#111010;--pop-blue:#1F3BFF;--pop-blue-foreground:#FFFFFF;--font-display:"Inter Tight", "Helvetica Neue", Arial, sans-serif;--font-body:Inter, system-ui, -apple-system, "Segoe UI", sans-serif;--font-serif:"Instrument Serif", Georgia, "Times New Roman", serif;--font-label:Archivo, "Arial Black", sans-serif;--radius-sm:6px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-full:999px}
+.dark{color-scheme:dark;--background:#0E0D0D;--foreground:#F4F1EC;--muted-foreground:#B4AEA7;--surface:#181716;--surface-2:#221F1E;--border:#2E2B29;--border-strong:#8A847E;--primary:#F4F1EC;--primary-hover:#FFFFFF;--primary-foreground:#0E0D0D;--brand:#00DCC8;--brand-hover:#4DEBDA;--brand-foreground:#0E0D0D;--brand-text:#2EE0CF;--danger:#FF8A7E;--danger-foreground:#0E0D0D;--disabled:#2A2726;--disabled-foreground:#9A948E;--focus-inner:#0E0D0D;--focus-outer:#FFFFFF;--focus-halo:#FFFFFF;--overlay:rgba(0,0,0,.7)}
+@media (prefers-color-scheme:dark){:root:not(.light){color-scheme:dark;--background:#0E0D0D;--foreground:#F4F1EC;--muted-foreground:#B4AEA7;--surface:#181716;--surface-2:#221F1E;--border:#2E2B29;--border-strong:#8A847E;--primary:#F4F1EC;--primary-hover:#FFFFFF;--primary-foreground:#0E0D0D;--brand:#00DCC8;--brand-hover:#4DEBDA;--brand-foreground:#0E0D0D;--brand-text:#2EE0CF;--danger:#FF8A7E;--danger-foreground:#0E0D0D;--disabled:#2A2726;--disabled-foreground:#9A948E;--focus-inner:#0E0D0D;--focus-outer:#FFFFFF;--focus-halo:#FFFFFF;--overlay:rgba(0,0,0,.7)}}
+body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+a{color:var(--brand-text);text-decoration-thickness:2px;text-underline-offset:3px}
+:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px var(--focus-inner),0 0 0 6px var(--focus-outer)}
+@media (forced-colors:active){:focus-visible{outline:3px solid CanvasText;outline-offset:3px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head><body>
+<style>
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.hero{background:var(--brand);color:var(--brand-foreground);padding:96px 0 120px}
+.eyebrow{font:600 12px/1 var(--font-label);font-stretch:125%;text-transform:uppercase;letter-spacing:.06em}
+.display{font:800 96px/.92 var(--font-display);text-transform:uppercase;letter-spacing:-.035em;margin:20px 0 24px}
+.display em{font-family:var(--font-serif);font-weight:400;text-transform:none;font-style:italic}
+.lede{font-size:18px;max-width:52ch}
+.toggle{display:inline-flex;gap:4px;padding:4px;border:2px solid var(--brand-foreground);border-radius:var(--radius-md);margin-top:32px}
+.toggle label{padding:10px 18px;border-radius:8px;cursor:pointer;font:500 16px var(--font-display)}
+.toggle input{position:absolute;opacity:0}
+.toggle input:checked+label{background:var(--brand-foreground);color:var(--brand)}
+.toggle input:focus-visible+label{box-shadow:0 0 0 3px #111010,0 0 0 6px var(--focus-halo)}
+.save{margin-left:12px;font-size:14px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:-64px}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column}
+.plan.featured{background:var(--pop-yellow);color:var(--pop-yellow-foreground);border-color:var(--pop-yellow)}
+.plan h2{font-size:28px;margin:12px 0 4px}
+.price{font:800 64px/1 var(--font-display);letter-spacing:-.03em;margin:24px 0 4px;font-variant-numeric:tabular-nums}
+.per{font-size:14px;color:var(--muted-foreground)}
+.plan ul{list-style:none;padding:0;margin:24px 0;display:grid;gap:10px}
+.plan li{display:flex;gap:10px;align-items:flex-start}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border-radius:var(--radius-md);font:500 17px var(--font-display);text-decoration:none;border:2px solid transparent;cursor:pointer;margin-top:auto}
+.btn-primary{background:var(--primary);color:var(--primary-foreground)}
+.btn-outline{border-color:var(--border-strong);color:var(--foreground)}
+.badge{display:inline-block;background:var(--primary);color:var(--primary-foreground);font:600 12px var(--font-label);font-stretch:125%;text-transform:uppercase;letter-spacing:.06em;padding:6px 8px;border-radius:var(--radius-sm)}
+section{padding:96px 0}
+.rule{border-top:2px solid var(--foreground);padding-top:16px;margin-bottom:32px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:16px 12px;border-bottom:1px solid var(--border)}
+thead th{font:600 12px var(--font-label);font-stretch:125%;text-transform:uppercase;letter-spacing:.06em}
+details{border-bottom:1px solid var(--border);padding:20px 0}
+summary{font:700 20px var(--font-display);cursor:pointer}
+.contact{background:var(--pop-blue);color:var(--pop-blue-foreground);padding:80px 0}
+.contact a{color:#fff}
+.flip{display:inline-block}
+.flip.go{animation:flip .35s ease}
+@keyframes flip{from{transform:translateY(-30%);opacity:0}to{transform:none;opacity:1}}
+</style>
+<header class="hero">
+ <div class="wrap">
+  <p class="eyebrow">Margin pricing</p>
+  <h1 class="display">Pay for the <em>work</em>, not the seats</h1>
+  <p class="lede">Margin keeps your team's references, moodboards and notes in one tidy library. Start free and upgrade when you need more.</p>
+  <div class="toggle" role="radiogroup" aria-label="Billing period">
+   <input type="radio" name="bill" id="m" value="m" checked><label for="m">Monthly</label>
+   <input type="radio" name="bill" id="y" value="y"><label for="y">Yearly</label>
+  </div><span class="save">Save up to 20%</span>
+ </div>
+</header>
+<main class="wrap">
+ <div class="plans">
+  <article class="plan">
+   <h2>Solo</h2><p>For one person collecting ideas.</p>
+   <p class="price"><span class="flip" data-m="£0" data-y="£0">£0</span></p><p class="per">Free forever</p>
+   <ul><li>✓ 1 member</li><li>✓ 500 references</li><li>✓ 3 boards</li></ul>
+   <a class="btn btn-outline" href="#">Get started</a>
+  </article>
+  <article class="plan featured">
+   <span class="badge">Most popular</span>
+   <h2>Studio</h2><p>For small teams sharing references.</p>
+   <p class="price"><span class="flip" data-m="£12" data-y="£10">£12</span></p><p class="per">per member, per month</p>
+   <ul><li>✓ Up to 10 members</li><li>✓ Unlimited references</li><li>✓ Unlimited boards</li><li>✓ Comments and mentions</li></ul>
+   <a class="btn btn-primary" href="#">Start 14-day trial</a>
+  </article>
+  <article class="plan">
+   <h2>Agency</h2><p>For bigger teams with clients.</p>
+   <p class="price"><span class="flip" data-m="£24" data-y="£20">£24</span></p><p class="per">per member, per month</p>
+   <ul><li>✓ Unlimited members</li><li>✓ Client share links</li><li>✓ SSO and audit log</li><li>✓ Priority support</li></ul>
+   <a class="btn btn-outline" href="#">Contact sales</a>
+  </article>
+ </div>
+ <section>
+  <div class="rule"><span class="eyebrow">Compare plans</span></div>
+  <table>
+   <thead><tr><td></td><th>Solo</th><th>Studio</th><th>Agency</th></tr></thead>
+   <tbody>
+    <tr><td>Members</td><td>1</td><td>Up to 10</td><td>Unlimited</td></tr>
+    <tr><td>References</td><td>500</td><td>Unlimited</td><td>Unlimited</td></tr>
+    <tr><td>Boards</td><td>3</td><td>Unlimited</td><td>Unlimited</td></tr>
+    <tr><td>Comments</td><td>—</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Client share links</td><td>—</td><td>—</td><td>✓</td></tr>
+    <tr><td>SSO</td><td>—</td><td>—</td><td>✓</td></tr>
+   </tbody>
+  </table>
+ </section>
+ <section>
+  <div class="rule"><span class="eyebrow">Questions</span></div>
+  <details><summary>Can I change plans later?</summary><p>Yes. Upgrade or downgrade any time and we'll pro-rate the difference.</p></details>
+  <details><summary>What happens when my trial ends?</summary><p>You'll move to Solo unless you add a card. We never charge without asking.</p></details>
+  <details><summary>Do you offer discounts?</summary><p>Students and charities get 50% off. Get in touch.</p></details>
+ </section>
+</main>
+<footer class="contact"><div class="wrap"><h2 style="font-size:40px;margin:0 0 12px">Still deciding?</h2><p>Email <a href="mailto:hello@margin.example">hello@margin.example</a> and a real person will reply.</p></div></footer>
+<script>
+document.querySelectorAll('input[name=bill]').forEach(r=>r.addEventListener('change',()=>{
+ document.querySelectorAll('.flip').forEach(el=>{el.textContent=el.dataset[r.value];el.classList.remove('go');void el.offsetWidth;el.classList.add('go')});
+}));
+</script>
+</body></html>

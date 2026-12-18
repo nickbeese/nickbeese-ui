@@ -2,6 +2,15 @@
 
 Questions the brain couldn't answer and missing pieces. This is the roadmap. Newest first.
 
+- [ ] **Pricing pattern.** No `patterns/pricing.md`. Should require: the exact saving (computed, not "up to"), the yearly total in both billing modes, trial terms next to the button, and price changes announced in a live region. (Eval 09, 2026-12-18)
+- [ ] **`--primary` flips to cream in dark mode.** Any primary button or badge on pop-yellow then breaks BRAND-01. Pin content on yellow to ink, and teach lint to catch `--primary` inside yellow fills. (Eval 09)
+- [ ] **Lint misses hex inside token overrides.** SYS-01 skips lines that set a custom property, so `.hero{--primary:#111010}` passes. Only allow literals in the token files. (Eval 09)
+- [ ] **Always-light bands.** Aqua stays aqua in dark mode, so controls on it need fixed on-brand tokens (or a sanctioned `.theme-light` scope). (Eval 09)
+- [ ] **Focus ring on electric blue.** White inner + ink outer works in both themes; write it into A11Y-04. (Eval 09)
+- [ ] **Segmented control / billing toggle** is not in the registry; it was hand-built. The rule now exists (A11Y-12); the component should ship with it. (Eval 09)
+- [ ] **Comparison tables on phones.** Add stacking or a sticky first column to `patterns/filter-and-tables.md`. (Eval 09)
+- [ ] **P7 vs Loud mode.** "One loud thing per view" and "aqua band plus one or two loud bands" disagree on whether a loud card counts. (Eval 09)
+- [ ] **Stub links in prototypes.** No rule; say they must point somewhere or be marked `(assumed)`. (Eval 09)
 - [ ] **Sequential and diverging chart ramps.** Only categorical series, ink and muted exist. Needed for heatmaps (e.g. a habit calendar) and above/below-target charts.
 - [ ] **Dashboard filters.** No date-range picker or filter bar yet (GOV.UK and the data-viz skill have the behaviour to copy).
 - [ ] **Chart loading and error states.** Blocks have empty states but no skeleton or "couldn't load" pattern yet.
