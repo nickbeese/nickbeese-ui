@@ -1,0 +1,23 @@
+# Layout and type
+
+**LT-01 Hierarchy by size, weight and space first, colour last.** Before reaching for colour, try making the important thing bigger, heavier or more isolated. *Source:* Refactoring UI.
+
+**LT-02 Use the type scale, nothing between.** Small 14, body 16, body-lg 18, h3 20, h2 28, h1 40, display 64/96. Dense mode uses its own scale (see `modes/dense.md`). *Source:* tokens.json.
+
+**LT-03 Pair, don't mix.** Inter Tight for headings, Inter for reading, Archivo caps for labels, Instrument Serif italic for one or two words inside a big heading. Never more than three families on a screen. *Source:* NYT and Monocle (taste references).
+
+**LT-04 Line length 45 to 75 characters for reading.** Max width around 68ch for long text. *Source:* Bringhurst; Material Design.
+
+**LT-05 Spacing on a 4px base, mostly 8.** Use 4, 8, 12, 16, 24, 32, 48, 64, 96. Related things sit closer than unrelated things. *Source:* Gestalt proximity; Refactoring UI.
+
+**LT-06 An editorial grid.** 12 columns on desktop, 4 on mobile, generous outer margins. Break the grid on purpose, once, for a hero moment. *Source:* Monocle, NYT.
+
+**LT-07 Rules and labels structure the page.** Sections are separated by a 2px ink rule with an Archivo caps label above the heading, magazine-style. *Source:* Monocle; existing skill.
+
+**LT-08 Align to a few edges.** Fewer alignment lines read as calm and premium. Centre alignment only for short hero text. *Source:* Refactoring UI; Apple.
+
+**LT-09 Numbers line up.** Use tabular figures (`font-variant-numeric: tabular-nums`) in tables, prices and stats. Right-align numeric columns. *Source:* NYT data graphics.
+
+**LT-10 Headings are balanced.** `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs. No orphans in hero text.
+
+**LT-11 Images earn their space.** Photography with a point of view (Soho House, Monocle), never generic stock (anti-references). Every image has a reason and alt text, or is marked decorative.
