@@ -11,7 +11,7 @@ const buttonVariants = cva(
     "transition-[background-color,color,box-shadow,transform] duration-fast ease-ds active:scale-[.97] motion-reduce:active:scale-100",
     "outline-none focus-visible:focus-ring",
     "disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-foreground disabled:border-transparent disabled:no-underline",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 dense:[&_svg:not([class*='size-'])]:size-4",
   ],
   {
     variants: {
@@ -32,10 +32,10 @@ const buttonVariants = cva(
         blue: "bg-pop-blue text-pop-blue-foreground hover:brightness-95",
       },
       size: {
-        sm: "min-h-control-sm px-5.5 text-base",
-        default: "min-h-control px-7.5 text-[18px]",
-        lg: "min-h-control-lg px-9.5 text-xl [&_svg:not([class*='size-'])]:size-6",
-        icon: "size-13 p-0",
+        sm: "min-h-control-sm px-5.5 text-base dense:px-3.5",
+        default: "min-h-control px-7.5 text-[18px] dense:px-4 dense:text-base",
+        lg: "min-h-control-lg px-9.5 text-xl [&_svg:not([class*='size-'])]:size-6 dense:px-5 dense:text-base dense:[&_svg:not([class*='size-'])]:size-5",
+        icon: "size-13 p-0 dense:size-control",
         "icon-sm": "size-control-sm p-0",
       },
     },

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stat-tile",
+  "title": "Stat Tile",
+  "description": "Headline number: label, value, change, period. StatGrid lays tiles out.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/stat-tile.tsx",
+      "content": "import * as React from \"react\"\nimport { ArrowDownRight, ArrowUpRight, ChevronRight, Minus } from \"lucide-react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface StatChange {\n  /** The change as people should read it, with its sign: \"+18m\", \"−3\", \"+12%\". */\n  value: string\n  direction: \"up\" | \"down\" | \"flat\"\n  /**\n   * Is this change good news? Colours the change: good = success, bad = warning, neutral = muted.\n   * Red is never used here: danger means errors only (BRAND-03).\n   */\n  sentiment?: \"good\" | \"bad\" | \"neutral\"\n}\n\nconst sentimentClass = {\n  good: \"text-success\",\n  bad: \"text-warning\",\n  neutral: \"text-muted-foreground\",\n}\nconst directionWord = { up: \"Up\", down: \"Down\", flat: \"No change\" }\nconst DirectionIcon = { up: ArrowUpRight, down: ArrowDownRight, flat: Minus }\n\n/**\n * A headline number. Reads in this order (data-viz playbook): label, number, change, period.\n * Put a <Sparkline> in `trend` for the shape over time. Pass `href` to make the whole tile a link.\n */\nfunction StatTile({\n  label,\n  value,\n  change,\n  period,\n  trend,\n  href,\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"div\">, \"children\"> & {\n  label: string\n  value: React.ReactNode\n  change?: StatChange\n  /** What the change compares against: \"vs last week\", \"this month\". */\n  period?: string\n  trend?: React.ReactNode\n  href?: string\n}) {\n  const Icon = change ? DirectionIcon[change.direction] : null\n  const body = (\n    <>\n      <p className=\"m-0 flex items-center justify-between gap-2 text-small font-medium text-muted-foreground\">\n        {label}\n        {href && <ChevronRight className=\"size-4 shrink-0 text-foreground\" aria-hidden />}\n      </p>\n      <div className=\"flex items-end justify-between gap-3\">\n        <p className=\"m-0 font-display text-[40px] font-bold leading-none tracking-[-0.02em] tabular-nums dense:text-[28px]\">{value}</p>\n        {trend}\n      </div>\n      {(change || period) && (\n        <p className=\"m-0 flex flex-wrap items-center gap-x-1.5 text-small\">\n          {change && Icon && (\n            <span className={cn(\"inline-flex items-center gap-1 font-semibold\", sentimentClass[change.sentiment ?? \"neutral\"])}>\n              <Icon className=\"size-4\" aria-hidden strokeWidth={2.5} />\n              <span className=\"sr-only\">{directionWord[change.direction]}</span>\n              {change.value}\n            </span>\n          )}\n          {period && <span className=\"text-muted-foreground\">{period}</span>}\n        </p>\n      )}\n    </>\n  )\n  const tile = \"grid content-start gap-2 rounded-lg border border-border bg-surface p-6 text-foreground dense:gap-1.5 dense:p-4\"\n  if (href) {\n    return (\n      <div data-slot=\"stat-tile\" className={cn(\"grid\", className)} {...props}>\n        <a\n          href={href}\n          className={cn(tile, \"no-underline transition-colors duration-fast hover:border-foreground hover:bg-surface-2 outline-none focus-visible:focus-ring\")}\n        >\n          {body}\n        </a>\n      </div>\n    )\n  }\n  return (\n    <div data-slot=\"stat-tile\" className={cn(tile, className)} {...props}>\n      {body}\n    </div>\n  )\n}\n\n/** Lays tiles out in a row that wraps: 1 column on phones, up to 4 on wide screens. */\nfunction StatGrid({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"stat-grid\"\n      className={cn(\"grid grid-cols-[repeat(auto-fit,minmax(min(100%,15rem),1fr))] gap-4 dense:gap-3\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { StatGrid, StatTile }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

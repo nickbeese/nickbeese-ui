@@ -11,7 +11,7 @@ const menuSurface =
   "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
 
 const menuItem =
-  "relative flex min-h-11 cursor-pointer select-none items-center gap-2.5 rounded-sm px-3 py-2 text-base outline-none " +
+  "relative flex min-h-11 cursor-pointer select-none items-center gap-2.5 rounded-sm px-3 py-2 text-base outline-none dense:min-h-9 dense:py-1.5 " +
   "data-[highlighted]:bg-surface-2 data-[highlighted]:shadow-[inset_0_0_0_2px_var(--foreground)] " +
   "data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground " +
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"

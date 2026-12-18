@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "title": "Page Header",
+  "description": "PageHeader (h1, context, freshness, actions) and DashboardSection (ink rule + caps h2).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/page-header.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * The top of a dashboard page: one h1, an optional line of context, and the page's actions.\n * `meta` is for freshness (\"Updated 08:12\") so people know the numbers are current.\n */\nfunction PageHeader({\n  title,\n  description,\n  meta,\n  actions,\n  className,\n}: {\n  title: React.ReactNode\n  description?: React.ReactNode\n  meta?: React.ReactNode\n  actions?: React.ReactNode\n  className?: string\n}) {\n  return (\n    <header data-slot=\"page-header\" className={cn(\"mb-8 flex flex-wrap items-end justify-between gap-4 dense:mb-6\", className)}>\n      <div className=\"grid min-w-0 gap-1.5\">\n        <h1 className=\"m-0 font-display text-h1 font-bold\">{title}</h1>\n        {description && <p className=\"m-0 max-w-[65ch] text-muted-foreground\">{description}</p>}\n        {meta && <p className=\"m-0 text-small text-muted-foreground\">{meta}</p>}\n      </div>\n      {actions && <div className=\"flex flex-wrap items-center gap-2\">{actions}</div>}\n    </header>\n  )\n}\n\n/**\n * A group of blocks on a page, under a 2px ink rule with a caps label (the system's section style).\n * The label is a real h2, so the page outline makes sense.\n */\nfunction DashboardSection({\n  title,\n  action,\n  className,\n  children,\n  ...props\n}: Omit<React.ComponentProps<\"section\">, \"title\"> & { title: string; action?: React.ReactNode }) {\n  const id = React.useId()\n  return (\n    <section data-slot=\"dashboard-section\" aria-labelledby={id} className={cn(\"mb-10 grid gap-4 dense:mb-8 dense:gap-3\", className)} {...props}>\n      <div className=\"flex min-h-control-sm items-center justify-between gap-3 border-t-2 border-foreground pt-3\">\n        <h2 id={id} className=\"font-label-caps m-0 text-xs text-muted-foreground\">\n          {title}\n        </h2>\n        {action}\n      </div>\n      {children}\n    </section>\n  )\n}\n\nexport { DashboardSection, PageHeader }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

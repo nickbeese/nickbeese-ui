@@ -18,6 +18,12 @@ for (const [name, v] of Object.entries(t.color)) {
   light[name] = v.light;
   dark[name] = v.dark;
 }
+// data-viz colours (COL-06): chart-series-1..4, chart-ink, chart-muted, chart-grid, chart-axis
+for (const [name, v] of Object.entries(t.chart ?? {})) {
+  if (skip(name)) continue;
+  light[`chart-${name}`] = v.light;
+  dark[`chart-${name}`] = v.dark;
+}
 // shadcn-compatible aliases so stock shadcn components and blocks still look right
 const aliases = {
   card: "var(--surface)",
@@ -54,6 +60,20 @@ for (const [k, v] of Object.entries(t.size)) theme[`spacing-${k}`] = v;
 theme["ease-ds"] = t.motion.ease;
 theme["duration-fast"] = t.motion.fast;
 
+// Dense mode: the same variable names, smaller values, scoped to .dense
+const denseVars = {};
+for (const [k, v] of Object.entries(t.dense?.text ?? {})) {
+  denseVars[`text-${k}`] = v.size;
+  denseVars[`text-${k}--line-height`] = v.lineHeight;
+}
+for (const [k, v] of Object.entries(t.dense?.size ?? {})) denseVars[`spacing-${k}`] = v;
+// Tailwind's own text-sm / text-base / text-lg also shrink inside .dense, so stock classes follow along
+for (const [tw, ours] of [["sm", "small"], ["base", "body"], ["lg", "body-lg"]]) {
+  const v = t.dense?.text?.[ours];
+  if (v) { denseVars[`text-${tw}`] = v.size; denseVars[`text-${tw}--line-height`] = v.lineHeight; }
+}
+const denseBase = { "font-size": "var(--text-body)", "line-height": "var(--text-body--line-height)" };
+
 const decl = (obj, indent = "  ") =>
   Object.entries(obj).map(([k, v]) => `${indent}--${k}: ${v};`).join("\n");
 
@@ -87,8 +107,8 @@ const sharedCss = `
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-body);
-    font-size: 16px;
-    line-height: 1.55;
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
@@ -127,6 +147,12 @@ ${decl(dark)}
 ${decl(dark, "    ")}
   }
 }
+
+/* Dense mode: class="dense" on <html> or any container. Same names, tool-sized values. */
+.dense {
+${decl(denseVars)}
+${Object.entries(denseBase).map(([k, v]) => `  ${k}: ${v};`).join("\n")}
+}
 `;
 writeFileSync(join(root, "src/styles/tokens.css"), tokensCss);
 // Standalone copy with fonts, for plain HTML pages and Claude artifacts (no Tailwind needed)
@@ -138,7 +164,10 @@ writeFileSync(
 
 // Tailwind mapping (@theme inline) so classes like bg-brand, text-muted-foreground, rounded-md work
 const colorNames = [...Object.keys(light), ...Object.keys(pops), ...Object.keys(aliases)];
-const themeInline = `@theme inline {
+const themeInline = `/* \`dense:\` variant: styles that apply inside a .dense container. */
+@custom-variant dense (&:where(.dense, .dense *));
+
+@theme inline {
 ${colorNames.map((n) => `  --color-${n}: var(--${n});`).join("\n")}
 }
 /* Non-colour tokens are plain values (a var() pointing at itself would be circular). */
@@ -152,6 +181,16 @@ const resolve = (obj, scheme) =>
   Object.fromEntries(Object.entries(obj).map(([k, v]) => [k, v.replace(/^var\(--([\w-]+)\)$/, (_, n) => scheme[n])]))
 
 // ---- 2. registry theme item ----------------------------------------------------
+const scaled = (k) => k.startsWith("text-") || k.startsWith("spacing-")
+const regTheme = Object.fromEntries(Object.entries(theme).map(([k, v]) => [k, scaled(k) ? `var(--scale-${k})` : v]))
+const scaleDefaults = Object.fromEntries(Object.entries(theme).filter(([k]) => scaled(k)).map(([k, v]) => [`scale-${k}`, v]))
+const regDense = {
+  ...Object.fromEntries(
+    Object.entries(denseVars).map(([k, v]) => [/^text-(sm|base|lg)(--|$)/.test(k) ? `--${k}` : `--scale-${k}`, v])
+  ),
+  ...denseBase,
+}
+
 const reg = JSON.parse(readFileSync(join(root, "registry.json"), "utf8"));
 const themeItem = {
   name: "theme",
@@ -160,9 +199,11 @@ const themeItem = {
   description: "All colour, font, radius, size and focus tokens for light and dark mode. Install this first.",
   dependencies: ["tw-animate-css"],
   // Registry gets literal values for aliases: shadcn only maps values it recognises as colours.
+  // shadcn writes `theme` into @theme inline (values baked into utilities), so the sizes Dense mode
+  // changes point at --scale-* variables instead, which .dense can override at runtime.
   cssVars: {
-    theme: theme,
-    light: { ...light, ...pops, ...resolve(aliases, light) },
+    theme: regTheme,
+    light: { ...light, ...pops, ...resolve(aliases, light), ...scaleDefaults },
     dark: { ...dark, ...resolve(aliases, dark) },
   },
   css: {
@@ -183,8 +224,10 @@ const themeItem = {
       "text-transform": "uppercase",
       "letter-spacing": "0.06em",
     },
+    "@custom-variant dense (&:where(.dense, .dense *))": {},
+    ".dense": regDense,
     "@layer base": {
-      body: { "font-family": "var(--font-body)", "line-height": "1.55" },
+      body: { "font-family": "var(--font-body)", "font-size": "var(--text-body)", "line-height": "var(--text-body--line-height)" },
       "h1, h2, h3, h4": { "font-family": "var(--font-display)", "letter-spacing": "-0.02em" },
       ":focus-visible": { outline: "2px solid transparent" },
       "a:focus-visible": {

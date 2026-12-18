@@ -101,7 +101,8 @@ for (const theme of ["light", "dark"]) {
       const ringPx = Math.max(0, ...spreads);
       const outlinePx = s.outlineStyle !== "none" && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.outlineColor) ? parseFloat(s.outlineWidth) : 0;
       const name = `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""} "${(el.getAttribute("aria-label") || el.textContent || el.value || "").trim().slice(0, 30)}"`;
-      return { name, ringPx, outlinePx, key: name + el.getBoundingClientRect().top };
+      const r = el.getBoundingClientRect();
+      return { name, ringPx, outlinePx, key: `${name}@${Math.round(r.left)},${Math.round(r.top + window.scrollY)}` };
     });
     if (!f) break;
     if (f.key === last) { if (++same >= 3) { add("error", "A11Y-06", "Possible keyboard trap", f.name); break; } } else same = 0;

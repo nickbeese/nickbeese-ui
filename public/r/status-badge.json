@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "status-badge",
+  "title": "Status Badge",
+  "description": "Status with an icon and a word: success, warning, danger, progress, neutral.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/badge.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/status-badge.tsx",
+      "content": "import * as React from \"react\"\nimport { CircleCheck, CircleDashed, CircleMinus, CircleX, Clock, TriangleAlert } from \"lucide-react\"\n\nimport { Badge } from \"@/components/ui/badge\"\nimport { cn } from \"@/lib/utils\"\n\nconst config = {\n  success: { variant: \"success\", Icon: CircleCheck },\n  warning: { variant: \"warning\", Icon: TriangleAlert },\n  /** Errors and failures only (BRAND-03). */\n  danger: { variant: \"danger\", Icon: CircleX },\n  progress: { variant: \"default\", Icon: Clock },\n  /** Finished without success: rejected, cancelled, declined. An outcome, not an error, so never red. */\n  closed: { variant: \"default\", Icon: CircleMinus },\n  neutral: { variant: \"default\", Icon: CircleDashed },\n} as const\n\nexport type Status = keyof typeof config\n\n/**\n * A status always shows an icon AND a word (COL-05, A11Y-09). The word is the children.\n * `danger` is for errors and failures only. Outcomes like rejected or cancelled use `closed`.\n * <StatusBadge status=\"warning\">Due Friday</StatusBadge>\n */\nfunction StatusBadge({ status, className, children, ...props }: React.ComponentProps<\"span\"> & { status: Status }) {\n  const { variant, Icon } = config[status]\n  return (\n    <Badge data-slot=\"status-badge\" data-status={status} variant={variant} className={cn(className)} {...props}>\n      <Icon aria-hidden strokeWidth={2} />\n      {children}\n    </Badge>\n  )\n}\n\nexport { StatusBadge }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

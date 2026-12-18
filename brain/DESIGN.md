@@ -20,6 +20,10 @@ colors:
     brand-text: "#00665D"
     danger: "#B3261E"
     danger-foreground: "#FFFFFF"
+    success: "#1A6B35"
+    success-foreground: "#FFFFFF"
+    warning: "#8A4B00"
+    warning-foreground: "#FFFFFF"
     disabled: "#E6E2DD"
     disabled-foreground: "#6E6964"
     focus-inner: "#FFFFFF"
@@ -43,6 +47,10 @@ colors:
     brand-text: "#2EE0CF"
     danger: "#FF8A7E"
     danger-foreground: "#0E0D0D"
+    success: "#6FD08C"
+    success-foreground: "#0E0D0D"
+    warning: "#FFB85C"
+    warning-foreground: "#0E0D0D"
     disabled: "#2A2726"
     disabled-foreground: "#9A948E"
     focus-inner: "#0E0D0D"
@@ -85,9 +93,45 @@ spacing:
   control-lg: 68px
   input: 52px
   focus-ring: 3px
+  row: 48px
+  row-compact: 40px
 motion:
   fast: 150ms
   ease: "cubic-bezier(.2,.7,.2,1)"
+charts:
+  light:
+    series-1: "#00918A"
+    series-2: "#1F3BFF"
+    series-3: "#D45A12"
+    series-4: "#8B3FD9"
+    ink: "#111010"
+    muted: "#8C8680"
+    grid: "#E3DED8"
+    axis: "#76716C"
+  dark:
+    series-1: "#00B3A3"
+    series-2: "#6F82FF"
+    series-3: "#E8701F"
+    series-4: "#B07AF0"
+    ink: "#F4F1EC"
+    muted: "#7A746E"
+    grid: "#2E2B29"
+    axis: "#8A847E"
+dense:
+  scale:
+    small: { size: 13px, lineHeight: 1.4 }
+    body: { size: 14px, lineHeight: 1.45 }
+    body-lg: { size: 16px, lineHeight: 1.5 }
+    h3: { size: 16px, lineHeight: 1.3 }
+    h2: { size: 20px, lineHeight: 1.2 }
+    h1: { size: 28px, lineHeight: 1.1 }
+  spacing:
+    control-sm: 36px
+    control: 36px
+    control-lg: 44px
+    input: 40px
+    row: 40px
+    row-compact: 32px
 ---
 <!-- GENERATED from tokens/tokens.json by scripts/build-design-md.mjs. Edit tokens.json or this script, not this file. -->
 
@@ -97,10 +141,10 @@ motion:
 Nick's personal design system, used for every interface made for him. Premium, bold and playful, inspired by vanschneider.com, the New York Times, Apple, GOV.UK, Monocle and Soho House: editorial confidence with total clarity. The full rules, process and review kit live in `brain/` (start with `CONSTITUTION.md`). Accessibility is the floor: WCAG 2.2 AA always, AAA where it costs little.
 
 ## Colors
-Ink (near-black / off-white) is the main action colour. Aqua `#00DCC8` is the brand moment, used as a fill with dark text; aqua-coloured text uses `brand-text`. Loud colours (lime, neon yellow, tangerine, electric blue) are a budget: one or two per view, as bands, tags or a single loud button. Red is for errors only. Pink is never used. **White never touches yellow.** Neutrals are warm. Light and dark themes are both designed.
+Ink (near-black / off-white) is the main action colour. Aqua `#00DCC8` is the brand moment, used as a fill with dark text; aqua-coloured text uses `brand-text`. Loud colours (lime, neon yellow, tangerine, electric blue) are a budget: one or two per view, as bands, tags or a single loud button. Red is for errors only; success (green) and warning (amber) always come with an icon and a word. Charts use their own tested series order (deep aqua, electric blue, deep tangerine, violet). Pink is never used. **White never touches yellow.** Neutrals are warm. Light and dark themes are both designed.
 
 ## Typography
-Inter Tight for headings (700 to 800), Inter for body (16px / 1.55), Archivo 600 at 125% width in caps for labels, Instrument Serif italic for one or two accent words inside big headings. All free (OFL). Dense tools use a smaller scale (see `brain/modes/dense.md`).
+Inter Tight for headings (700 to 800), Inter for body (16px / 1.55), Archivo 600 at 125% width in caps for labels, Instrument Serif italic for one or two accent words inside big headings. All free (OFL). Dense tools use a smaller scale: add `class="dense"` (see `brain/modes/dense.md`).
 
 ## Layout
 4px base, mostly multiples of 8. Editorial grid: 12 columns desktop, 4 mobile. Sections separated by a 2px ink rule with a caps label. 45 to 75 characters per line for reading. Reflows at 320px and 200% zoom.
@@ -118,7 +162,7 @@ Soft rectangles, never pills: 6px tags, 12px buttons and inputs, 16px cards, 24p
 Plain with a playful edge. Plain when people are getting something done or fixing a problem; personality in headlines, empty states and brand moments. Never joke in errors or about money or data. Buttons are verbs, sentence case, front-loaded. See `brain/rules/content.md`.
 
 ## Components
-18 shadcn/ui-based components in `registry/default/ui/`: button, label, input, textarea, select, checkbox, radio-group, switch, tabs, card, dialog, dropdown-menu, tooltip, sonner (toasts), badge, avatar, table, alert. Install from the shadcn registry in `public/r/`. Focus: two-tone ring, 3px white + 3px ink (light) or 3px ink + 3px white (dark); on bright fills a 3px ink ring.
+18 shadcn/ui-based components in `registry/default/ui/`: button, label, input, textarea, select, checkbox, radio-group, switch, tabs, card, dialog, dropdown-menu, tooltip, sonner (toasts), badge, avatar, table, alert. Plus a Dense dashboard kit: dashboard-shell, page-header, stat-tile, sparkline, chart-card, line-chart, bar-chart, status-badge, empty-state, activity-list. Install from the shadcn registry in `public/r/`. Focus: two-tone ring, 3px white + 3px ink (light) or 3px ink + 3px white (dark); on bright fills a 3px ink ring.
 
 ## Do's and Don'ts
 - Do use tokens; don't hard-code colours.
