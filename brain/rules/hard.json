@@ -23,6 +23,7 @@
     { "id": "SYS-01", "rule": "No hard-coded colours in app code. Use tokens (CSS variables or Tailwind token classes).", "source": "Design system", "check": "lint-source" },
     { "id": "SYS-02", "rule": "No invented tokens or components. Missing ones are flagged in memory/gaps.md.", "source": "Design system", "check": "manual" },
     { "id": "SYS-03", "rule": "Both themes are designed and checked. Dark mode is not an afterthought.", "source": "Nick, 2026-12-09", "check": "check-tokens, audit-page (dark screenshots)" },
+    { "id": "LT-12", "rule": "Cards need a ground. White cards (--surface or --canvas-card) sit on the grey --canvas, never on white or the near-white --background. A card must differ from what it sits on by fill (canvas vs card), not by a hairline border alone.", "source": "Nick's portfolio deck (grey canvas, white cards) and feedback 2026-12-18; Refactoring UI (depth through contrast between layers); Material 3 surface tones", "check": "audit-page (cards: rounded panels at least 160x100px whose fill matches their parent's)" },
     { "id": "COPY-01", "rule": "No placeholder copy (lorem ipsum, 'Title here', 'Button'). Buttons start with a verb.", "source": "Constitution P4; GOV.UK content style guide", "check": "lint-source" },
     { "id": "ETHICS-01", "rule": "No dark patterns: no fake urgency, confirmshaming, hidden costs, pre-ticked consent or hard-to-find cancel.", "source": "Anti-references; deceptive.design", "check": "manual" }
   ]
