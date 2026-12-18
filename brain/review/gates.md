@@ -8,7 +8,8 @@
    If a script can't run in the environment (no Node, no browser), say so and do the matching manual checks from `rules/a11y.md`.
 3. **Critique by the separate reviewer** (`nickbeese-design-review` skill), all five lenses (Sketch mode: usability and accessibility only).
 4. **No severity 3 or 4 findings,** no WCAG failures.
-5. **Up to three fix rounds.** After the third, show the work anyway, with open issues listed plainly. Never claim a pass that didn't happen.
+5. **Severity 2 findings on the page's main control or on phone layout get fixed before hand-off,** not left for later. If one is left, name it in the hand-off note.
+6. **Up to three fix rounds.** After the third, show the work anyway, with open issues listed plainly. Never claim a pass that didn't happen.
 
 ## The hand-off note to Nick
 

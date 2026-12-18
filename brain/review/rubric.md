@@ -12,6 +12,8 @@
 
 Any failed hard rule (`rules/hard.json`) or script error is automatically severity 4.
 
+Always at least severity 3, even when it still technically works: the person can't tell which option is selected, or the main control of the page looks broken on a phone (wrapping, spilling, misaligned). People judge the whole page by its main control.
+
 ## Scores (per lens, 1 to 5)
 
 | Score | Meaning |

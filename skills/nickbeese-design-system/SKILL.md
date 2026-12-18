@@ -162,6 +162,7 @@ Dashboard kit (`<REGISTRY>/dashboard.json`, Dense by default): dashboard-shell, 
 - Toasts and tooltips are never the only place important info lives.
 - Respect `prefers-reduced-motion`; no autoplaying motion over 5 seconds.
 - Content reflows at 320px wide and at 200% zoom.
+- Selected states are unmistakable (A11Y-12): segmented controls, tabs and radio cards show the selected option as a solid ink fill (`--primary` / `--primary-foreground`) plus a tick and weight 600, equal-width options that never wrap on phones, and badges outside the option. Check every option selected, at 390px, in both themes.
 
 ## 9. Manual pass (when scripts can't run)
 

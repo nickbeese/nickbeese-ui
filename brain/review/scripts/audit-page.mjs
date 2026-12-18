@@ -2,7 +2,7 @@
 // Renders a page and checks it against the brain's hard rules:
 //   axe-core WCAG 2.2 AA scan (A11Y-01, A11Y-10), focus walk (A11Y-04, A11Y-06),
 //   target sizes (A11Y-05), reflow at 320px and 200% zoom (A11Y-07), reduced motion (A11Y-08),
-//   forced-colours focus fallback (A11Y-11), and a screenshot matrix: light + dark x desktop, 320px, 200% zoom.
+//   forced-colours focus fallback (A11Y-11), selection states of radio groups and tabs (A11Y-12), and a screenshot matrix: light + dark x desktop, 320px, 200% zoom.
 // Needs Playwright (preinstalled in Claude's cloud sandbox, or `npm i -D playwright`) and axe-core (devDependency).
 // Usage: node brain/review/scripts/audit-page.mjs <url-or-html-file> [--dense] [--out dir]
 import { createRequire } from "node:module";
@@ -86,6 +86,67 @@ for (const theme of ["light", "dark"]) {
     }
   }
 
+  // 3b. Selection states (A11Y-12): segmented controls, radio groups, tabs, toggle buttons.
+  // Puts every option into its selected state, at desktop, 390px and 320px, and checks that
+  // (a) the selected option differs from the others by a fill or border at least 3:1 apart,
+  // (b) no option's content wraps or spills out of its box, and saves a screenshot of each state.
+  {
+    const groups = await page.evaluate(() => {
+      const out = [];
+      const names = [...new Set([...document.querySelectorAll("input[type=radio][name]")].map((r) => r.name))];
+      for (const n of names) out.push({ kind: "radio", key: n, opts: [...document.querySelectorAll(`input[type=radio][name="${n}"]`)].map((r) => r.id).filter(Boolean) });
+      document.querySelectorAll("[role=tablist]").forEach((tl, i) => { tl.dataset.auditGroup = "tabs" + i; out.push({ kind: "tab", key: "tabs" + i, opts: [...tl.querySelectorAll("[role=tab]")].map((t, j) => (t.dataset.auditOpt = `tabs${i}-${j}`)) }); });
+      return out.filter((g) => g.opts.length > 1 && g.opts.length <= 6);
+    });
+    for (const g of groups) {
+      for (const [vp, w] of [["desktop", 1280], ["w390", 390], ["w320", 320]]) {
+        await page.setViewportSize({ width: w, height: 844 });
+        for (const id of g.opts) {
+          const sel = g.kind === "radio" ? `#${id}` : `[data-audit-opt="${id}"]`;
+          const res = await page.evaluate(({ sel, kind }) => {
+            const el = document.querySelector(sel); if (!el) return null;
+            if (kind === "radio") { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); } else el.click();
+            const box = (e) => (kind === "radio" ? (e.id && document.querySelector(`label[for="${e.id}"]`)) || e.closest("label") || e : e);
+            const peers = kind === "radio" ? [...document.querySelectorAll(`input[type=radio][name="${el.name}"]`)] : [...el.closest("[role=tablist]").querySelectorAll("[role=tab]")];
+            const rgb = (c) => { const m = c.match(/[\d.]+/g); return m ? m.slice(0, 4).map(Number) : [0, 0, 0, 0]; };
+            const bgOf = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if ((c[3] ?? 1) > 0.5) return c; } return [255, 255, 255, 1]; };
+            const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+            const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+            const edge = (e) => { const s = getComputedStyle(e); const w = parseFloat(s.borderTopWidth); const inset = /inset/.test(s.boxShadow); return { border: w >= 2 && s.borderTopStyle !== "none" ? rgb(s.borderTopColor) : null, inset }; };
+            const me = box(el), others = peers.filter((p) => p !== el).map(box);
+            const myBg = bgOf(me);
+            // Compare fills; a 2px+ border on the selected option only also counts as the indicator
+            const minRatio = Math.min(...others.map((o) => { const e1 = edge(me), e2 = edge(o); let r = ratio(myBg, bgOf(o)); if (e1.border && !e2.border) r = Math.max(r, ratio(e1.border, bgOf(o))); return r; }));
+            // Wrap/spill: every visible child box inside the option, and all children on one line
+            const issues = [];
+            for (const b of [me, ...others]) {
+              const r = b.getBoundingClientRect();
+              const kids = [...b.querySelectorAll("*")].filter((k) => { const kr = k.getBoundingClientRect(); return kr.width > 2 && kr.height > 2 && getComputedStyle(k).position !== "absolute"; });
+              if (kids.some((k) => { const kr = k.getBoundingClientRect(); return kr.top < r.top - 1 || kr.bottom > r.bottom + 1 || kr.left < r.left - 1 || kr.right > r.right + 1; })) issues.push(`"${b.textContent.trim().slice(0, 24)}" content spills out of its box`);
+              const direct = [...b.children].filter((k) => k.getBoundingClientRect().height > 2 && getComputedStyle(k).position !== "absolute");
+              const lh = parseFloat(getComputedStyle(b).lineHeight) || parseFloat(getComputedStyle(b).fontSize) * 1.3;
+              const textLines = Math.round((b.scrollHeight - parseFloat(getComputedStyle(b).paddingTop) - parseFloat(getComputedStyle(b).paddingBottom)) / lh);
+              const tops = direct.map((k) => { const kr = k.getBoundingClientRect(); return kr.top + kr.height / 2; });
+              if ((tops.length > 1 && Math.max(...tops) - Math.min(...tops) > 6) || (!direct.length && textLines > 1 && r.height > 60)) issues.push(`"${b.textContent.trim().slice(0, 24)}" wraps onto two lines`);
+            }
+            return { label: me.textContent.trim().slice(0, 24), minRatio: Math.round(minRatio * 100) / 100, issues: [...new Set(issues)] };
+          }, { sel, kind: g.kind });
+          if (!res) continue;
+          await page.waitForTimeout(60);
+          if (vp === "w390") await page.screenshot({ path: join(outDir, `${theme}-state-${g.key}-${id}.png`.replace(/[^\w.-]/g, "_")) });
+          if (theme === "light" || vp === "desktop") {
+            if (res.minRatio < 3) add("error", "A11Y-12", `Selected state not distinct enough: "${res.label}" (${theme}, ${vp})`, `selected vs unselected fill/border ${res.minRatio}:1, needs 3:1 (WCAG 1.4.11)`);
+            for (const i of res.issues) add("error", "A11Y-12", `Option layout breaks when "${res.label}" is selected (${theme}, ${vp})`, i);
+          }
+        }
+        // put the first option back
+        await page.evaluate(({ sel, kind }) => { const el = document.querySelector(sel); if (!el) return; if (kind === "radio") { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); } else el.click(); }, { sel: g.kind === "radio" ? `#${g.opts[0]}` : `[data-audit-opt="${g.opts[0]}"]`, kind: g.kind });
+      }
+    }
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+  }
+
   // 4. Focus walk (transitions off so we read the final ring, not a frame mid-animation)
   await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
   await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
@@ -149,7 +210,7 @@ const uniq = [...new Map(findings.map((f) => [`${f.level}|${f.id}|${f.msg}|${f.d
 const errors = uniq.filter((f) => f.level === "error");
 const md = [`# Page audit`, ``, `Target: ${target}  `, `Mode: ${dense ? "Dense" : "default"} (min target ${minTarget}px)  `, `Result: **${errors.length ? "FAIL" : "PASS"}**, ${errors.length} errors, ${uniq.filter((f) => f.level === "warn").length} warnings`, ``,
   `| Level | Rule | Finding | Detail |`, `|---|---|---|---|`, ...uniq.map((f) => `| ${f.level} | ${f.id} | ${f.msg} | ${f.detail.replace(/\|/g, "\\|")} |`), ``,
-  `Screenshots: light/dark x desktop, zoom200, w320, plus a focus sample per theme`].join("\n");
+  `Screenshots: light/dark x desktop, zoom200, w320, a focus sample per theme, and every selection state at 390px`].join("\n");
 writeFileSync(join(outDir, "report.md"), md);
 writeFileSync(join(outDir, "report.json"), JSON.stringify({ target, dense, findings: uniq }, null, 2));
 console.log(md);
