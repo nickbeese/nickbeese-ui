@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 
 /**
  * `variant="showcase"`: the white card on a grey canvas (Band tone="canvas"). No border,
- * 24px radius and more room; for portfolio, case study and deck-style pages.
+ * 16px radius, 32px padding. On a stage band it turns dark (stage-card); for portfolio, case study and deck-style pages.
  */
 function Card({ className, variant = "default", ...props }: React.ComponentProps<"div"> & { variant?: "default" | "showcase" }) {
   return (
@@ -14,7 +14,7 @@ function Card({ className, variant = "default", ...props }: React.ComponentProps
       className={cn(
         "grid gap-3.5 text-foreground",
         variant === "default" && "rounded-lg bg-surface border border-border p-7 dense:gap-3 dense:p-5",
-        variant === "showcase" && "content-start gap-5 rounded-xl bg-canvas-card p-7 sm:p-10",
+        variant === "showcase" && "content-start gap-5 rounded-lg bg-canvas-card p-7 sm:p-8",
         className
       )}
       {...props}

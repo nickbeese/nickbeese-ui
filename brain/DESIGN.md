@@ -9,7 +9,7 @@ colors:
     muted-foreground: "#4A4642"
     surface: "#FFFFFF"
     surface-2: "#F2EFEB"
-    canvas: "#ECEAE6"
+    canvas: "#F4F3F1"
     canvas-card: "#FFFFFF"
     border: "#E3DED8"
     border-strong: "#76716C"
@@ -35,6 +35,7 @@ colors:
     stage: "#111010"
     stage-foreground: "#F4F1EC"
     stage-muted: "#B4AEA7"
+    stage-card: "#2F2D2C"
   dark:
     background: "#0E0D0D"
     foreground: "#F4F1EC"
@@ -67,6 +68,7 @@ colors:
     stage: "#111010"
     stage-foreground: "#F4F1EC"
     stage-muted: "#B4AEA7"
+    stage-card: "#2F2D2C"
   pop:
     lime: "#C5F035"
     lime-foreground: "#111010"

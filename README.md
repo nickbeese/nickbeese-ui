@@ -11,7 +11,7 @@ Nick's personal design system: colours, fonts, focus rings and ready-made React 
 | `tokens/tokens.json` | **The one file to edit.** Every colour, font, size and corner radius lives here. |
 | `scripts/` | Small scripts that turn `tokens.json` into CSS other code can use. |
 | `src/styles/` | The generated CSS (don't edit by hand; run `npm run tokens`). |
-| `registry/default/ui/` | The 18 components (button, input, dialog…) plus 10 dashboard blocks (stat tile, charts, app shell…) and 5 showcase blocks (cover, logo row, chapter divider…). Built on shadcn/ui + Radix, restyled with our tokens. |
+| `registry/default/ui/` | The 18 components (button, input, dialog…) plus 10 dashboard blocks (stat tile, charts, app shell…) and 10 showcase blocks (cover, chapter divider, big number, phase timeline…). Built on shadcn/ui + Radix, restyled with our tokens. |
 | `public/r/` | The "registry": one JSON file per component, so any new app can install them with one command. |
 | `public/tokens.css` | One stylesheet with every token + fonts, for plain HTML pages. |
 | `brain/` | **The design brain:** principles, rules with sources, modes, taste, playbooks, patterns, the review kit and check scripts. Start with [`brain/README.md`](brain/README.md). |
@@ -31,7 +31,7 @@ npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/m
 
 # the dashboard kit: theme + app shell, stat tiles, charts, status badges, empty states, activity feed
 npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/dashboard.json
-# the showcase kit: grey canvas + white cards, dark cover and chapter dividers, logo strip
+# the showcase kit: grey canvas + white cards, dark cover and case-study dividers, slide headers and footers, big numbers, quotes, phase timeline
 npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/showcase.json
 ```
 

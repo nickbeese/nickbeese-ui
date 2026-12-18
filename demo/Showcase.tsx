@@ -1,16 +1,21 @@
 import * as React from "react"
-import { ArrowRight, Moon, Sun, Tv } from "lucide-react"
+import { Moon, Sun } from "lucide-react"
 
 import { Band } from "@/components/ui/band"
+import { BigNumber } from "@/components/ui/big-number"
 import { Button } from "@/components/ui/button"
-import { Card, CardDescription, CardEyebrow, CardTitle } from "@/components/ui/card"
+import { Card, CardEyebrow } from "@/components/ui/card"
 import { ChapterDivider } from "@/components/ui/chapter-divider"
 import { Accent, Cover } from "@/components/ui/cover"
-import { FactList } from "@/components/ui/fact-list"
 import { LogoRow } from "@/components/ui/logo-row"
+import { PhaseTimeline } from "@/components/ui/phase-timeline"
+import { PullQuote } from "@/components/ui/pull-quote"
+import { SectionFooter } from "@/components/ui/section-footer"
+import { SectionHeader } from "@/components/ui/section-header"
 
-// The showcase kit, laid out like a portfolio deck. Logos are left out on purpose
-// (they're other companies' marks): LogoRow falls back to the name as a wordmark.
+// The showcase kit, laid out like Nick's portfolio deck. Company logos are left out on
+// purpose (they're other companies' marks): components fall back to the name as a wordmark.
+// This repo is public, so colleague names and business figures from the deck are left out too.
 const career = [
   { name: "Hallmark", from: "2001", to: "2004" },
   { name: "BBC", from: "2004", to: "2014" },
@@ -36,85 +41,79 @@ export function Showcase() {
         </Button>
       </div>
 
-      <Cover
-        title={<>Nick<br />Beese</>}
-        lead={<>Principal Product Designer and <Accent>Accessibility leader</Accent></>}
-      >
+      <Cover title={<>Nick<br />Beese</>} lead={<>Principal Product Designer and <Accent>Accessibility leader</Accent></>}>
         <LogoRow items={career} />
       </Cover>
 
       <main id="main">
-        <Band tone="canvas" aria-labelledby="kit">
-          <div className="mb-10 grid gap-3">
-            <p className="font-label-caps m-0 text-xs text-muted-foreground">Showcase kit</p>
-            <h2 id="kit" className="m-0 font-display text-h1 font-bold">Grey canvas, white cards, <Accent>dark</Accent> chapters</h2>
-          </div>
-          <div className="grid gap-5 md:grid-cols-3">
-            <Card variant="showcase">
-              <CardEyebrow>Band · canvas</CardEyebrow>
-              <CardTitle>The grey canvas</CardTitle>
-              <CardDescription>Most of a story sits on the canvas, so white cards read as objects you can pick up. In dark mode the canvas sits a step lighter than the stage, so chapters still separate.</CardDescription>
-            </Card>
-            <Card variant="showcase">
-              <CardEyebrow>Card · showcase</CardEyebrow>
-              <CardTitle>White cards</CardTitle>
-              <CardDescription>No border, 24px corners, generous padding. Lead with a caps eyebrow, then one idea per card.</CardDescription>
-            </Card>
-            <Card variant="showcase">
-              <CardEyebrow>Band · stage</CardEyebrow>
-              <CardTitle>Dark chapters</CardTitle>
-              <CardDescription>The cover and chapter dividers stay dark in both themes. Text, links and focus rings switch automatically inside.</CardDescription>
-            </Card>
-          </div>
+        <Band tone="canvas" aria-labelledby="why">
+          <SectionHeader id="why" title="Why I joined ID.me" />
+          <ol className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
+            {["Modernize", "Fix + lead accessibility", "Mentor and grow the team"].map((t, i) => (
+              <li key={t}>
+                <Card variant="showcase" className="h-full min-h-56 content-between">
+                  <CardEyebrow>{String(i + 1).padStart(2, "0")}</CardEyebrow>
+                  <p className="m-0 font-display text-h1 font-bold leading-[1.05] tracking-[-.02em]">{t}</p>
+                </Card>
+              </li>
+            ))}
+          </ol>
+          <SectionFooter name="ID.me" />
         </Band>
 
         <ChapterDivider
-          number="03"
-          logo={<Tv size={48} strokeWidth={2} />}
-          title="Prime Video"
-          summary="A chapter divider: number, logo (any SVG in currentColor; this one is a stand-in), the chapter's name, one line of summary and a few facts."
+          title={<>Case study<br />01</>}
           facts={[
-            { label: "Years", value: "2014 → 2023" },
-            { label: "Chapter", value: "3 of 4" },
+            { label: "My role", value: "Design lead, with a PM, 3 engineers, 1 QE and security" },
+            { label: "Problem", value: "Video selfie had costly drop-offs" },
+            { label: "What I did", value: "Cut 14 screens to 6, simplified the UX, and fixed devices and camera permissions" },
+            { label: "Result", value: "Improved pass rates" },
           ]}
+          name="ID.me"
+          label="Video selfie module"
         />
 
-        <Band tone="canvas" aria-labelledby="layout">
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-            <Card variant="showcase" className="lg:row-span-2">
-              <CardEyebrow>Layout</CardEyebrow>
-              <h2 id="layout" className="m-0 font-display text-h1 font-bold">Mix card sizes for rhythm</h2>
-              <p className="m-0 text-body-lg text-muted-foreground">
-                A tall card carries the argument; the smaller cards hold facts and proof. Keep gaps at 20px so the canvas shows as clean gutters.
-              </p>
+        <Band tone="canvas" aria-labelledby="impact">
+          <SectionHeader id="impact" kicker="Case study 01: Video selfie module" title="Delete + combine" />
+          <div className="grid gap-5 md:grid-cols-2">
+            <Card variant="showcase">
+              <BigNumber label="Screens, desktop to smartphone" value="14 → 6" unit="screens" />
             </Card>
             <Card variant="showcase">
-              <CardEyebrow>Facts inside a card</CardEyebrow>
-              <FactList
-                facts={[
-                  { label: "Corners", value: "24px" },
-                  { label: "Padding", value: "40px (28 on phones)" },
-                  { label: "Gap", value: "20px" },
-                ]}
-              />
-            </Card>
-            <Card variant="showcase">
-              <CardEyebrow>Big number</CardEyebrow>
-              <p className="m-0 font-display text-[clamp(2.5rem,6vw,4rem)] font-extrabold leading-none tracking-[-.03em] tabular-nums">16.9:1</p>
-              <p className="m-0 text-muted-foreground">Contrast of text on the stage band. Muted text there is 8.6:1.</p>
+              <BigNumber label="Accessibility training" value="823" unit="people trained" />
             </Card>
           </div>
+          <SectionFooter name="ID.me" label="Video selfie module" />
         </Band>
 
-        <Band tone="stage" aria-labelledby="next">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 id="next" className="m-0 font-display text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-none tracking-[-.03em]">
-              Thanks for <Accent>watching</Accent>
-            </h2>
-            <Button asChild>
-              <a href="#/">See the components <ArrowRight aria-hidden="true" /></a>
-            </Button>
+        <Band tone="stage" aria-labelledby="atv">
+          <SectionHeader id="atv" kicker="Case study 02: tvOS app" title="Prime Video on Apple TV" />
+          <div className="grid gap-4 md:grid-cols-3">
+            <PullQuote source="MacRumors">Clunky navigation and horrible playback controls</PullQuote>
+            <PullQuote source="MacRumors">The fast forward / back feature is so cumbersome it is basically useless.</PullQuote>
+            <PullQuote source="MacRumors">You literally can’t even scrub through the video.</PullQuote>
           </div>
+          <SectionFooter name="Prime Video" label="tvOS app" />
+        </Band>
+
+        <Band tone="canvas" aria-labelledby="phases">
+          <SectionHeader id="phases" kicker="Case study 02: tvOS app" title="Phasing plan" />
+          <PhaseTimeline
+            label="Phasing plan"
+            phases={[
+              { title: "Phase 1 · Beta", status: "current", items: ["Sign-in and profiles", "Browse", "Detail page", "Playback navigation", "Search"] },
+              { title: "Phase 2 · Launch", items: ["In-app purchases", "Accessibility and settings", "Live", "My Stuff", "Metadata", "SharePlay and picture in picture"] },
+              { title: "Phase 3 · After launch", items: ["X-Ray", "In-app survey", "Out-of-app voice search", "Onboarding", "Feature parity in search"] },
+            ]}
+          />
+          <SectionFooter name="Prime Video" label="tvOS app" />
+        </Band>
+
+        <Band as="footer" tone="stage" aria-labelledby="thanks" fill>
+          <h2 id="thanks" className="m-0 mb-16 font-display text-[clamp(3rem,10vw,8.5rem)] font-extrabold uppercase leading-[.9] tracking-[-.035em]">
+            Thank you.
+          </h2>
+          <LogoRow items={career} />
         </Band>
       </main>
     </>

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "phase-timeline",
+  "title": "Phase Timeline",
+  "description": "Plan in phases: line with a dot per phase, name, scope as outlined tags.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/phase-timeline.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype Phase = {\n  title: string\n  /** done and current get a solid dot; next gets an open ring. Always also said in words for screen readers. */\n  status?: \"done\" | \"current\" | \"next\"\n  items?: string[]\n}\n\nconst statusWord = { done: \"done\", current: \"current phase\", next: \"planned\" } as const\n\n/**\n * A plan in phases: a line with a dot per phase, the phase name, and its scope as outlined tags.\n * Stacks on phones.\n */\nfunction PhaseTimeline({ phases, label = \"Phases\", className }: { phases: Phase[]; label?: string; className?: string }) {\n  return (\n    <ol aria-label={label} data-slot=\"phase-timeline\" className={cn(\"m-0 grid list-none gap-8 p-0 md:grid-cols-[repeat(auto-fit,minmax(0,1fr))] md:gap-6\", className)}>\n      {phases.map((p) => {\n        const status = p.status ?? \"next\"\n        return (\n          <li key={p.title} className=\"group grid content-start gap-3\">\n            <div className=\"relative flex h-5 items-center\" aria-hidden=\"true\">\n              <span className=\"absolute inset-x-0 top-1/2 border-t-2 border-foreground md:-right-6 md:group-last:right-0\" />\n              <span\n                className={cn(\n                  \"relative size-5 rounded-full border-2 border-foreground\",\n                  status === \"next\" ? \"bg-canvas\" : \"bg-foreground\"\n                )}\n              />\n            </div>\n            <h3 className=\"m-0 font-display text-h3 font-bold\">\n              {p.title}\n              <span className=\"sr-only\"> ({statusWord[status]})</span>\n            </h3>\n            {p.items && p.items.length > 0 && (\n              <ul className=\"m-0 flex list-none flex-wrap gap-2 p-0\">\n                {p.items.map((item) => (\n                  <li key={item} className=\"font-label-caps rounded-sm border-[1.5px] border-foreground px-2.5 py-1 text-[11px] leading-4\">\n                    {item}\n                  </li>\n                ))}\n              </ul>\n            )}\n          </li>\n        )\n      })}\n    </ol>\n  )\n}\n\nexport { type Phase, PhaseTimeline }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

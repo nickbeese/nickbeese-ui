@@ -8,7 +8,7 @@
   --muted-foreground: #4A4642;
   --surface: #FFFFFF;
   --surface-2: #F2EFEB;
-  --canvas: #ECEAE6;
+  --canvas: #F4F3F1;
   --canvas-card: #FFFFFF;
   --border: #E3DED8;
   --border-strong: #76716C;
@@ -34,6 +34,7 @@
   --stage: #111010;
   --stage-foreground: #F4F1EC;
   --stage-muted: #B4AEA7;
+  --stage-card: #2F2D2C;
   --chart-series-1: #00918A;
   --chart-series-2: #1F3BFF;
   --chart-series-3: #D45A12;
@@ -133,6 +134,7 @@
   --stage: #111010;
   --stage-foreground: #F4F1EC;
   --stage-muted: #B4AEA7;
+  --stage-card: #2F2D2C;
   --chart-series-1: #00B3A3;
   --chart-series-2: #6F82FF;
   --chart-series-3: #E8701F;
@@ -176,6 +178,7 @@
     --stage: #111010;
     --stage-foreground: #F4F1EC;
     --stage-muted: #B4AEA7;
+    --stage-card: #2F2D2C;
     --chart-series-1: #00B3A3;
     --chart-series-2: #6F82FF;
     --chart-series-3: #E8701F;

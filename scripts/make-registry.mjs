@@ -49,7 +49,12 @@ const showcase = {
   cover: [[], ["band"], "Opening band: huge caps title, lead with a serif Accent, footer slot (LogoRow). Stage by default.", []],
   "logo-row": [[], [], "Career or client strip: rule, logos in currentColor, years under each. A real ordered list.", []],
   "fact-list": [[], [], "Label/value facts (role, team, years) as a <dl> under thin rules.", []],
-  "chapter-divider": [[], ["band", "fact-list"], "Chapter break: number, logo, big h2, summary and facts. Stage by default.", []],
+  "section-header": [[], [], "Kicker in sentence case, then a big bold title (the deck's slide title).", []],
+  "section-footer": [[], [], "Thin rule, small logo and the story's name (the deck's slide footer).", []],
+  "big-number": [[], [], "Caps label, huge value, what it counts. For showcase cards.", []],
+  "pull-quote": [[], [], "Quote card: source in caps, words in bold italic. White on canvas, dark on stage.", []],
+  "phase-timeline": [[], [], "Plan in phases: line with a dot per phase, name, scope as outlined tags.", []],
+  "chapter-divider": [[], ["band", "fact-list", "section-footer"], "Case study break: huge caps title, 'Label: value' brief, rule with logo and name. Stage by default.", []],
 }
 
 const items = [
@@ -105,7 +110,7 @@ const items = [
     name: "showcase",
     type: "registry:block",
     title: "Showcase kit",
-    description: "Theme plus band, cover, logo-row, fact-list, chapter-divider and card (showcase variant).",
+    description: "Theme plus band, cover, logo-row, section-header, section-footer, fact-list, big-number, pull-quote, phase-timeline, chapter-divider and card (showcase variant).",
     registryDependencies: [u("theme"), u("utils"), u("card"), ...Object.keys(showcase).map(u)],
     files: [],
   },

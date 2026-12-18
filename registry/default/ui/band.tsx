@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils"
 const tones = {
   canvas: "bg-canvas text-foreground",
   stage:
-    "bg-stage text-stage-foreground [--foreground:var(--stage-foreground)] [--muted-foreground:var(--stage-muted)] [--border:var(--stage-muted)] [--border-strong:var(--stage-foreground)] [--brand-text:var(--brand)] [--primary:var(--stage-foreground)] [--primary-foreground:var(--stage)] [--primary-hover:var(--stage-muted)] [--focus-inner:var(--stage)] [--focus-outer:var(--stage-foreground)]",
+    "bg-stage text-stage-foreground [--foreground:var(--stage-foreground)] [--muted-foreground:var(--stage-muted)] [--border:var(--stage-muted)] [--border-strong:var(--stage-foreground)] [--brand-text:var(--brand)] [--primary:var(--stage-foreground)] [--primary-foreground:var(--stage)] [--primary-hover:var(--stage-muted)] [--focus-inner:var(--stage)] [--focus-outer:var(--stage-foreground)] [--canvas-card:var(--stage-card)]",
   page: "bg-background text-foreground",
   brand:
     "bg-brand text-brand-foreground [--foreground:var(--brand-foreground)] [--muted-foreground:var(--brand-foreground)] [--border:var(--brand-foreground)] [--border-strong:var(--brand-foreground)] [--focus-inner:var(--brand)] [--focus-outer:var(--brand-foreground)]",

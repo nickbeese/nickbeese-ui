@@ -4,54 +4,44 @@ import { cn } from "@/lib/utils"
 
 import { Band, type BandTone } from "@/components/ui/band"
 import { type Fact, FactList } from "@/components/ui/fact-list"
+import { SectionFooter } from "@/components/ui/section-footer"
 
 /**
- * Chapter break in a long story (the deck's divider slide): number, logo, title,
- * a line of summary and a few facts. Its title is a real h2, so the page outline holds.
- * Stage (dark) by default; canvas or brand also work.
+ * Chapter break in a long story (the deck's "CASE STUDY 01" slide): a huge caps title,
+ * a few "Label: value" lines (role, problem, what I did, result), then the rule with a
+ * logo and the chapter's name. The title is a real h2, so the page outline holds.
+ * Stage (dark) by default.
  */
 function ChapterDivider({
-  number,
   title,
-  logo,
-  summary,
   facts,
+  summary,
+  logo,
+  name,
+  label,
   tone = "stage",
   className,
   ...props
 }: Omit<React.ComponentProps<"section">, "title" | "ref"> & {
-  number?: string
   title: React.ReactNode
-  /** Inline SVG or <img alt=""> in currentColor. Decorative: say the name in the title or facts. */
-  logo?: React.ReactNode
-  summary?: React.ReactNode
   facts?: Fact[]
+  summary?: React.ReactNode
+  /** Decorative logo for the footer; `name` is what screen readers hear. */
+  logo?: React.ReactNode
+  name?: string
+  /** The chapter's name in the footer ("Video selfie module"). */
+  label?: React.ReactNode
   tone?: BandTone
 }) {
   const id = React.useId()
   return (
-    <Band tone={tone} aria-labelledby={id} className={cn("sm:py-32", className)} innerClassName="grid gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16" {...props}>
-      <div className="grid gap-6">
-        {(number || logo) && (
-          <div className="flex items-center gap-5">
-            {number && <span className="font-display text-h2 font-bold leading-none tabular-nums text-muted-foreground">{number}</span>}
-            {logo && (
-              <span aria-hidden="true" className="flex h-12 items-center [&_img]:max-h-12 [&_img]:w-auto [&_svg]:max-h-12 [&_svg]:w-auto">
-                {logo}
-              </span>
-            )}
-          </div>
-        )}
-        <h2 id={id} className="m-0 font-display text-[clamp(2.5rem,7vw,5.5rem)] font-extrabold leading-[.95] tracking-[-.03em] text-balance">
-          {title}
-        </h2>
-      </div>
-      {(summary || facts) && (
-        <div className="grid gap-8">
-          {summary && <p className="m-0 max-w-[45ch] text-body-lg">{summary}</p>}
-          {facts && <FactList facts={facts} />}
-        </div>
-      )}
+    <Band tone={tone} aria-labelledby={id} className={cn("sm:py-32", className)} innerClassName="grid gap-8 sm:gap-10" {...props}>
+      <h2 id={id} className="m-0 font-display text-[clamp(3rem,10vw,8.5rem)] font-extrabold uppercase leading-[.9] tracking-[-.035em] text-balance">
+        {title}
+      </h2>
+      {summary && <p className="m-0 max-w-[55ch] text-body-lg">{summary}</p>}
+      {facts && <FactList layout="inline" facts={facts} />}
+      {name && <SectionFooter className="mt-2 sm:mt-4" logo={logo} name={name} label={label} />}
     </Band>
   )
 }

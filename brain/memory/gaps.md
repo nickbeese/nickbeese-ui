@@ -22,4 +22,4 @@ Questions the brain couldn't answer and missing pieces. This is the roadmap. New
 - [ ] **Component docs.** None of the 18 components has a page in the `patterns/component-doc-template.md` format yet.
 - [ ] **Exemplars.** Only the v0.9 style sheet so far.
 - [ ] **Band separation in dark.** No rule sets a minimum luminance step between adjacent bands or tones in dark mode (showcase review, 2026-12-18). Proposal: >= 1.2:1 or a hairline, checked by brain:tokens.
-- [ ] **Showcase kit vs the real deck.** Built from the deck's title slide and Nick's description; match the divider and card slides once the full deck is available.
+- [ ] **Showcase: screen strips and callout tags.** The deck's numbered screen strips ("14 → 6 screens" with delete/combine tags) and before/after phone pairs aren't components yet.

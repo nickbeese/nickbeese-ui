@@ -34,6 +34,7 @@
   --color-stage: var(--stage);
   --color-stage-foreground: var(--stage-foreground);
   --color-stage-muted: var(--stage-muted);
+  --color-stage-card: var(--stage-card);
   --color-chart-series-1: var(--chart-series-1);
   --color-chart-series-2: var(--chart-series-2);
   --color-chart-series-3: var(--chart-series-3);

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "section-footer",
+  "title": "Section Footer",
+  "description": "Thin rule, small logo and the story's name (the deck's slide footer).",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/section-footer.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * The deck's slide footer: a thin rule across the section, then a small logo and an\n * optional label (\"Video selfie module\"). Tells people which story they're in.\n * The logo is decorative; pass `name` so screen readers hear the organisation.\n */\nfunction SectionFooter({\n  logo,\n  name,\n  label,\n  className,\n}: {\n  /** Inline SVG (fill=\"currentColor\") or <img alt=\"\">. Falls back to the name as a wordmark. */\n  logo?: React.ReactNode\n  name: string\n  label?: React.ReactNode\n  className?: string\n}) {\n  return (\n    <div data-slot=\"section-footer\" className={cn(\"mt-12 flex min-h-12 items-center gap-4 border-t border-foreground pt-4 sm:mt-16\", className)}>\n      {logo ? (\n        <>\n          <span aria-hidden=\"true\" className=\"flex h-6 items-center [&_img]:max-h-6 [&_img]:w-auto [&_svg]:max-h-6 [&_svg]:w-auto\">\n            {logo}\n          </span>\n          <span className=\"sr-only\">{name}</span>\n        </>\n      ) : (\n        <span className=\"font-display text-body font-bold\">{name}</span>\n      )}\n      {label && <span className=\"text-small font-semibold\">{label}</span>}\n    </div>\n  )\n}\n\nexport { SectionFooter }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

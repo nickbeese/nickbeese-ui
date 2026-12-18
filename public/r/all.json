@@ -40,6 +40,11 @@
     "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/cover.json",
     "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/logo-row.json",
     "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/fact-list.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/section-header.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/section-footer.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/big-number.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/pull-quote.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/phase-timeline.json",
     "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/chapter-divider.json"
   ],
   "files": [],

@@ -57,6 +57,8 @@ const pairs = [
   ["A11Y-03", "border-strong", "canvas-card", 3, "Control border on showcase card"],
   ["A11Y-01", "stage-foreground", "stage", 4.5, "Text on stage band"],
   ["A11Y-01", "stage-muted", "stage", 4.5, "Muted text on stage band"],
+  ["A11Y-01", "stage-foreground", "stage-card", 4.5, "Text on stage card"],
+  ["A11Y-01", "stage-muted", "stage-card", 4.5, "Muted text on stage card"],
   ["A11Y-01", "primary-foreground", "primary", 4.5, "Primary button label"],
   ["A11Y-01", "primary-foreground", "primary-hover", 4.5, "Primary button label (hover)"],
   ["A11Y-01", "brand-foreground", "brand", 4.5, "Text on aqua"],
