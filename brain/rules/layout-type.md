@@ -21,3 +21,5 @@
 **LT-10 Headings are balanced.** `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs. No orphans in hero text.
 
 **LT-11 Images earn their space.** Photography with a point of view (Soho House, Monocle), never generic stock (anti-references). Every image has a reason and alt text, or is marked decorative.
+
+**LT-12 Cards need a ground.** White cards sit on the grey canvas (`--canvas` #F4F3F1 light, #1C1A19 dark; cards `--canvas-card`, white / #2A2725). Never put white cards on a white or near-white page: the hairline border is all that separates them and the page goes flat. The grey canvas creates elevation and hierarchy without shadows. Plain text pages with no cards can stay on `--background`. Use one ground per region: canvas behind the card grid, and full-width bands (stage, brand, pop) for the moments between. *Source:* Nick's portfolio deck and feedback (2026-12-18); Refactoring UI, "depth"; Material 3 surface tones.
