@@ -54,6 +54,8 @@
           "muted-foreground": "#4A4642",
           "surface": "#FFFFFF",
           "surface-2": "#F2EFEB",
+          "canvas": "#ECEAE6",
+          "canvas-card": "#FFFFFF",
           "border": "#E3DED8",
           "border-strong": "#76716C",
           "primary": "#111010",
@@ -75,6 +77,9 @@
           "focus-outer": "#111010",
           "focus-halo": "rgba(0,0,0,0)",
           "overlay": "rgba(17,16,16,.55)",
+          "stage": "#111010",
+          "stage-foreground": "#F4F1EC",
+          "stage-muted": "#B4AEA7",
           "chart-series-1": "#00918A",
           "chart-series-2": "#1F3BFF",
           "chart-series-3": "#D45A12",
@@ -134,6 +139,8 @@
           "muted-foreground": "#B4AEA7",
           "surface": "#181716",
           "surface-2": "#221F1E",
+          "canvas": "#1C1A19",
+          "canvas-card": "#2A2725",
           "border": "#2E2B29",
           "border-strong": "#8A847E",
           "primary": "#F4F1EC",
@@ -155,6 +162,9 @@
           "focus-outer": "#FFFFFF",
           "focus-halo": "#FFFFFF",
           "overlay": "rgba(0,0,0,.7)",
+          "stage": "#111010",
+          "stage-foreground": "#F4F1EC",
+          "stage-muted": "#B4AEA7",
           "chart-series-1": "#00B3A3",
           "chart-series-2": "#6F82FF",
           "chart-series-3": "#E8701F",
@@ -818,6 +828,111 @@
       ]
     },
     {
+      "name": "band",
+      "type": "registry:ui",
+      "title": "Band",
+      "description": "Full-width band: canvas (grey, for white showcase cards), stage (always dark), page or brand.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/band.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "cover",
+      "type": "registry:ui",
+      "title": "Cover",
+      "description": "Opening band: huge caps title, lead with a serif Accent, footer slot (LogoRow). Stage by default.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/band.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/cover.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "logo-row",
+      "type": "registry:ui",
+      "title": "Logo Row",
+      "description": "Career or client strip: rule, logos in currentColor, years under each. A real ordered list.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/logo-row.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "fact-list",
+      "type": "registry:ui",
+      "title": "Fact List",
+      "description": "Label/value facts (role, team, years) as a <dl> under thin rules.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/fact-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chapter-divider",
+      "type": "registry:ui",
+      "title": "Chapter Divider",
+      "description": "Chapter break: number, logo, big h2, summary and facts. Stage by default.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/band.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/fact-list.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/chapter-divider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "showcase",
+      "type": "registry:block",
+      "title": "Showcase kit",
+      "description": "Theme plus band, cover, logo-row, fact-list, chapter-divider and card (showcase variant).",
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/card.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/band.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/cover.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/logo-row.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/fact-list.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/chapter-divider.json"
+      ],
+      "files": []
+    },
+    {
       "name": "dashboard",
       "type": "registry:block",
       "title": "Dashboard kit",
@@ -844,7 +959,7 @@
       "name": "all",
       "type": "registry:block",
       "title": "Everything",
-      "description": "Theme plus every component and dashboard block in one go.",
+      "description": "Theme plus every component, dashboard block and showcase block in one go.",
       "registryDependencies": [
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
@@ -877,7 +992,12 @@
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/dashboard-shell.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/page-header.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/empty-state.json",
-        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/activity-list.json"
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/activity-list.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/band.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/cover.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/logo-row.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/fact-list.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/chapter-divider.json"
       ],
       "files": []
     }

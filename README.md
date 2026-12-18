@@ -11,12 +11,12 @@ Nick's personal design system: colours, fonts, focus rings and ready-made React 
 | `tokens/tokens.json` | **The one file to edit.** Every colour, font, size and corner radius lives here. |
 | `scripts/` | Small scripts that turn `tokens.json` into CSS other code can use. |
 | `src/styles/` | The generated CSS (don't edit by hand; run `npm run tokens`). |
-| `registry/default/ui/` | The 18 components (button, input, dialog…) plus 10 dashboard blocks (stat tile, charts, app shell…). Built on shadcn/ui + Radix, restyled with our tokens. |
+| `registry/default/ui/` | The 18 components (button, input, dialog…) plus 10 dashboard blocks (stat tile, charts, app shell…) and 5 showcase blocks (cover, logo row, chapter divider…). Built on shadcn/ui + Radix, restyled with our tokens. |
 | `public/r/` | The "registry": one JSON file per component, so any new app can install them with one command. |
 | `public/tokens.css` | One stylesheet with every token + fonts, for plain HTML pages. |
 | `brain/` | **The design brain:** principles, rules with sources, modes, taste, playbooks, patterns, the review kit and check scripts. Start with [`brain/README.md`](brain/README.md). |
 | `skills/` | Two Claude skills: `nickbeese-design-system` (the front door for any UI) and `nickbeese-design-review` (the reviewer). |
-| `demo/` | The preview page showing every component (`#/`) and a sample dashboard (`#/dashboard`). |
+| `demo/` | The preview page showing every component (`#/`) a sample dashboard (`#/dashboard`) and a showcase page (`#/showcase`). |
 
 ## Use it in a new app
 
@@ -31,6 +31,8 @@ npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/m
 
 # the dashboard kit: theme + app shell, stat tiles, charts, status badges, empty states, activity feed
 npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/dashboard.json
+# the showcase kit: grey canvas + white cards, dark cover and chapter dividers, logo strip
+npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/showcase.json
 ```
 
 **Dense mode** (tools and dashboards): add `class="dense"` to `<html>` or any container. Text, buttons, inputs and table rows shrink to the Dense sizes (14px body, 36px buttons, 40px inputs). `DashboardShell` turns it on for you.

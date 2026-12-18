@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-row",
+  "title": "Logo Row",
+  "description": "Career or client strip: rule, logos in currentColor, years under each. A real ordered list.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/logo-row.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype LogoRowItem = {\n  /** The organisation's name. Read by screen readers; the logo itself is hidden from them. */\n  name: string\n  /** An inline SVG (fill=\"currentColor\") or <img alt=\"\"> so it follows the band's text colour. Falls back to the name as a wordmark. */\n  logo?: React.ReactNode\n  from: string\n  /** Leave out for \"Now\". */\n  to?: string\n}\n\n/**\n * Career or client strip: a rule, then logos in equal columns with the years under each.\n * Logos take the band's text colour, so they work on stage, canvas and page.\n */\nfunction LogoRow({ items, label = \"Where I've worked\", className }: { items: LogoRowItem[]; label?: string; className?: string }) {\n  return (\n    <ol\n      aria-label={label}\n      data-slot=\"logo-row\"\n      className={cn(\n        \"m-0 grid list-none grid-cols-2 gap-x-6 gap-y-8 border-t-2 border-current p-0 pt-6 sm:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]\",\n        className\n      )}\n    >\n      {items.map((item) => (\n        <li key={item.name + item.from} className=\"grid content-start gap-3\">\n          <span className=\"flex h-10 items-center [&_img]:max-h-10 [&_img]:w-auto [&_svg]:max-h-10 [&_svg]:w-auto\" aria-hidden={item.logo ? true : undefined}>\n            {item.logo ?? <span className=\"font-display text-h3 font-bold\">{item.name}</span>}\n          </span>\n          {item.logo && <span className=\"sr-only\">{item.name}</span>}\n          <span className=\"font-label-caps text-xs text-muted-foreground tabular-nums\">\n            <time dateTime={item.from}>{item.from}</time>\n            <span aria-hidden=\"true\" className=\"font-body\"> → </span>\n            <span className=\"sr-only\"> to </span>\n            {item.to ? <time dateTime={item.to}>{item.to}</time> : \"Now\"}\n          </span>\n        </li>\n      ))}\n    </ol>\n  )\n}\n\nexport { LogoRow, type LogoRowItem }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
