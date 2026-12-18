@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chapter-divider",
+  "title": "Chapter Divider",
+  "description": "Case study break: huge caps title, 'Label: value' brief, rule with logo and name. Stage by default.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/band.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/fact-list.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/section-footer.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/chapter-divider.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Band, type BandTone } from \"@/components/ui/band\"\nimport { type Fact, FactList } from \"@/components/ui/fact-list\"\nimport { SectionFooter } from \"@/components/ui/section-footer\"\n\n/**\n * Chapter break in a long story (the deck's \"CASE STUDY 01\" slide): a huge caps title,\n * a few \"Label: value\" lines (role, problem, what I did, result), then the rule with a\n * logo and the chapter's name. The title is a real h2, so the page outline holds.\n * Stage (dark) by default.\n */\nfunction ChapterDivider({\n  title,\n  facts,\n  summary,\n  logo,\n  name,\n  label,\n  tone = \"stage\",\n  className,\n  ...props\n}: Omit<React.ComponentProps<\"section\">, \"title\" | \"ref\"> & {\n  title: React.ReactNode\n  facts?: Fact[]\n  summary?: React.ReactNode\n  /** Decorative logo for the footer; `name` is what screen readers hear. */\n  logo?: React.ReactNode\n  name?: string\n  /** The chapter's name in the footer (\"Video selfie module\"). */\n  label?: React.ReactNode\n  tone?: BandTone\n}) {\n  const id = React.useId()\n  return (\n    <Band tone={tone} aria-labelledby={id} className={cn(\"sm:py-32\", className)} innerClassName=\"grid gap-8 sm:gap-10\" {...props}>\n      <h2 id={id} className=\"m-0 font-display text-[clamp(3rem,10vw,8.5rem)] font-extrabold uppercase leading-[.9] tracking-[-.035em] text-balance\">\n        {title}\n      </h2>\n      {summary && <p className=\"m-0 max-w-[55ch] text-body-lg\">{summary}</p>}\n      {facts && <FactList layout=\"inline\" facts={facts} />}\n      {name && <SectionFooter className=\"mt-2 sm:mt-4\" logo={logo} name={name} label={label} />}\n    </Band>\n  )\n}\n\nexport { ChapterDivider }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -8,6 +8,8 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
+  --color-canvas: var(--canvas);
+  --color-canvas-card: var(--canvas-card);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-primary: var(--primary);
@@ -29,6 +31,10 @@
   --color-focus-outer: var(--focus-outer);
   --color-focus-halo: var(--focus-halo);
   --color-overlay: var(--overlay);
+  --color-stage: var(--stage);
+  --color-stage-foreground: var(--stage-foreground);
+  --color-stage-muted: var(--stage-muted);
+  --color-stage-card: var(--stage-card);
   --color-chart-series-1: var(--chart-series-1);
   --color-chart-series-2: var(--chart-series-2);
   --color-chart-series-3: var(--chart-series-3);

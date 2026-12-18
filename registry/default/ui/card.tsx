@@ -2,14 +2,29 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+/**
+ * `variant="showcase"`: the white card on a grey canvas (Band tone="canvas"). No border,
+ * 16px radius, 32px padding. On a stage band it turns dark (stage-card); for portfolio, case study and deck-style pages.
+ */
+function Card({ className, variant = "default", ...props }: React.ComponentProps<"div"> & { variant?: "default" | "showcase" }) {
   return (
     <div
       data-slot="card"
-      className={cn("grid gap-3.5 rounded-lg border border-border bg-surface p-7 text-foreground dense:gap-3 dense:p-5", className)}
+      data-variant={variant}
+      className={cn(
+        "grid gap-3.5 text-foreground",
+        variant === "default" && "rounded-lg bg-surface border border-border p-7 dense:gap-3 dense:p-5",
+        variant === "showcase" && "content-start gap-5 rounded-lg bg-canvas-card p-7 sm:p-8",
+        className
+      )}
       {...props}
     />
   )
+}
+
+/** Small caps label above a card title ("Case study", "2019"). */
+function CardEyebrow({ className, ...props }: React.ComponentProps<"p">) {
+  return <p data-slot="card-eyebrow" className={cn("font-label-caps m-0 text-xs text-muted-foreground", className)} {...props} />
 }
 
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
@@ -37,4 +52,4 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="card-footer" className={cn("mt-1.5 flex flex-wrap items-center gap-3", className)} {...props} />
 }
 
-export { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
+export { Card, CardContent, CardEyebrow, CardDescription, CardFooter, CardHeader, CardTitle }

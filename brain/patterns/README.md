@@ -13,4 +13,5 @@ Proven solutions to common problems, adapted from two openly licensed sources an
 | `navigation.md` | Headers, menus, tabs, pagination, breadcrumbs, skip links | GOV.UK, GEL |
 | `media.md` | Cards, promos, carousels, video controls, share tools | GEL |
 | `filter-and-tables.md` | Filter and sort, data tables | GEL, GOV.UK |
+| `showcase.md` | Portfolio and case-study pages: stage cover, grey canvas with white cards, chapter dividers, logo strip | Nick's portfolio deck |
 | `component-doc-template.md` | How every component in this system is documented | GOV.UK |

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fact-list",
+  "title": "Fact List",
+  "description": "Label/value facts (role, team, years) as a <dl> under thin rules.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/fact-list.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\ntype Fact = { label: string; value: React.ReactNode }\n\n/**\n * Short facts as label/value pairs (role, team, years, outcome). A real <dl>.\n * - grid: columns that fit the space, each fact under a thin rule.\n * - inline: one fact per line, \"Label: value\" with the label bold (the deck's case study brief).\n */\nfunction FactList({ facts, layout = \"grid\", className }: { facts: Fact[]; layout?: \"grid\" | \"inline\"; className?: string }) {\n  if (layout === \"inline\") {\n    return (\n      <dl data-slot=\"fact-list\" className={cn(\"m-0 grid max-w-[75ch] gap-1.5\", className)}>\n        {facts.map((f) => (\n          <div key={f.label}>\n            <dt className=\"inline font-semibold\">{f.label}: </dt>\n            <dd className=\"m-0 inline\">{f.value}</dd>\n          </div>\n        ))}\n      </dl>\n    )\n  }\n  return (\n    <dl data-slot=\"fact-list\" className={cn(\"m-0 grid grid-cols-[repeat(auto-fit,minmax(9rem,1fr))] gap-x-6 gap-y-5\", className)}>\n      {facts.map((f) => (\n        <div key={f.label} className=\"grid content-start gap-1.5 border-t border-border pt-3\">\n          <dt className=\"font-label-caps text-xs text-muted-foreground\">{f.label}</dt>\n          <dd className=\"m-0 font-display text-body-lg font-medium leading-snug\">{f.value}</dd>\n        </div>\n      ))}\n    </dl>\n  )\n}\n\nexport { type Fact, FactList }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

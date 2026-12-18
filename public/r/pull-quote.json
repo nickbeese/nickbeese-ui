@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pull-quote",
+  "title": "Pull Quote",
+  "description": "Quote card: source in caps, words in bold italic. White on canvas, dark on stage.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/pull-quote.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\n/**\n * A quote card: where it came from in caps, then the words in bold italic.\n * Works on canvas (white card) and stage (dark card). Quote real people only, as said.\n */\nfunction PullQuote({ source, children, className }: { source: string; children: React.ReactNode; className?: string }) {\n  return (\n    <figure data-slot=\"pull-quote\" className={cn(\"m-0 grid content-start gap-3 rounded-lg bg-canvas-card p-6 sm:p-7\", className)}>\n      <figcaption className=\"font-label-caps order-first text-xs text-muted-foreground\">{source}</figcaption>\n      <blockquote className=\"m-0 font-display text-body-lg font-semibold italic leading-snug\">\n        <p className=\"m-0\">“{children}”</p>\n      </blockquote>\n    </figure>\n  )\n}\n\nexport { PullQuote }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

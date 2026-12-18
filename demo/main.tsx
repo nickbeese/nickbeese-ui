@@ -3,8 +3,9 @@ import { createRoot } from "react-dom/client"
 import "../src/styles/globals.css"
 import { App } from "./App"
 import { Dashboard } from "./Dashboard"
+import { Showcase } from "./Showcase"
 
-// Two pages: the component sheet (#/) and the dashboard kit (#/dashboard).
+// Three pages: the component sheet (#/), the dashboard kit (#/dashboard) and the showcase kit (#/showcase).
 function Root() {
   const [hash, setHash] = useState(window.location.hash)
   useEffect(() => {
@@ -12,7 +13,9 @@ function Root() {
     window.addEventListener("hashchange", on)
     return () => window.removeEventListener("hashchange", on)
   }, [])
-  return hash.startsWith("#/dashboard") ? <Dashboard /> : <App />
+  if (hash.startsWith("#/dashboard")) return <Dashboard />
+  if (hash.startsWith("#/showcase")) return <Showcase />
+  return <App />
 }
 
 createRoot(document.getElementById("root")!).render(

@@ -43,6 +43,20 @@ const dashboard = {
   "activity-list": [[], [], "Newest-first feed with real <time> elements.", []],
 }
 
+// Showcase kit (Loud): portfolio, case study and deck-style pages. Grey canvas + white cards, dark stage bands.
+const showcase = {
+  band: [[], [], "Full-width band: canvas (grey, for white showcase cards), stage (always dark), page or brand.", []],
+  cover: [[], ["band"], "Opening band: huge caps title, lead with a serif Accent, footer slot (LogoRow). Stage by default.", []],
+  "logo-row": [[], [], "Career or client strip: rule, logos in currentColor, years under each. A real ordered list.", []],
+  "fact-list": [[], [], "Label/value facts (role, team, years) as a <dl> under thin rules.", []],
+  "section-header": [[], [], "Kicker in sentence case, then a big bold title (the deck's slide title).", []],
+  "section-footer": [[], [], "Thin rule, small logo and the story's name (the deck's slide footer).", []],
+  "big-number": [[], [], "Caps label, huge value, what it counts. For showcase cards.", []],
+  "pull-quote": [[], [], "Quote card: source in caps, words in bold italic. White on canvas, dark on stage.", []],
+  "phase-timeline": [[], [], "Plan in phases: line with a dot per phase, name, scope as outlined tags.", []],
+  "chapter-divider": [[], ["band", "fact-list", "section-footer"], "Case study break: huge caps title, 'Label: value' brief, rule with logo and name. Stage by default.", []],
+}
+
 const items = [
   {
     name: "utils",
@@ -83,6 +97,23 @@ const items = [
     registryDependencies: [u("theme"), u("utils"), ...libs.map(u), ...reg.map(u)],
     files: [{ path: `registry/default/ui/${name}.tsx`, type: "registry:ui" }],
   })),
+  ...Object.entries(showcase).map(([name, [deps, reg, description, libs]]) => ({
+    name,
+    type: "registry:ui",
+    title: name.replace(/(^|-)(\w)/g, (_, s, c) => (s ? " " : "") + c.toUpperCase()),
+    description,
+    dependencies: deps,
+    registryDependencies: [u("theme"), u("utils"), ...libs.map(u), ...reg.map(u)],
+    files: [{ path: `registry/default/ui/${name}.tsx`, type: "registry:ui" }],
+  })),
+  {
+    name: "showcase",
+    type: "registry:block",
+    title: "Showcase kit",
+    description: "Theme plus band, cover, logo-row, section-header, section-footer, fact-list, big-number, pull-quote, phase-timeline, chapter-divider and card (showcase variant).",
+    registryDependencies: [u("theme"), u("utils"), u("card"), ...Object.keys(showcase).map(u)],
+    files: [],
+  },
   {
     name: "dashboard",
     type: "registry:block",
@@ -95,8 +126,8 @@ const items = [
     name: "all",
     type: "registry:block",
     title: "Everything",
-    description: "Theme plus every component and dashboard block in one go.",
-    registryDependencies: [u("theme"), u("utils"), u("format"), u("chart-utils"), ...Object.keys(ui).map(u), ...Object.keys(dashboard).map(u)],
+    description: "Theme plus every component, dashboard block and showcase block in one go.",
+    registryDependencies: [u("theme"), u("utils"), u("format"), u("chart-utils"), ...Object.keys(ui).map(u), ...Object.keys(dashboard).map(u), ...Object.keys(showcase).map(u)],
     files: [],
   },
 ]

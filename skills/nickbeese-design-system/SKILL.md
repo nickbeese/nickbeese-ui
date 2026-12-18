@@ -147,6 +147,8 @@ Components: button, label, input, textarea, select, checkbox, radio-group, switc
 
 Dashboard kit (`<REGISTRY>/dashboard.json`, Dense by default): dashboard-shell, page-header (+ DashboardSection), stat-tile (+ StatGrid), sparkline, chart-card, line-chart, bar-chart, status-badge, empty-state, activity-list. Dense mode is `class="dense"` on `<html>` or a container; components shrink via the `dense:` variant.
 
+Showcase kit (`<REGISTRY>/showcase.json`, Loud), from Nick's portfolio deck: band (`tone` canvas | stage | page | brand), cover (+ Accent), logo-row, section-header (sentence-case kicker + big bold title), section-footer (thin rule + small logo + story name, ends every section), chapter-divider ("CASE STUDY 01" caps title + "Label: value" brief + footer), big-number, pull-quote, phase-timeline, fact-list, and Card `variant="showcase"` (+ CardEyebrow). For portfolio, case-study and deck-style pages: stage cover, grey canvas with white cards, stage dividers. See `patterns/showcase.md`. In HTML artifacts: canvas `#F4F3F1`/`#1C1A19`, card `#FFFFFF`/`#2A2725`, stage `#111010` with `#F4F1EC` text, `#B4AEA7` muted and `#2F2D2C` cards, in both themes.
+
 - Button variants: `default` (ink), `brand` (aqua), `outline`, `ghost` (underlined), `danger`, `lime`, `yellow`, `orange`, `blue`. Sizes `sm`, `default`, `lg`, `icon`, `icon-sm`.
 - Badge variants: `default` (outline), `solid`, `brand`, `success`, `warning`, `danger`, `lime`, `yellow`, `orange`, `blue`. For status use `StatusBadge` (icon + word).
 - Alert variants: `default`, `brand`, `success`, `warning`, `danger`.

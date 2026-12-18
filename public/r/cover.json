@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cover",
+  "title": "Cover",
+  "description": "Opening band: huge caps title, lead with a serif Accent, footer slot (LogoRow). Stage by default.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/band.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/cover.tsx",
+      "content": "import * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nimport { Band, type BandTone } from \"@/components/ui/band\"\n\n/**\n * The opening of a portfolio, case study or deck-style page: a huge caps title,\n * one line of lead (use <Accent> for a serif italic word or two), then an optional\n * footer such as a LogoRow. Stage (dark) by default.\n */\nfunction Cover({\n  title,\n  lead,\n  eyebrow,\n  tone = \"stage\",\n  children,\n  className,\n}: {\n  title: React.ReactNode\n  lead?: React.ReactNode\n  eyebrow?: React.ReactNode\n  tone?: BandTone\n  /** Sits under a rule at the bottom of the cover: a LogoRow, FactList or links. */\n  children?: React.ReactNode\n  className?: string\n}) {\n  return (\n    <Band as=\"header\" tone={tone} fill className={className} innerClassName=\"grid gap-10 sm:gap-14\">\n      <div className=\"grid gap-6 sm:gap-10\">\n        {eyebrow && <p className=\"font-label-caps m-0 text-xs text-muted-foreground\">{eyebrow}</p>}\n        <h1 className=\"m-0 font-display text-[clamp(3.5rem,16vw,14rem)] font-extrabold uppercase leading-[.9] tracking-[-.035em] text-balance\">\n          {title}\n        </h1>\n        {lead && (\n          <p className=\"m-0 max-w-[40ch] font-display text-[clamp(1.5rem,3.2vw,2.75rem)] font-bold leading-[1.1] tracking-[-.02em]\">\n            {lead}\n          </p>\n        )}\n      </div>\n      {children}\n    </Band>\n  )\n}\n\n/** One or two words in Instrument Serif italic inside a big heading. Decoration only. */\nfunction Accent({ className, ...props }: React.ComponentProps<\"em\">) {\n  return <em data-slot=\"accent\" className={cn(\"font-serif font-normal italic tracking-normal\", className)} {...props} />\n}\n\nexport { Accent, Cover }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

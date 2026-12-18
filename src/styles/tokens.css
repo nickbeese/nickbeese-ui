@@ -7,6 +7,8 @@
   --muted-foreground: #4A4642;
   --surface: #FFFFFF;
   --surface-2: #F2EFEB;
+  --canvas: #F4F3F1;
+  --canvas-card: #FFFFFF;
   --border: #E3DED8;
   --border-strong: #76716C;
   --primary: #111010;
@@ -28,6 +30,10 @@
   --focus-outer: #111010;
   --focus-halo: rgba(0,0,0,0);
   --overlay: rgba(17,16,16,.55);
+  --stage: #111010;
+  --stage-foreground: #F4F1EC;
+  --stage-muted: #B4AEA7;
+  --stage-card: #2F2D2C;
   --chart-series-1: #00918A;
   --chart-series-2: #1F3BFF;
   --chart-series-3: #D45A12;
@@ -101,6 +107,8 @@
   --muted-foreground: #B4AEA7;
   --surface: #181716;
   --surface-2: #221F1E;
+  --canvas: #1C1A19;
+  --canvas-card: #2A2725;
   --border: #2E2B29;
   --border-strong: #8A847E;
   --primary: #F4F1EC;
@@ -122,6 +130,10 @@
   --focus-outer: #FFFFFF;
   --focus-halo: #FFFFFF;
   --overlay: rgba(0,0,0,.7);
+  --stage: #111010;
+  --stage-foreground: #F4F1EC;
+  --stage-muted: #B4AEA7;
+  --stage-card: #2F2D2C;
   --chart-series-1: #00B3A3;
   --chart-series-2: #6F82FF;
   --chart-series-3: #E8701F;
@@ -139,6 +151,8 @@
     --muted-foreground: #B4AEA7;
     --surface: #181716;
     --surface-2: #221F1E;
+    --canvas: #1C1A19;
+    --canvas-card: #2A2725;
     --border: #2E2B29;
     --border-strong: #8A847E;
     --primary: #F4F1EC;
@@ -160,6 +174,10 @@
     --focus-outer: #FFFFFF;
     --focus-halo: #FFFFFF;
     --overlay: rgba(0,0,0,.7);
+    --stage: #111010;
+    --stage-foreground: #F4F1EC;
+    --stage-muted: #B4AEA7;
+    --stage-card: #2F2D2C;
     --chart-series-1: #00B3A3;
     --chart-series-2: #6F82FF;
     --chart-series-3: #E8701F;
