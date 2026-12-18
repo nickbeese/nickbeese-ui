@@ -1,0 +1,27 @@
+# Interaction
+
+How things behave. Grounded mostly in NN/g's 10 usability heuristics (H1 to H10).
+
+**INT-01 Always say what is happening.** Any action over 100ms shows feedback; over 1s shows progress; over 10s shows progress with an estimate and a way to cancel. *Source:* H1 visibility of system status; NN/g response-time limits.
+
+**INT-02 Use the user's words.** Labels, menus and errors use the words people use, not internal or technical names. *Source:* H2 match with the real world.
+
+**INT-03 Undo beats confirm.** Prefer reversible actions with undo over "Are you sure?" dialogs. Confirm only destructive actions that cannot be undone, and name the thing ("Delete 3 invoices"). *Source:* H3 user control and freedom.
+
+**INT-04 Same thing, same look, same place.** One pattern per job across the product. Primary actions sit in the same position on every screen. *Source:* H4 consistency and standards.
+
+**INT-05 Prevent errors before messaging them.** Constrain inputs (date pickers for dates, sensible defaults, disable impossible options with an explanation). *Source:* H5 error prevention.
+
+**INT-06 Show, don't make them remember.** Keep context visible: selected filters, the step you are on, what you typed earlier. *Source:* H6 recognition rather than recall.
+
+**INT-07 Shortcuts for the frequent, not instead of the obvious.** Keyboard shortcuts, bulk actions and saved views in Dense mode, always with a visible way to do the same thing. *Source:* H7 flexibility and efficiency.
+
+**INT-08 Errors say what happened and how to fix it.** Plain words, no codes as the only message, no blame. *Source:* H9; GOV.UK error message pattern.
+
+**INT-09 Help is in context.** Hint text under labels beats help pages. *Source:* H10.
+
+**INT-10 One primary action per view.** Every screen has one obvious next step. Secondary actions are visibly secondary. *Source:* Refactoring UI; Apple HIG.
+
+**INT-11 Forms ask only what they need.** Every field justifies itself. One thing per page for long or high-stakes forms; end with a "check your answers" page. *Source:* GOV.UK question pages and check answers patterns.
+
+**INT-12 Empty states are invitations.** An empty state explains what will appear and offers the first action. It is a place for personality (see `content.md`). *Source:* NN/g empty states.

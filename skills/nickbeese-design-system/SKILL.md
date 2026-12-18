@@ -1,13 +1,67 @@
 ---
 name: nickbeese-design-system
-description: Nick's personal design system (nickbeese-ui). Use for ANY UI Nick asks for: artifacts, prototypes, pages, apps, components, decks with UI, or Figma work. Gives tokens, fonts, focus rings, icon and component rules.
+description: Nick's design brain and design system (nickbeese-ui). Use for ANY UI Nick asks for: artifacts, prototypes, pages, apps, components, dashboards, decks with UI, or Figma work. Runs the brief, explore, build, check and review loop, with tokens, fonts, focus, icon, voice and component rules.
 ---
 
-# nickbeese-ui design system
+# nickbeese-ui: the design brain
 
-Use this for every interface you make for Nick, unless he asks for a different look. Look and feel: premium, bold, playful. Loud colour used with confidence, big type, soft rectangles, a very high accessibility bar (WCAG 2.2 AA minimum, aim higher).
+Use this for every interface you make for Nick, unless he asks for a different look. The look: premium, bold, playful. Editorial confidence with total clarity, loud colour used with restraint, soft rectangles, and a very high accessibility bar (WCAG 2.2 AA minimum, AAA where it costs little).
 
-Source of truth: the nickbeese-ui GitHub repo (tokens/tokens.json). If this file and the repo disagree, the repo wins.
+This is a process, not just a style. Follow the loop below every time. Source of truth: the nickbeese-ui repo (`tokens/tokens.json` and `brain/`). If this file and the repo disagree, the repo wins.
+
+**More detail when you need it** (fetch the raw file; skip if you have no network and use this file):
+`https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/brain/<path>`
+
+| Need | Path |
+|---|---|
+| Principles in priority order | `CONSTITUTION.md` |
+| Every checkable rule with its source | `rules/hard.json` |
+| Rules with reasons: a11y, interaction, layout and type, colour, motion, content | `rules/<name>.md` |
+| Mode settings | `modes/loud.md`, `modes/dense.md`, `modes/sketch.md` |
+| Taste references and anti-references | `taste/references.md`, `taste/anti-references.md` |
+| Playbooks | `playbooks/brief.md`, `explore.md`, `product-ui.md`, `web-editorial.md`, `art-direction.md`, `copy.md`, `motion.md`, `data-viz.md` |
+| Forms, navigation, media, filters, tables (from GOV.UK and BBC GEL) | `patterns/<name>.md` |
+| Review lenses, rubric, gates | `review/lenses.md`, `review/rubric.md`, `review/gates.md` |
+
+## The loop
+
+1. **Brief.** Before any pixels, write five lines at the top of your reply: *For* (who and their job), *Context*, *Mode* (Loud, Dense or Sketch), *Success*, *Constraints*. Add a "How might we" line and the states that apply. Don't stop to ask Nick: fill gaps with the likeliest answer marked `(assumed)`. Name the exact UX pattern you mean.
+2. **Explore three ways** (skip in Sketch mode). Three directions that differ in idea, not just colour, each named with the taste reference it draws on. Choose one against the brief and say why. If it's genuinely close, show all three and recommend one.
+3. **Build** with the tokens and components below. Real copy, every state, both themes. Never invent tokens or components; flag gaps.
+4. **Script checks** when you can run Node (Claude Code, or a sandbox with the repo): `npm run brain:lint -- <file>` and `npm run brain:audit -- <file or url>` (`--dense` in Dense mode), plus `npm run brain:tokens` if tokens changed. If you can't run them, do the manual pass in section 9.
+5. **Critique by a separate reviewer.** If you can start a subagent (Agent or Task tool), start one with the `nickbeese-design-review` skill, give it the brief, the mode, the file or artifact, and the script results, and ask for the review. If you can't, load `nickbeese-design-review` yourself and run it as a clearly separate pass, judging the work as if someone else made it. Sketch mode: usability and accessibility lenses only.
+6. **Gate.** No severity 3 or 4 findings and no WCAG failures. Fix and re-check, up to three rounds. After three, show the work anyway and list what's still open. Never claim a check passed if it didn't run.
+7. **Hand off** with a short note Nick can read on his phone: the brief, the chosen direction (and the two you tried), check results in one line, review gate and scores, and assumptions.
+8. **Learn.** When Nick accepts or rejects something, say what you'd add to the brain (`memory/decisions.md`, a new rule, an exception, or a gap) and offer to add it.
+
+## Modes
+
+| | Loud | Dense | Sketch |
+|---|---|---|---|
+| For | Brand, landing, portfolio, editorial, launch | Tools, dashboards, admin, tables, settings | Quick prototypes and ideas |
+| Body | 16 to 18px | 14px / 1.45 (13px for table meta only) | As Loud or Dense |
+| Headings | Display 64/96 caps, h1 40 | h1 28, h2 20, h3 16 | |
+| Buttons / inputs | 56 (68 hero) / 52 | 36 (44 for primary) / 40; targets 36px+ with 8px gaps on pointer devices, 44px on touch | |
+| Colour | Aqua band plus one or two loud bands | Calm: ink and neutrals, aqua for selection and the primary action | |
+| Motion | One playful moment per page | 150ms state changes only | |
+| Voice | Playful edge on | Plain; personality only in empty states | |
+
+## Principles (in priority order: higher wins)
+
+1. Access is the floor. 2. Clarity before cleverness. 3. Every state is designed. 4. Words are interface. 5. Hierarchy by size, weight and space first, colour last. 6. Density fits the job. 7. One loud thing per view; white never touches yellow. 8. As little design as possible. 9. Consistent with the system, then the platform. 10. Play in the details. 11. Go wide, then commit. 12. Evidence over opinion.
+
+## Voice: plain with a playful edge
+
+- Getting something done or fixing a problem: be plain. Short sentences, common words, important bit first.
+- Browsing, waiting or starting from nothing: a little personality is welcome (headlines, empty states, brand moments).
+- Never joke in errors, warnings, or anything about money, privacy, health or losing data.
+- Buttons are verbs ("Save changes"). Sentence case. Errors say what happened and how to fix it ("Enter a date in the past"). No filler: simply, seamless, leverage, supercharge, unlock. No lorem ipsum, ever.
+
+## Taste
+
+Take from: **vanschneider.com** (big confident type, personal voice), **NYT** (hierarchy, serif and sans pairing, calm density, data graphics), **Apple** (restraint, one message per screen), **GOV.UK** (plain words, one thing per page, unmissable focus), **Monocle** (editorial grid, small-caps labels, orderly density), **Soho House** (warmth, quiet luxury, photography-led). Never copy their fonts, logos or layouts wholesale.
+
+Avoid: generic SaaS templates (purple gradients, 3D blobs, "Supercharge your workflow"), ad-cluttered news pages, Dribbble-bait (pale grey text, glassmorphism), corporate stock photos, and dark patterns (fake timers, "only 2 left!", hidden unsubscribe).
 
 ## 1. Paste this into every HTML artifact
 
@@ -84,7 +138,7 @@ npx shadcn@latest add <REGISTRY>/all.json      # theme + every component
 npx shadcn@latest add <REGISTRY>/button.json   # or one at a time
 ```
 
-`<REGISTRY>` = `https://raw.githubusercontent.com/<owner>/nickbeese-ui/main/public/r` (see the repo README for the exact URL).
+`<REGISTRY>` = `https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r`.
 
 Components: button, label, input, textarea, select, checkbox, radio-group, switch, tabs, card, dialog, dropdown-menu, tooltip, sonner (toasts), badge, avatar, table, alert.
 
@@ -103,3 +157,11 @@ Components: button, label, input, textarea, select, checkbox, radio-group, switc
 - Toasts and tooltips are never the only place important info lives.
 - Respect `prefers-reduced-motion`; no autoplaying motion over 5 seconds.
 - Content reflows at 320px wide and at 200% zoom.
+
+## 9. Manual pass (when scripts can't run)
+
+1. Keyboard only: tab through everything; focus visible at every step; no traps; Escape closes overlays.
+2. 200% zoom, then 320px wide: nothing cut off, no sideways scrolling. Display type must shrink (use `clamp()`).
+3. Switch theme: every state still meets contrast.
+4. Reduced motion on: nothing moves.
+5. Read it as a list of headings, links and buttons: does it still make sense?

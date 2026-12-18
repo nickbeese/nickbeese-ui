@@ -14,7 +14,8 @@ Nick's personal design system: colours, fonts, focus rings and ready-made React 
 | `registry/default/ui/` | The 18 components (button, input, dialog…). Built on shadcn/ui + Radix, restyled with our tokens. |
 | `public/r/` | The "registry": one JSON file per component, so any new app can install them with one command. |
 | `public/tokens.css` | One stylesheet with every token + fonts, for plain HTML pages. |
-| `skill/SKILL.md` | The Claude skill, so Claude-made artifacts use this look automatically. |
+| `brain/` | **The design brain:** principles, rules with sources, modes, taste, playbooks, patterns, the review kit and check scripts. Start with [`brain/README.md`](brain/README.md). |
+| `skills/` | Two Claude skills: `nickbeese-design-system` (the front door for any UI) and `nickbeese-design-review` (the reviewer). |
 | `demo/` | The preview page showing every component. |
 
 ## Use it in a new app
@@ -78,8 +79,15 @@ npm run build      # checks types, rebuilds registry + demo
 - **Icons:** Lucide, 2px stroke, 16/20/24/32.
 - Tap targets at least 44px. Text contrast 4.5:1 in both themes.
 
-Full rules: [`skill/SKILL.md`](skill/SKILL.md).
+Full rules: [`brain/`](brain/README.md) and [`skills/nickbeese-design-system/SKILL.md`](skills/nickbeese-design-system/SKILL.md).
+
+## Check your work
+
+```bash
+npm run brain:check                  # contrast + brand rules on tokens, static lint on registry and demo
+npm run brain:audit -- <url|file>    # render a page: axe WCAG 2.2 AA, focus rings, targets, reflow, screenshots
+```
 
 ## Credits
 
-Components adapted from [shadcn/ui](https://ui.shadcn.com) (MIT) on [Radix](https://www.radix-ui.com) (MIT). Icons by [Lucide](https://lucide.dev) (ISC). Fonts from Google Fonts (SIL OFL).
+Components adapted from [shadcn/ui](https://ui.shadcn.com) (MIT) on [Radix](https://www.radix-ui.com) (MIT). Icons by [Lucide](https://lucide.dev) (ISC). Fonts from Google Fonts (SIL OFL). Patterns in `brain/patterns/` adapt GOV.UK Design System and BBC GEL guidance under the Open Government Licence v3.0.
