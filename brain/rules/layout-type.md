@@ -21,3 +21,5 @@
 **LT-10 Headings are balanced.** `text-wrap: balance` on headings, `text-wrap: pretty` on paragraphs. No orphans in hero text.
 
 **LT-11 Images earn their space.** Photography with a point of view (Soho House, Monocle), never generic stock (anti-references). Every image has a reason and alt text, or is marked decorative.
+
+**LT-12 Icons scale with their label (BRAND-07).** Inside buttons, segmented controls and chips the icon is about 1.25x the label size: 18px beside a 14px label, 20px beside 16 to 18px, 24px beside 20px and up. A selected-state tick is no smaller than the other icons. Icons sized in em in HTML follow the label automatically. *Source:* Nick, 2026-12-20; Lucide's 24px grid leaves about a third of the box as padding, so a 14px icon draws a 9px tick.
