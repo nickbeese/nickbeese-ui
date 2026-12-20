@@ -15,8 +15,10 @@ const badgeVariants = cva(
         brand: "border-transparent bg-brand text-brand-foreground",
         danger: "border-current text-danger",
         /** Status: pair with an icon and a word (COL-05). */
-        success: "border-current text-success",
-        warning: "border-current text-warning",
+        /** Done: solid ink with a white tick (Nick, 2026-12-20). */
+        success: "border-transparent bg-success text-success-foreground",
+        /** Needs attention soon: tangerine fill, ink text. Never warning-coloured text. */
+        warning: "border-transparent bg-warning text-warning-foreground",
         lime: "border-transparent bg-pop-lime text-pop-lime-foreground",
         yellow: "border-transparent bg-pop-yellow text-pop-yellow-foreground",
         orange: "border-transparent bg-pop-orange text-pop-orange-foreground",

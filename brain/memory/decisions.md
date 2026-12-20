@@ -4,6 +4,7 @@ Every accept or reject from Nick, newest first. One line each: date, decision, w
 
 | Date | Decision | Why / note | Became rule |
 |---|---|---|---|
+| 2026-12-20 | Brand colour honey #F5B82E (dark #FFC94D), replacing aqua. Warning = tangerine fill with ink text (amber/brown text dropped). Success = ink with a white tick, not green. Charts: hill blue, deep tangerine, garden green, plum | "Hate the aqua", "not liking the brown for alerts", "green checks don't look good, make it black with white", "this is for a family planner, needs to work for Lily too". Chose Honey over Sage and Dusk; rejected Cobalt, Forest and Ultraviolet as too techy | COL-02, COL-05, COL-06, BRAND-02 |
 | 2026-12-18 | Build dashboard foundations in nickbeese-ui first (Dense tokens, status and chart tokens, dashboard blocks); Finance designed fresh later | Phase 1 of the personal dashboard plan | modes/dense.md, COL-05, COL-06 |
 | 2026-12-18 | Five anti-references approved: generic SaaS, ad-cluttered news, Dribbble-bait, corporate stock photo, dark-pattern ecommerce | Opposite of editorial confidence and the accessibility bar | taste/anti-references.md, ETHICS-01 |
 | 2026-12-18 | Taste references: vanschneider.com, NYT, Apple, GOV.UK, Monocle, Soho House | Editorial confidence with total clarity | taste/references.md |

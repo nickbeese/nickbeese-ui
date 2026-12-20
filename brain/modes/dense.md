@@ -10,7 +10,7 @@
 | Table rows | 40px default, 32px compact (with 36px row hit area) |
 | Targets | 36px minimum with 8px spacing on pointer devices; 44px on touch (A11Y-05) |
 | Spacing | 4/8/12/16/24 mostly; sections 32 to 48px apart |
-| Colour volume | calm: ink and neutrals; aqua for selection and the single primary action; loud colours only for status or a highlight |
+| Colour volume | calm: ink and neutrals; honey for selection and the single primary action; loud colours only for status or a highlight |
 | Motion | 150ms state changes only (MO-02) |
 | Voice | plain; personality only in empty states |
 

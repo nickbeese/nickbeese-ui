@@ -4,11 +4,11 @@ name: nickbeese-ui
 description: "Premium, bold, playful. Loud colour used with confidence, big type, soft rectangles, a very high accessibility bar."
 colors:
   light:
-    background: "#FBFAF8"
+    background: "#FAF7F2"
     foreground: "#111010"
     muted-foreground: "#4A4642"
     surface: "#FFFFFF"
-    surface-2: "#F2EFEB"
+    surface-2: "#F3EEE6"
     canvas: "#F4F3F1"
     canvas-card: "#FFFFFF"
     border: "#E3DED8"
@@ -16,16 +16,16 @@ colors:
     primary: "#111010"
     primary-hover: "#34302D"
     primary-foreground: "#FFFFFF"
-    brand: "#00DCC8"
-    brand-hover: "#00C4B2"
+    brand: "#F5B82E"
+    brand-hover: "#E8A915"
     brand-foreground: "#111010"
-    brand-text: "#00665D"
+    brand-text: "#111010"
     danger: "#B3261E"
     danger-foreground: "#FFFFFF"
-    success: "#1A6B35"
+    success: "#111010"
     success-foreground: "#FFFFFF"
-    warning: "#8A4B00"
-    warning-foreground: "#FFFFFF"
+    warning: "#FF7A33"
+    warning-foreground: "#111010"
     disabled: "#E6E2DD"
     disabled-foreground: "#6E6964"
     focus-inner: "#FFFFFF"
@@ -49,16 +49,16 @@ colors:
     primary: "#F4F1EC"
     primary-hover: "#FFFFFF"
     primary-foreground: "#0E0D0D"
-    brand: "#00DCC8"
-    brand-hover: "#4DEBDA"
+    brand: "#FFC94D"
+    brand-hover: "#FFD670"
     brand-foreground: "#0E0D0D"
-    brand-text: "#2EE0CF"
+    brand-text: "#FFC94D"
     danger: "#FF8A7E"
     danger-foreground: "#0E0D0D"
-    success: "#6FD08C"
+    success: "#F4F1EC"
     success-foreground: "#0E0D0D"
-    warning: "#FFB85C"
-    warning-foreground: "#0E0D0D"
+    warning: "#FF8A4D"
+    warning-foreground: "#111010"
     disabled: "#2A2726"
     disabled-foreground: "#9A948E"
     focus-inner: "#0E0D0D"
@@ -112,19 +112,19 @@ motion:
   ease: "cubic-bezier(.2,.7,.2,1)"
 charts:
   light:
-    series-1: "#00918A"
-    series-2: "#1F3BFF"
-    series-3: "#D45A12"
-    series-4: "#8B3FD9"
+    series-1: "#3E6FB0"
+    series-2: "#C46A1A"
+    series-3: "#4E8A5E"
+    series-4: "#6B2E7A"
     ink: "#111010"
     muted: "#8C8680"
     grid: "#E3DED8"
     axis: "#76716C"
   dark:
-    series-1: "#00B3A3"
-    series-2: "#6F82FF"
-    series-3: "#E8701F"
-    series-4: "#B07AF0"
+    series-1: "#8FB3E8"
+    series-2: "#F0A050"
+    series-3: "#7DC48F"
+    series-4: "#A070C8"
     ink: "#F4F1EC"
     muted: "#7A746E"
     grid: "#2E2B29"
@@ -150,10 +150,10 @@ dense:
 # nickbeese-ui
 
 ## Overview
-Nick's personal design system, used for every interface made for him. Premium, bold and playful, inspired by vanschneider.com, the New York Times, Apple, GOV.UK, Monocle and Soho House: editorial confidence with total clarity. The full rules, process and review kit live in `brain/` (start with `CONSTITUTION.md`). Accessibility is the floor: WCAG 2.2 AA always, AAA where it costs little.
+Nick's personal design system, used for every interface made for him. Warm, calm and homely enough for the whole family, with a bold, playful edge; inspired by vanschneider.com, the New York Times, Apple, GOV.UK, Monocle and Soho House: editorial confidence with total clarity. The full rules, process and review kit live in `brain/` (start with `CONSTITUTION.md`). Accessibility is the floor: WCAG 2.2 AA always, AAA where it costs little.
 
 ## Colors
-Ink (near-black / off-white) is the main action colour. Aqua `#00DCC8` is the brand moment, used as a fill with dark text; aqua-coloured text uses `brand-text`. Loud colours (lime, neon yellow, tangerine, electric blue) are a budget: one or two per view, as bands, tags or a single loud button. Red is for errors only; success (green) and warning (amber) always come with an icon and a word. Charts use their own tested series order (deep aqua, electric blue, deep tangerine, violet). Pink is never used. **White never touches yellow.** Neutrals are warm. Light and dark themes are both designed.
+Ink (near-black / off-white) is the main action colour. Honey `#F5B82E` is the brand moment, used as a fill with dark text; honey-coloured text uses `brand-text`. Loud colours (lime, neon yellow, tangerine, electric blue) are a budget: one or two per view, as bands, tags or a single loud button. Red is for errors only. Success is ink (a solid ink fill with a white tick), never green; warning is a tangerine fill with ink text, never coloured text. Both always come with an icon and a word. Charts use their own tested series order (hill blue, deep tangerine, garden green, plum). Pink is never used. **White never touches yellow.** Neutrals are warm. Light and dark themes are both designed.
 
 ## Typography
 Inter Tight for headings (700 to 800), Inter for body (16px / 1.55), Archivo 600 at 125% width in caps for labels, Instrument Serif italic for one or two accent words inside big headings. All free (OFL). Dense tools use a smaller scale: add `class="dense"` (see `brain/modes/dense.md`).
@@ -181,5 +181,5 @@ Plain with a playful edge. Plain when people are getting something done or fixin
 - Do keep one loud thing per view; don't scatter the palette.
 - Do write real copy; don't use lorem ipsum.
 - Do design every state (empty, loading, error, long text, 320px, dark).
-- Don't put white on yellow, aqua text on light backgrounds, or remove focus rings.
+- Don't put white on yellow, honey or warning-coloured text on light backgrounds, or remove focus rings.
 - Don't drift toward the anti-references: generic SaaS gradients, ad clutter, pale low-contrast UI, stock photos, dark patterns.

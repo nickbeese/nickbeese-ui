@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils"
  *   Inside a stage band the text, border, link and focus tokens are re-pointed,
  *   so every component inside just works without per-element overrides.
  * - page: the normal page background.
- * - brand: aqua. One per page at most; text is always dark.
+ * - brand: honey. One per page at most; text is always dark.
  */
 const tones = {
   canvas: "bg-canvas text-foreground",

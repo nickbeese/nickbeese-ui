@@ -32,7 +32,7 @@ const rules = [
     test: (l, near) => (/outline\s*:\s*(none|0)\b/.test(l) || /(^|[\s"'`])outline-none\b/.test(l)) && !/focus-ring|box-shadow|shadow-\[|focus-visible:|data-\[highlighted\]/.test(near) },
   { id: "BRAND-01", level: "error", msg: "White paired with yellow",
     test: (l) => !/--[\w-]+\s*:/.test(l) && /(pop-yellow|#f4ff1a)/i.test(l) && /(text-white|border-white|ring-white|fill-white|stroke-white|#fff\b|#ffffff|\bwhite\b)/i.test(l) },
-  { id: "BRAND-02", level: "error", msg: "Aqua used as text colour; use brand-text (or brand-foreground on aqua)",
+  { id: "BRAND-02", level: "error", msg: "Brand colour used as text; use brand-text (or brand-foreground on honey)",
     test: (l) => /\btext-brand(?![-\w])/.test(l) || /(^|[^-])color\s*:\s*var\(--brand\)/.test(l) },
   { id: "BRAND-04", level: "error", msg: "Font family outside the approved list",
     test: (l) => {

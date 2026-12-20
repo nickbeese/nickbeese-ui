@@ -110,7 +110,7 @@
   outline-offset: 2px;
   box-shadow: 0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer);
 }
-/* For bright fills (aqua, yellow, lime, orange): black ring hugging the fill,
+/* For bright fills (honey, tangerine warning, yellow, lime, orange): black ring hugging the fill,
    white halo outside in dark mode only. Keeps white away from yellow. */
 @utility focus-ring-bright {
   outline: 2px solid transparent;
