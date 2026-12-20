@@ -25,3 +25,5 @@ How things behave. Grounded mostly in NN/g's 10 usability heuristics (H1 to H10)
 **INT-11 Forms ask only what they need.** Every field justifies itself. One thing per page for long or high-stakes forms; end with a "check your answers" page. *Source:* GOV.UK question pages and check answers patterns.
 
 **INT-12 Empty states are invitations.** An empty state explains what will appear and offers the first action. It is a place for personality (see `content.md`). *Source:* NN/g empty states.
+
+**INT-13 Dropdown chevrons sit on the right edge.** A 20px chevron-down, 12 to 16px in from the right, centred vertically, with 40px of right padding reserved so long values truncate before they reach it. It belongs to the control, not the text. Use the `Select` component, or the native-select recipe in the skill for HTML. *Source:* Nick, 2026-12-20; GOV.UK select; iOS and macOS pop-up buttons.
