@@ -11,7 +11,7 @@ const buttonVariants = cva(
     "transition-[background-color,color,box-shadow,transform] duration-fast ease-ds active:scale-[.97] motion-reduce:active:scale-100",
     "outline-none focus-visible:focus-ring",
     "disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-foreground disabled:border-transparent disabled:no-underline",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5 dense:[&_svg:not([class*='size-'])]:size-4",
+    "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
   ],
   {
     variants: {

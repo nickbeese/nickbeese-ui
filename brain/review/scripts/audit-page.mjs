@@ -2,7 +2,7 @@
 // Renders a page and checks it against the brain's hard rules:
 //   axe-core WCAG 2.2 AA scan (A11Y-01, A11Y-10), focus walk (A11Y-04, A11Y-06),
 //   target sizes (A11Y-05), reflow at 320px and 200% zoom (A11Y-07), reduced motion (A11Y-08),
-//   forced-colours focus fallback (A11Y-11), selection states of radio groups and tabs (A11Y-12), cards on a ground (LT-12), and a screenshot matrix: light + dark x desktop, 320px, 200% zoom.
+//   forced-colours focus fallback (A11Y-11), selection states of radio groups and tabs (A11Y-12), cards on a ground (LT-13), and a screenshot matrix: light + dark x desktop, 320px, 200% zoom.
 // Needs Playwright (preinstalled in Claude's cloud sandbox, or `npm i -D playwright`) and axe-core (devDependency).
 // Usage: node brain/review/scripts/audit-page.mjs <url-or-html-file> [--dense] [--out dir]
 import { createRequire } from "node:module";
@@ -86,7 +86,7 @@ for (const theme of ["light", "dark"]) {
     }
   }
 
-  // 3a. Cards need a ground (LT-12): a rounded panel whose fill is the same as what it sits on
+  // 3a. Cards need a ground (LT-13): a rounded panel whose fill is the same as what it sits on
   if (theme === "light" || theme === "dark") {
     const flat = await page.evaluate(() => {
       const rgb = (c) => { const m = c.match(/[\d.]+/g); return m ? m.slice(0, 4).map(Number) : [0, 0, 0, 0]; };
@@ -107,7 +107,7 @@ for (const theme of ["light", "dark"]) {
       }
       return out.slice(0, 8);
     });
-    for (const f of flat) add("error", "LT-12", `Card has no ground: same fill as the page behind it (${theme})`, f);
+    for (const f of flat) add("error", "LT-13", `Card has no ground: same fill as the page behind it (${theme})`, f);
   }
 
   // 3b. Selection states (A11Y-12): segmented controls, radio groups, tabs, toggle buttons.
