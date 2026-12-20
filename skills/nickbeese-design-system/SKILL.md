@@ -79,6 +79,9 @@ a{color:var(--brand-text);text-decoration-thickness:2px;text-underline-offset:3p
 :focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px var(--focus-inner),0 0 0 6px var(--focus-outer)}
 @media (forced-colors:active){:focus-visible{outline:3px solid CanvasText;outline-offset:3px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+select{appearance:none;-webkit-appearance:none;width:100%;min-height:52px;padding:0 44px 0 14px;border:2px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23111010%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 14px center/20px;color:var(--foreground);font:inherit;text-overflow:ellipsis}
+.dark select{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23F4F1EC%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E")}
+button svg,a svg{flex-shrink:0}.ico{width:1.25em;height:1.25em;flex-shrink:0}
 </style>
 ```
 
@@ -129,7 +132,8 @@ All fonts are free (OFL) on Google Fonts. Do not use paid fonts (Maison Neue, To
 ## 6. Icons
 
 - Lucide only (`lucide-react` in React; inline Lucide SVG in HTML). 2px stroke, sizes 16/20/24/32, colour `currentColor`.
-- 20px inside default buttons, 24px in large buttons and alerts.
+- Icons scale with their label, about 1.25x and never smaller (BRAND-07): 18px beside a 14px label, 20px beside 16 to 18px (default buttons), 24px beside 20px+ (large buttons, alerts). A selected-state tick is the same size as other icons in that control. In HTML give control icons `width:1.25em;height:1.25em` so they follow the label.
+- Dropdown chevrons (INT-13): 20px chevron-down pinned 12 to 16px from the right edge, vertically centred, 40px right padding so text truncates first. In HTML use the `select` rule in section 1 as is; never hand-place a chevron.
 - Decorative icons get `aria-hidden="true"`. Icon-only controls get an `aria-label`. Do not mix in other icon sets or emoji as icons.
 
 ## 7. Components (real apps)
@@ -164,7 +168,8 @@ Showcase kit (`<REGISTRY>/showcase.json`, Loud), from Nick's portfolio deck: ban
 - Toasts and tooltips are never the only place important info lives.
 - Respect `prefers-reduced-motion`; no autoplaying motion over 5 seconds.
 - Content reflows at 320px wide and at 200% zoom.
-- Selected states are unmistakable (A11Y-12): segmented controls, tabs and radio cards show the selected option as a solid ink fill (`--primary` / `--primary-foreground`) plus a tick and weight 600, equal-width options that never wrap on phones, and badges outside the option. Check every option selected, at 390px, in both themes.
+- Selected states are unmistakable (A11Y-12): segmented controls, tabs and radio cards show the selected option as a solid ink fill (`--primary` / `--primary-foreground`) plus a tick and weight 600. Options are equal width and never wrap on phones, and badges sit outside the option. Check every option selected, at 390px, in both themes. Never show a coloured selected state on a coloured band.
+- Fix any severity 2 review finding on the page's main control or phone layout before hand-off, or name it in the hand-off note.
 
 ## 9. Manual pass (when scripts can't run)
 
