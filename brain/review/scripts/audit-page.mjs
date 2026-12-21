@@ -2,7 +2,7 @@
 // Renders a page and checks it against the brain's hard rules:
 //   axe-core WCAG 2.2 AA scan (A11Y-01, A11Y-10), focus walk (A11Y-04, A11Y-06),
 //   target sizes (A11Y-05), reflow at 320px and 200% zoom (A11Y-07), reduced motion (A11Y-08),
-//   forced-colours focus fallback (A11Y-11), selection states of radio groups and tabs (A11Y-12), and a screenshot matrix: light + dark x desktop, 320px, 200% zoom.
+//   forced-colours focus fallback (A11Y-11), selection states of radio groups and tabs (A11Y-12), cards on a ground (LT-13), and a screenshot matrix: light + dark x desktop, 320px, 200% zoom.
 // Needs Playwright (preinstalled in Claude's cloud sandbox, or `npm i -D playwright`) and axe-core (devDependency).
 // Usage: node brain/review/scripts/audit-page.mjs <url-or-html-file> [--dense] [--out dir]
 import { createRequire } from "node:module";
@@ -84,6 +84,30 @@ for (const theme of ["light", "dark"]) {
       const tiny = Math.min(...s.match(/(\d+)x(\d+)$/).slice(1).map(Number)) < 24 && !s.startsWith("a");
       add(tiny ? "error" : "warn", "A11Y-05", `Target smaller than ${minTarget}px`, s);
     }
+  }
+
+  // 3a. Cards need a ground (LT-13): a rounded panel whose fill is the same as what it sits on
+  if (theme === "light" || theme === "dark") {
+    const flat = await page.evaluate(() => {
+      const rgb = (c) => { const m = c.match(/[\d.]+/g); return m ? m.slice(0, 4).map(Number) : [0, 0, 0, 0]; };
+      const opaque = (c) => (c[3] ?? 1) > 0.5;
+      const bgOf = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if (opaque(c)) return c; } return [255, 255, 255, 1]; };
+      const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+      const out = [];
+      for (const el of document.querySelectorAll("body *")) {
+        const s = getComputedStyle(el), r = el.getBoundingClientRect();
+        if (r.width < 160 || r.height < 100 || parseFloat(s.borderTopLeftRadius) < 12) continue;
+        if (/^(BUTTON|INPUT|SELECT|TEXTAREA|IMG|VIDEO|SVG|A)$/i.test(el.tagName)) continue;
+        const own = rgb(s.backgroundColor);
+        if (!opaque(own) || !el.parentElement) continue;
+        const ground = bgOf(el.parentElement);
+        const rr = ratio(own, ground);
+        if (rr < 1.06) out.push(`${el.tagName.toLowerCase()}${el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).join(".") : ""} "${(el.textContent || "").trim().slice(0, 24)}" fill vs ground ${rr.toFixed(2)}:1`);
+      }
+      return out.slice(0, 8);
+    });
+    for (const f of flat) add("error", "LT-13", `Card has no ground: same fill as the page behind it (${theme})`, f);
   }
 
   // 3b. Selection states (A11Y-12): segmented controls, radio groups, tabs, toggle buttons.
