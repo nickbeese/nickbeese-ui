@@ -7,7 +7,7 @@
 | Type | display 64/96 caps for heroes, h1 40, body-lg 18 for long reading |
 | Buttons | 56px default, 68px hero |
 | Spacing | generous: sections 96 to 160px apart on desktop, 64px on mobile |
-| Colour volume | aqua hero band plus one or two loud bands per page |
+| Colour volume | honey hero band plus one or two loud bands per page |
 | Motion | one considered moment per page (MO-03) |
 | Imagery | big, art-directed photography or illustration with a point of view |
 | Voice | the playful edge is on: headlines and empty states can have personality |

@@ -18,7 +18,7 @@ const buttonVariants = cva(
       variant: {
         /** Ink fill. The default, main action. */
         default: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        /** Aqua fill, dark label. The brand moment: use once per view. */
+        /** Honey fill, dark label. The brand moment: use once per view. */
         brand: "bg-brand text-brand-foreground hover:bg-brand-hover focus-visible:focus-ring-bright",
         outline: "border-foreground bg-transparent text-foreground hover:bg-surface-2",
         ghost:

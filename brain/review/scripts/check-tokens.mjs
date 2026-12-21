@@ -49,11 +49,11 @@ const pairs = [
   ["A11Y-01", "muted-foreground", "surface-2", 4.5, "Muted text on subtle panel"],
   ["A11Y-01", "foreground", "canvas", 4.5, "Body text on grey canvas"],
   ["A11Y-01", "muted-foreground", "canvas", 4.5, "Muted text on grey canvas"],
-  ["A11Y-01", "brand-text", "canvas", 4.5, "Aqua text / links on grey canvas"],
+  ["A11Y-01", "brand-text", "canvas", 4.5, "Brand text / links on grey canvas"],
   ["A11Y-03", "border-strong", "canvas", 3, "Control border on grey canvas"],
   ["A11Y-01", "foreground", "canvas-card", 4.5, "Body text on showcase card"],
   ["A11Y-01", "muted-foreground", "canvas-card", 4.5, "Muted text on showcase card"],
-  ["A11Y-01", "brand-text", "canvas-card", 4.5, "Aqua text / links on showcase card"],
+  ["A11Y-01", "brand-text", "canvas-card", 4.5, "Brand text / links on showcase card"],
   ["A11Y-03", "border-strong", "canvas-card", 3, "Control border on showcase card"],
   ["A11Y-01", "stage-foreground", "stage", 4.5, "Text on stage band"],
   ["A11Y-01", "stage-muted", "stage", 4.5, "Muted text on stage band"],
@@ -61,10 +61,10 @@ const pairs = [
   ["A11Y-01", "stage-muted", "stage-card", 4.5, "Muted text on stage card"],
   ["A11Y-01", "primary-foreground", "primary", 4.5, "Primary button label"],
   ["A11Y-01", "primary-foreground", "primary-hover", 4.5, "Primary button label (hover)"],
-  ["A11Y-01", "brand-foreground", "brand", 4.5, "Text on aqua"],
-  ["A11Y-01", "brand-foreground", "brand-hover", 4.5, "Text on aqua (hover)"],
-  ["A11Y-01", "brand-text", "background", 4.5, "Aqua text / links on page"],
-  ["A11Y-01", "brand-text", "surface", 4.5, "Aqua text / links on card"],
+  ["A11Y-01", "brand-foreground", "brand", 4.5, "Text on honey"],
+  ["A11Y-01", "brand-foreground", "brand-hover", 4.5, "Text on honey (hover)"],
+  ["A11Y-01", "brand-text", "background", 4.5, "Brand text / links on page"],
+  ["A11Y-01", "brand-text", "surface", 4.5, "Brand text / links on card"],
   ["A11Y-01", "danger", "background", 4.5, "Error text on page"],
   ["A11Y-01", "danger-foreground", "danger", 4.5, "Text on danger button"],
   ["A11Y-01", "pop-lime-foreground", "pop-lime", 4.5, "Text on lime"],
@@ -75,9 +75,7 @@ const pairs = [
   ["A11Y-01", "success", "surface", 4.5, "Success text on card"],
   ["A11Y-01", "success", "surface-2", 4.5, "Success text on subtle panel"],
   ["A11Y-01", "success-foreground", "success", 4.5, "Text on success fill"],
-  ["A11Y-01", "warning", "background", 4.5, "Warning text on page"],
-  ["A11Y-01", "warning", "surface", 4.5, "Warning text on card"],
-  ["A11Y-01", "warning", "surface-2", 4.5, "Warning text on subtle panel"],
+  // Warning is a fill only (never text), so only the label on the fill is checked.
   ["A11Y-01", "warning-foreground", "warning", 4.5, "Text on warning fill"],
   ["A11Y-01", "danger", "surface", 4.5, "Error text on card"],
   ["A11Y-01", "danger", "surface-2", 4.5, "Error text on subtle panel"],
@@ -120,7 +118,7 @@ results.push({ id: "BRAND-01", theme: "both", label: "Yellow foreground is not w
 // BRAND-02: brand-foreground is dark (luminance below 0.2)
 for (const theme of ["light", "dark"]) {
   const l = lum(hex(t.color["brand-foreground"][theme]));
-  results.push({ id: "BRAND-02", theme, label: "Text on aqua is dark", pass: l < 0.2, note: `luminance ${l.toFixed(3)}` });
+  results.push({ id: "BRAND-02", theme, label: "Text on honey is dark", pass: l < 0.2, note: `luminance ${l.toFixed(3)}` });
 }
 // A11Y-04: focus ring width
 const ring = parseFloat(t.size["focus-ring"]);

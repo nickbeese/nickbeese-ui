@@ -226,7 +226,7 @@ export function App() {
           <div className="flex flex-wrap gap-2">
             <Badge>Default</Badge>
             <Badge variant="solid">Solid</Badge>
-            <Badge variant="brand">Aqua</Badge>
+            <Badge variant="brand">Honey</Badge>
             <Badge variant="lime">Lime</Badge>
             <Badge variant="yellow">Neon</Badge>
             <Badge variant="orange">Tangerine</Badge>

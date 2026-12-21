@@ -33,7 +33,7 @@ Look at the screenshots the audit saves (light and dark, desktop, 200% zoom, 320
 4. **Copy.** Plain with a playful edge: plain for tasks and problems, an edge only for browsing, waiting and empty states, never jokes in errors or about money or data. Buttons are verbs, sentence case, front-loaded headings, errors say how to fix it, no filler, no placeholder text.
 5. **Restraint.** What can be removed? For every element, ask what breaks if it goes. Suggest specific cuts.
 
-Hard brand rules to check in every review: no white with yellow; aqua is a fill with dark text (aqua-coloured text uses brand-text); red for errors only; no pink; free fonts only; no pill buttons; Lucide icons only; tokens, not hard-coded colours; no dark patterns.
+Hard brand rules to check in every review: no white with yellow; honey is a fill with dark text (honey-coloured text uses brand-text; success is ink, warning is a tangerine fill with ink text, never text); red for errors only; no pink; free fonts only; no pill buttons; Lucide icons only; tokens, not hard-coded colours; no dark patterns.
 
 ## 3. Severity and scores
 

@@ -2,7 +2,7 @@
 
 Use when choosing imagery, illustration, or the overall feel of a brand moment.
 
-1. **Write a one-line direction:** a mood and a reference. "Warm, late-afternoon light, Soho House restraint, aqua as the only saturated colour."
+1. **Write a one-line direction:** a mood and a reference. "Warm, late-afternoon light, Soho House restraint, honey as the only saturated colour."
 2. **Choose a single image language** per piece: photography or illustration, not both, unless it's an editorial collection.
 3. **Photography:** real people and places, natural light, a point of view, generous crops. Never handshakes or people smiling at laptops.
 4. **Illustration:** flat, confident shapes using the loud palette, ink outlines. No 3D blobs or gradients.

@@ -8,7 +8,7 @@ export interface StatChange {
   value: string
   direction: "up" | "down" | "flat"
   /**
-   * Is this change good news? Colours the change: good = success, bad = warning, neutral = muted.
+   * Is this change good news? good = ink (success), bad = tangerine warning chip with ink text, neutral = muted.
    * Red is never used here: danger means errors only (BRAND-03).
    */
   sentiment?: "good" | "bad" | "neutral"
@@ -16,7 +16,7 @@ export interface StatChange {
 
 const sentimentClass = {
   good: "text-success",
-  bad: "text-warning",
+  bad: "rounded-sm bg-warning px-1.5 text-warning-foreground",
   neutral: "text-muted-foreground",
 }
 const directionWord = { up: "Up", down: "Down", flat: "No change" }

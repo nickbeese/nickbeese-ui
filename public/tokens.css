@@ -3,11 +3,11 @@
 
 :root {
   color-scheme: light;
-  --background: #FBFAF8;
+  --background: #FAF7F2;
   --foreground: #111010;
   --muted-foreground: #4A4642;
   --surface: #FFFFFF;
-  --surface-2: #F2EFEB;
+  --surface-2: #F3EEE6;
   --canvas: #F4F3F1;
   --canvas-card: #FFFFFF;
   --border: #E3DED8;
@@ -15,16 +15,16 @@
   --primary: #111010;
   --primary-hover: #34302D;
   --primary-foreground: #FFFFFF;
-  --brand: #00DCC8;
-  --brand-hover: #00C4B2;
+  --brand: #F5B82E;
+  --brand-hover: #E8A915;
   --brand-foreground: #111010;
-  --brand-text: #00665D;
+  --brand-text: #111010;
   --danger: #B3261E;
   --danger-foreground: #FFFFFF;
-  --success: #1A6B35;
+  --success: #111010;
   --success-foreground: #FFFFFF;
-  --warning: #8A4B00;
-  --warning-foreground: #FFFFFF;
+  --warning: #FF7A33;
+  --warning-foreground: #111010;
   --disabled: #E6E2DD;
   --disabled-foreground: #6E6964;
   --focus-inner: #FFFFFF;
@@ -35,10 +35,10 @@
   --stage-foreground: #F4F1EC;
   --stage-muted: #B4AEA7;
   --stage-card: #2F2D2C;
-  --chart-series-1: #00918A;
-  --chart-series-2: #1F3BFF;
-  --chart-series-3: #D45A12;
-  --chart-series-4: #8B3FD9;
+  --chart-series-1: #3E6FB0;
+  --chart-series-2: #C46A1A;
+  --chart-series-3: #4E8A5E;
+  --chart-series-4: #6B2E7A;
   --chart-ink: #111010;
   --chart-muted: #8C8680;
   --chart-grid: #E3DED8;
@@ -115,16 +115,16 @@
   --primary: #F4F1EC;
   --primary-hover: #FFFFFF;
   --primary-foreground: #0E0D0D;
-  --brand: #00DCC8;
-  --brand-hover: #4DEBDA;
+  --brand: #FFC94D;
+  --brand-hover: #FFD670;
   --brand-foreground: #0E0D0D;
-  --brand-text: #2EE0CF;
+  --brand-text: #FFC94D;
   --danger: #FF8A7E;
   --danger-foreground: #0E0D0D;
-  --success: #6FD08C;
+  --success: #F4F1EC;
   --success-foreground: #0E0D0D;
-  --warning: #FFB85C;
-  --warning-foreground: #0E0D0D;
+  --warning: #FF8A4D;
+  --warning-foreground: #111010;
   --disabled: #2A2726;
   --disabled-foreground: #9A948E;
   --focus-inner: #0E0D0D;
@@ -135,10 +135,10 @@
   --stage-foreground: #F4F1EC;
   --stage-muted: #B4AEA7;
   --stage-card: #2F2D2C;
-  --chart-series-1: #00B3A3;
-  --chart-series-2: #6F82FF;
-  --chart-series-3: #E8701F;
-  --chart-series-4: #B07AF0;
+  --chart-series-1: #8FB3E8;
+  --chart-series-2: #F0A050;
+  --chart-series-3: #7DC48F;
+  --chart-series-4: #A070C8;
   --chart-ink: #F4F1EC;
   --chart-muted: #7A746E;
   --chart-grid: #2E2B29;
@@ -159,16 +159,16 @@
     --primary: #F4F1EC;
     --primary-hover: #FFFFFF;
     --primary-foreground: #0E0D0D;
-    --brand: #00DCC8;
-    --brand-hover: #4DEBDA;
+    --brand: #FFC94D;
+    --brand-hover: #FFD670;
     --brand-foreground: #0E0D0D;
-    --brand-text: #2EE0CF;
+    --brand-text: #FFC94D;
     --danger: #FF8A7E;
     --danger-foreground: #0E0D0D;
-    --success: #6FD08C;
+    --success: #F4F1EC;
     --success-foreground: #0E0D0D;
-    --warning: #FFB85C;
-    --warning-foreground: #0E0D0D;
+    --warning: #FF8A4D;
+    --warning-foreground: #111010;
     --disabled: #2A2726;
     --disabled-foreground: #9A948E;
     --focus-inner: #0E0D0D;
@@ -179,10 +179,10 @@
     --stage-foreground: #F4F1EC;
     --stage-muted: #B4AEA7;
     --stage-card: #2F2D2C;
-    --chart-series-1: #00B3A3;
-    --chart-series-2: #6F82FF;
-    --chart-series-3: #E8701F;
-    --chart-series-4: #B07AF0;
+    --chart-series-1: #8FB3E8;
+    --chart-series-2: #F0A050;
+    --chart-series-3: #7DC48F;
+    --chart-series-4: #A070C8;
     --chart-ink: #F4F1EC;
     --chart-muted: #7A746E;
     --chart-grid: #2E2B29;
@@ -226,7 +226,7 @@
   outline-offset: 2px;
   box-shadow: 0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer);
 }
-/* For bright fills (aqua, yellow, lime, orange): black ring hugging the fill,
+/* For bright fills (honey, tangerine warning, yellow, lime, orange): black ring hugging the fill,
    white halo outside in dark mode only. Keeps white away from yellow. */
 .focus-ring-bright {
   outline: 2px solid transparent;

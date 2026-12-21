@@ -31,4 +31,4 @@ Adapted from the GOV.UK Design System (OGL v3.0). See README for attribution.
 - End multi-page forms with a page listing every answer with a "Change" link beside it. Then one clear submit button that says what happens ("Send application").
 
 ## Confirmation
-- After submitting, show a confirmation with what happens next and any reference number, in a big aqua panel (brand moment).
+- After submitting, show a confirmation with what happens next and any reference number, in a big honey panel (brand moment).

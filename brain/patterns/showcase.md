@@ -24,7 +24,7 @@ Facts in columns (role, years, team) use `FactList` (grid).
 
 ## Rhythm
 
-Stage cover → canvas → stage divider → canvas … → stage close. Every canvas or stage section ends with a `SectionFooter`. One brand (aqua) band per page at most.
+Stage cover → canvas → stage divider → canvas … → stage close. Every canvas or stage section ends with a `SectionFooter`. One brand (honey) band per page at most.
 
 ## Content rules
 

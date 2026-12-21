@@ -78,7 +78,8 @@ npm run build      # checks types, rebuilds registry + demo
 
 ## Rules that matter
 
-- **Aqua `#00DCC8` is the brand.** Fill only, always with dark text. Ink (black/off-white) is the main button colour.
+- **Honey `#F5B82E` is the brand.** Fill only, always with dark text. Ink (black/off-white) is the main button colour.
+- **Done is ink, not green. Warnings are a tangerine fill with ink text, never brown or amber text.**
 - **Never pair white with yellow.**
 - **Red is for errors only. Pink isn't used.**
 - **Focus rings:** two tones, 3px each, black + white. Never removed.

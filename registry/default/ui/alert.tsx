@@ -12,7 +12,7 @@ const alertVariants = cva(
         brand: "border-foreground bg-brand text-brand-foreground [&_[data-slot=alert-description]]:text-brand-foreground",
         danger: "border-danger bg-surface text-danger [&_[data-slot=alert-description]]:text-foreground",
         success: "border-success bg-surface text-success [&_[data-slot=alert-description]]:text-foreground",
-        warning: "border-warning bg-surface text-warning [&_[data-slot=alert-description]]:text-foreground",
+        warning: "border-warning bg-warning text-warning-foreground [&_[data-slot=alert-description]]:text-warning-foreground",
       },
     },
     defaultVariants: { variant: "default" },
