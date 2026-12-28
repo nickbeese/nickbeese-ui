@@ -33,6 +33,7 @@ function DialogOverlay({ className, ...props }: React.ComponentProps<typeof Dial
   )
 }
 
+/** Centered, with at least 16px between the panel and the edges of the screen (LT-15). */
 function DialogContent({
   className,
   children,
@@ -45,11 +46,12 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "fixed left-1/2 top-1/2 z-50 grid max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 overflow-y-auto",
-          "rounded-xl border-2 border-foreground bg-surface p-7 text-foreground shadow-2xl sm:p-8",
+          "fixed left-1/2 top-1/2 z-50 grid max-h-[calc(100dvh-32px)] w-[calc(100%-32px)] max-w-lg -translate-x-1/2 -translate-y-1/2 gap-5 overflow-y-auto",
+          "rounded-xl border border-foreground bg-surface p-(--pad) text-foreground shadow-2xl [--pad:28px] sm:[--pad:32px]",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
+          // scroll-pb keeps a focused field clear of the footer that stays in view
           // brain-ignore A11Y-04: the panel only takes focus when it has no focusable child; Radix moves focus inside.
-          "outline-none",
+          "scroll-pb-[96px] outline-none",
           className
         )}
         {...props}
@@ -59,7 +61,7 @@ function DialogContent({
           <DialogPrimitive.Close
             data-slot="dialog-close"
             aria-label="Close"
-            className="absolute right-3 top-3 grid size-11 cursor-pointer place-items-center rounded-md text-foreground transition-colors hover:bg-surface-2 outline-none focus-visible:focus-ring"
+            className="absolute right-3 top-3 grid size-[44px] cursor-pointer place-items-center rounded-md text-foreground transition-colors hover:bg-surface-2 outline-none focus-visible:focus-ring"
           >
             <X className="size-6" aria-hidden />
           </DialogPrimitive.Close>
@@ -73,11 +75,15 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
   return <div data-slot="dialog-header" className={cn("grid gap-2 pr-10", className)} {...props} />
 }
 
+/** The panel's main buttons. They stay in view at the bottom while the rest scrolls, so saving can't be missed (INT-15). */
 function DialogFooter({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="dialog-footer"
-      className={cn("flex flex-col-reverse gap-3 sm:flex-row sm:justify-end", className)}
+      className={cn(
+        "sticky -bottom-(--pad) z-10 -mx-(--pad) -mb-(--pad) flex flex-wrap items-center justify-end gap-3 border-t border-border bg-surface px-(--pad) py-3",
+        className
+      )}
       {...props}
     />
   )

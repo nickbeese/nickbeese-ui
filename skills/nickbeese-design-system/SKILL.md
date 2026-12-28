@@ -41,7 +41,7 @@ This is a process, not just a style. Follow the loop below every time. Source of
 | For | Brand, landing, portfolio, editorial, launch | Tools, dashboards, admin, tables, settings | Quick prototypes and ideas |
 | Body | 16 to 18px | 14px / 1.45 (13px for table meta only) | As Loud or Dense |
 | Headings | Display 64/96 caps, h1 40 | h1 28, h2 20, h3 16 | |
-| Buttons / inputs | 56 (68 hero) / 52 | 36 (44 for primary) / 40; targets 36px+ with 8px gaps on pointer devices, 44px on touch | |
+| Buttons, drop lists, inputs | all 44 (one 68px hero button may stand alone) | all 44; menu rows and row actions 36px+ with 8px gaps on pointer devices, 44px on touch | |
 | Colour | Aqua band plus one or two loud bands | Calm: ink and neutrals, aqua for selection and the primary action | |
 | Motion | One playful moment per page | 150ms state changes only | |
 | Voice | Playful edge on | Plain; personality only in empty states | |
@@ -76,10 +76,15 @@ body{margin:0;background:var(--background);color:var(--foreground);font:16px/1.5
 .dense{font-size:14px;line-height:1.45}.dense h1{font-size:28px}.dense h2{font-size:20px}.dense h3{font-size:16px}
 h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em;text-wrap:balance}
 a{color:var(--brand-text);text-decoration-thickness:2px;text-underline-offset:3px}
-:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 3px var(--focus-inner),0 0 0 6px var(--focus-outer)}
+:focus-visible{outline:2px solid transparent;box-shadow:0 0 0 2px var(--focus-inner),0 0 0 4px var(--focus-outer)}
+button{min-height:44px}
+input:not([type=checkbox],[type=radio],[type=range],[type=file]),textarea{box-sizing:border-box;width:100%;max-width:448px;min-height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface);color:var(--foreground);font:inherit}
+textarea{max-width:672px;padding:12px 14px}
+input:not([type=checkbox],[type=radio],[type=range],[type=file]):focus-visible,textarea:focus-visible,select:focus-visible{border-color:var(--focus-outer);box-shadow:0 0 0 2px var(--focus-outer)}
 @media (forced-colors:active){:focus-visible{outline:3px solid CanvasText;outline-offset:3px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
-select{appearance:none;-webkit-appearance:none;width:100%;min-height:52px;padding:0 44px 0 14px;border:2px solid var(--border-strong);border-radius:var(--radius-md);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23111010%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 14px center/20px;color:var(--foreground);font:inherit;text-overflow:ellipsis}
+select{appearance:none;-webkit-appearance:none;width:auto;max-width:100%;min-height:44px;padding:0 44px 0 14px;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:transparent url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23111010%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E") no-repeat right 14px center/20px;color:var(--foreground);font:inherit;text-overflow:ellipsis}
+select option{background:var(--surface);color:var(--foreground)}
 .dark select{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2720%27 height=%2720%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23F4F1EC%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27m6 9 6 6 6-6%27/%3E%3C/svg%3E")}
 button svg,a svg{flex-shrink:0}.ico{width:1.25em;height:1.25em;flex-shrink:0}
 </style>
@@ -100,7 +105,9 @@ In React artifacts, put the same block in a `<style>` tag inside the component a
 - **Charts:** `--chart-series-1..4` (deep aqua, electric blue, deep tangerine, violet) in that order, never cycled; one story = that series in `--chart-ink`, the rest `--chart-muted`; gridlines `--chart-grid`, baselines `--chart-axis`. Text never wears a series colour. Bright aqua, lime and neon yellow are never chart colours.
 - **Pink is not used.** Not for focus, not for anything.
 - `--muted-foreground` is the lightest text allowed. `--border` is decorative only; control borders use `--border-strong` (3:1+).
-- Never rely on colour alone: add an icon, text, or shape change (errors get an icon and a message).
+- **Solid ink is for buttons only.** Never for selected tabs, filters, menu items or statuses.
+- **Finished items:** a green tick (`--success`) and a strikethrough in `--muted-foreground`. No coloured background.
+- Never rely on colour alone: add an icon, text, or shape change (errors get a warning triangle and a message, never a circled X).
 
 ## 3. Type
 
@@ -116,18 +123,26 @@ All fonts are free (OFL) on Google Fonts. Do not use paid fonts (Maison Neue, To
 ## 4. Shape, size, spacing
 
 - Radius: 6px tags/badges, 12px buttons/inputs/menus, 16px cards, 24px dialogs/panels, full only for avatars, radios and switches. **No pill buttons.**
-- Buttons: 44px small, 56px default, 68px large. Label Inter Tight weight 500 (not bold). Icon-only buttons 52px (44px minimum), always with `aria-label`.
-- Inputs: 52px tall, 2px `--border-strong` border, `--surface` fill, darkens to ink on hover/focus, `--danger` border + message when invalid.
+- **One height:** buttons, drop lists and inputs are all 44px, so a row lines up (INT-14). Label Inter Tight weight 500 (not bold). Icon-only buttons 44px, always with `aria-label`.
+- **Never full width** (LT-14): buttons and drop lists fit their content; fields stop at 448px, text areas at 672px. On a phone a field may fill the column.
+- **Outline buttons and drop lists have no white fill:** 1px `--border-strong`, transparent, so the page shows through.
+- **Only controls look like controls** (BRAND-08): statuses are a plain icon and word (no border, no fill), tags have a fill and no outline, notices have a tinted fill or a coloured left edge.
+- Inputs: 1px `--border-strong` border, `--surface` fill, darkens to ink on hover/focus, `--danger` border + message when invalid.
 - Every tap target is at least 44×44px (checkbox/radio rows included: make the label the target).
-- Cards: `--canvas-card` on a `--canvas` ground (LT-13: white cards never sit on white; the grey canvas gives elevation), 16px radius, 28px padding, no shadow. A 1px `--border` is optional, never the only separation. Dialogs: 2px ink border, 24px radius.
+- Cards: `--canvas-card` on a `--canvas` ground (LT-13: white cards never sit on white; the grey canvas gives elevation), 16px radius, 28px padding, no shadow. A 1px `--border` is optional, never the only separation.
+- Panels and dialogs: centred with at least 16px around them on every screen, 1px ink border, 24px radius. The main buttons stay in view at the bottom while the rest scrolls, so Save is never missed (INT-15).
+- Delete goes at the very bottom of its page or panel, away from Save, and asks first ("Delete this event for good?") (INT-16).
+- Optional sections with nothing in them are hidden (INT-17). Empty states are for the place where the first thing gets added.
 - Generous whitespace; sections separated by a 2px ink rule with a caps label.
 
 ## 5. Focus (non-negotiable)
 
-- Two-tone ring, each stroke at least 3px: `box-shadow: 0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)`. Light mode = white inner + black outer. Dark = black inner + white outer.
-- On bright fills (aqua, yellow, lime, tangerine): `box-shadow: 0 0 0 3px #111010, 0 0 0 6px var(--focus-halo)` (black ring hugging the fill, white halo in dark mode only).
+- Thin and high contrast: a 2px gap then a 2px ring, `box-shadow: 0 0 0 2px var(--focus-inner), 0 0 0 4px var(--focus-outer)`. Ink in light mode, white in dark. The gap keeps it visible around ink buttons.
+- Fields and drop lists: one 2px line hugging the edge, `border-color: var(--focus-outer); box-shadow: 0 0 0 2px var(--focus-outer)`, so it never reaches the label above.
+- On bright fills (aqua, yellow, lime, tangerine): `box-shadow: 0 0 0 2px #111010, 0 0 0 4px var(--focus-halo)` (ink ring hugging the fill, white halo in dark mode only).
+- Never thinner than 2px or under 3:1: that is what WCAG 2.4.13 asks for.
 - Use `:focus-visible`, keep `outline: 2px solid transparent` so Windows high-contrast still shows it, and never remove focus styles.
-- Leave room so rings are never clipped (padding on scroll containers).
+- Leave room so rings are never clipped (padding on scroll containers), or draw the ring inside the control (`outline: 2px solid var(--focus-outer); outline-offset: -4px`).
 
 ## 6. Icons
 
@@ -147,28 +162,28 @@ npx shadcn@latest add <REGISTRY>/button.json   # or one at a time
 
 `<REGISTRY>` = `https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r`.
 
-Components: button, label, input, textarea, select, checkbox, radio-group, switch, tabs, card, dialog, dropdown-menu, tooltip, sonner (toasts), badge, avatar, table, alert.
+Components: button, label, input, textarea, select, field-error (warning triangle), checkbox, radio-group, switch, segmented (filters and view switches), tabs, card, dialog, delete-footer (Delete that asks first, beside Save), dropdown-menu, tooltip, sonner (toasts), badge, avatar, table, alert.
 
 Dashboard kit (`<REGISTRY>/dashboard.json`, Dense by default): dashboard-shell, page-header (+ DashboardSection), stat-tile (+ StatGrid), sparkline, chart-card, line-chart, bar-chart, status-badge, empty-state, activity-list. Dense mode is `class="dense"` on `<html>` or a container; components shrink via the `dense:` variant.
 
 Showcase kit (`<REGISTRY>/showcase.json`, Loud), from Nick's portfolio deck: band (`tone` canvas | stage | page | brand), cover (+ Accent), logo-row, section-header (sentence-case kicker + big bold title), section-footer (thin rule + small logo + story name, ends every section), chapter-divider ("CASE STUDY 01" caps title + "Label: value" brief + footer), big-number, pull-quote, phase-timeline, fact-list, and Card `variant="showcase"` (+ CardEyebrow). For portfolio, case-study and deck-style pages: stage cover, grey canvas with white cards, stage dividers. See `patterns/showcase.md`. In HTML artifacts: canvas `#F4F3F1`/`#1C1A19`, card `#FFFFFF`/`#2A2725`, stage `#111010` with `#F4F1EC` text, `#B4AEA7` muted and `#2F2D2C` cards, in both themes.
 
-- Button variants: `default` (ink), `brand` (aqua), `outline`, `ghost` (underlined), `danger`, `lime`, `yellow`, `orange`, `blue`. Sizes `sm`, `default`, `lg`, `icon`, `icon-sm`.
-- Badge variants: `default` (outline), `solid`, `brand`, `success`, `warning`, `danger`, `lime`, `yellow`, `orange`, `blue`. For status use `StatusBadge` (icon + word).
+- Button variants: `default` (ink), `brand` (aqua), `outline`, `ghost` (underlined), `danger`, `lime`, `yellow`, `orange`, `blue`. Sizes `sm`, `default`, `icon`, `icon-sm` (all 44px tall) and `lg` (68px, one hero button on a Loud page).
+- Badge variants: `default` (grey fill), `solid`, `brand`, `success`, `warning`, `danger`, `lime`, `yellow`, `orange`, `blue`. For status use `StatusBadge` (plain icon + word).
 - Alert variants: `default`, `brand`, `success`, `warning`, `danger`.
-- Tailwind classes map to tokens: `bg-brand`, `text-brand-foreground`, `bg-surface`, `bg-surface-2`, `text-muted-foreground`, `border-border-strong`, `bg-pop-yellow`, `rounded-md`, `font-display`, `text-h1`, `min-h-control`, `focus-visible:focus-ring`, `focus-visible:focus-ring-bright`, `font-label-caps`.
+- Tailwind classes map to tokens: `bg-brand`, `text-brand-foreground`, `bg-surface`, `bg-surface-2`, `text-muted-foreground`, `border-border-strong`, `bg-pop-yellow`, `rounded-md`, `font-display`, `text-h1`, `min-h-control`, `focus-visible:focus-ring`, `focus-visible:focus-field`, `focus-visible:focus-ring-inset`, `focus-visible:focus-ring-bright`, `font-label-caps`.
 - Do not hard-code hex values in app code; use tokens.
 
 ## 8. Accessibility checklist (do it every time)
 
 - Text contrast 4.5:1 (3:1 for 24px+ or 19px bold), UI parts and borders 3:1, in BOTH themes.
 - Real elements: `<button>` for actions, `<a>` for navigation, `<label for>` on every field, `<fieldset><legend>` for radio groups, one `<h1>`, headings in order, `<main>`, a skip link on full pages.
-- Errors: `aria-invalid="true"` + `aria-describedby` pointing at a message with an icon.
+- Errors: `aria-invalid="true"` + `aria-describedby` pointing at a message with a warning triangle.
 - Everything works by keyboard; tab order follows the visual order; dialogs trap focus and return it on close; Escape closes overlays.
 - Toasts and tooltips are never the only place important info lives.
 - Respect `prefers-reduced-motion`; no autoplaying motion over 5 seconds.
 - Content reflows at 320px wide and at 200% zoom.
-- Selected states are unmistakable (A11Y-12): segmented controls, tabs and radio cards show the selected option as a solid ink fill (`--primary` / `--primary-foreground`) plus a tick and weight 600. Options are equal width and never wrap on phones, and badges sit outside the option. Check every option selected, at 390px, in both themes. Never show a coloured selected state on a coloured band.
+- Selected states are unmistakable and never look like buttons (A11Y-12): the selected tab, filter or menu item is bold with a 3px ink line; the others are muted and medium weight. Never a solid ink fill. Radio cards use a 2px ink border and the filled radio. Labels never wrap on phones, and badges sit outside the option. Check every option selected, at 390px, in both themes.
 - Fix any severity 2 review finding on the page's main control or phone layout before hand-off, or name it in the hand-off note.
 
 ## 9. Manual pass (when scripts can't run)

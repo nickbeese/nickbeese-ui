@@ -1,34 +1,39 @@
 import * as React from "react"
-import { CircleCheck, CircleDashed, CircleMinus, CircleX, Clock, TriangleAlert } from "lucide-react"
+import { CircleCheck, CircleDashed, CircleMinus, Clock, TriangleAlert } from "lucide-react"
 
-import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
 const config = {
-  success: { variant: "success", Icon: CircleCheck },
-  warning: { variant: "warning", Icon: TriangleAlert },
+  success: { tone: "text-success", Icon: CircleCheck },
+  warning: { tone: "text-warning", Icon: TriangleAlert },
   /** Errors and failures only (BRAND-03). */
-  danger: { variant: "danger", Icon: CircleX },
-  progress: { variant: "default", Icon: Clock },
+  danger: { tone: "text-danger", Icon: TriangleAlert },
+  progress: { tone: "text-foreground", Icon: Clock },
   /** Finished without success: rejected, cancelled, declined. An outcome, not an error, so never red. */
-  closed: { variant: "default", Icon: CircleMinus },
-  neutral: { variant: "default", Icon: CircleDashed },
+  closed: { tone: "text-muted-foreground", Icon: CircleMinus },
+  neutral: { tone: "text-muted-foreground", Icon: CircleDashed },
 } as const
 
 export type Status = keyof typeof config
 
 /**
  * A status always shows an icon AND a word (COL-05, A11Y-09). The word is the children.
+ * Plain icon and word: no border, no fill, so a status never looks like a button (BRAND-08).
  * `danger` is for errors and failures only. Outcomes like rejected or cancelled use `closed`.
  * <StatusBadge status="warning">Due Friday</StatusBadge>
  */
 function StatusBadge({ status, className, children, ...props }: React.ComponentProps<"span"> & { status: Status }) {
-  const { variant, Icon } = config[status]
+  const { tone, Icon } = config[status]
   return (
-    <Badge data-slot="status-badge" data-status={status} variant={variant} className={cn(className)} {...props}>
+    <span
+      data-slot="status-badge"
+      data-status={status}
+      className={cn("inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap text-[13px] font-semibold leading-5 [&>svg]:size-4", tone, className)}
+      {...props}
+    >
       <Icon aria-hidden strokeWidth={2} />
       {children}
-    </Badge>
+    </span>
   )
 }
 

@@ -127,10 +127,10 @@
           "scale-text-display-lg": "96px",
           "scale-text-display-lg--line-height": "0.92",
           "scale-spacing-control-sm": "44px",
-          "scale-spacing-control": "56px",
+          "scale-spacing-control": "44px",
           "scale-spacing-control-lg": "68px",
-          "scale-spacing-input": "52px",
-          "scale-spacing-focus-ring": "3px",
+          "scale-spacing-input": "44px",
+          "scale-spacing-focus-ring": "2px",
           "scale-spacing-row": "48px",
           "scale-spacing-row-compact": "40px"
         },
@@ -194,12 +194,21 @@
         "@utility focus-ring": {
           "outline": "2px solid transparent",
           "outline-offset": "2px",
-          "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)"
+          "box-shadow": "0 0 0 2px var(--focus-inner), 0 0 0 4px var(--focus-outer)"
+        },
+        "@utility focus-field": {
+          "outline": "2px solid transparent",
+          "border-color": "var(--focus-outer)",
+          "box-shadow": "0 0 0 2px var(--focus-outer)"
+        },
+        "@utility focus-ring-inset": {
+          "outline": "2px solid var(--focus-outer)",
+          "outline-offset": "-4px"
         },
         "@utility focus-ring-bright": {
           "outline": "2px solid transparent",
           "outline-offset": "2px",
-          "box-shadow": "0 0 0 3px #111010, 0 0 0 6px var(--focus-halo)"
+          "box-shadow": "0 0 0 2px #111010, 0 0 0 4px var(--focus-halo)"
         },
         "@utility font-label-caps": {
           "font-family": "var(--font-label)",
@@ -222,10 +231,10 @@
           "--scale-text-h2--line-height": "1.2",
           "--scale-text-h1": "28px",
           "--scale-text-h1--line-height": "1.1",
-          "--scale-spacing-control-sm": "36px",
-          "--scale-spacing-control": "36px",
+          "--scale-spacing-control-sm": "44px",
+          "--scale-spacing-control": "44px",
           "--scale-spacing-control-lg": "44px",
-          "--scale-spacing-input": "40px",
+          "--scale-spacing-input": "44px",
           "--scale-spacing-row": "40px",
           "--scale-spacing-row-compact": "32px",
           "--text-sm": "13px",
@@ -251,7 +260,7 @@
             "outline": "2px solid transparent"
           },
           "a:focus-visible": {
-            "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)",
+            "box-shadow": "0 0 0 2px var(--focus-inner), 0 0 0 4px var(--focus-outer)",
             "border-radius": "4px"
           },
           "@media (forced-colors: active)": {
@@ -306,7 +315,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Ink, aqua, outline, ghost, danger and loud colour buttons. 44/56/68px.",
+      "description": "Ink, aqua, outline, ghost, danger and loud colour buttons. 44px, plus a 68px hero size.",
       "dependencies": [
         "radix-ui",
         "class-variance-authority"
@@ -345,7 +354,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "52px text input with 2px border and two-tone focus ring.",
+      "description": "44px text input with a thin border and a thin focus line.",
       "dependencies": [],
       "registryDependencies": [
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
@@ -393,6 +402,25 @@
       "files": [
         {
           "path": "registry/default/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field-error",
+      "type": "registry:ui",
+      "title": "Field Error",
+      "description": "What's wrong with a field, with a warning triangle.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/field-error.tsx",
           "type": "registry:ui"
         }
       ]
@@ -456,6 +484,23 @@
       ]
     },
     {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "Pick one of a few options: bold with a dark line, never a solid fill.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/segmented.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
@@ -495,7 +540,7 @@
       "name": "dialog",
       "type": "registry:ui",
       "title": "Dialog",
-      "description": "Modal dialog with focus trap and 44px close button.",
+      "description": "Centered panel with focus trap, 44px close button and main buttons that stay in view.",
       "dependencies": [
         "radix-ui",
         "lucide-react"
@@ -507,6 +552,27 @@
       "files": [
         {
           "path": "registry/default/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "delete-footer",
+      "type": "registry:ui",
+      "title": "Delete Footer",
+      "description": "Panel buttons: Delete that asks first, and Save. Always in view.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/button.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/ui/delete-footer.tsx",
           "type": "registry:ui"
         }
       ]
@@ -655,8 +721,7 @@
       ],
       "registryDependencies": [
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
-        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
-        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/badge.json"
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
       ],
       "files": [
         {
@@ -1063,12 +1128,15 @@
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/input.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/textarea.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/select.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/field-error.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/checkbox.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/radio-group.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/switch.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/segmented.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/tabs.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/card.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/dialog.json",
+        "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/delete-footer.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/dropdown-menu.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/tooltip.json",
         "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/sonner.json",

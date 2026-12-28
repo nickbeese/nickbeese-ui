@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleAlert, CircleCheck, Info, LoaderCircle, TriangleAlert } from "lucide-react"
+import { CircleCheck, Info, LoaderCircle, TriangleAlert } from "lucide-react"
 
 /**
  * Toasts. Put <Toaster /> once near the root, then call `toast("Saved")` from "sonner".
@@ -19,7 +19,7 @@ function Toaster({ theme = "system", ...props }: ToasterProps) {
         success: <CircleCheck className="size-5" aria-hidden />,
         info: <Info className="size-5" aria-hidden />,
         warning: <TriangleAlert className="size-5" aria-hidden />,
-        error: <CircleAlert className="size-5" aria-hidden />,
+        error: <TriangleAlert className="size-5" aria-hidden />,
         loading: <LoaderCircle className="size-5 animate-spin" aria-hidden />,
       }}
       style={

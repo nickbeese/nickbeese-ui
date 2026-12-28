@@ -16,6 +16,10 @@ Values live in `tokens/tokens.json`. Hard rules: BRAND-01 to BRAND-03, A11Y-01 t
 
 **COL-07 Dark mode is designed, not inverted.** Surfaces get lighter as they rise. Bright fills keep the same hue but get a white halo for focus (never on yellow).
 
+**COL-08 Finished is a green tick and a strikethrough.** The tick uses `success`, the words go to `muted-foreground` and are crossed out. No coloured background behind the row: it gets too busy. Tell screen readers it's done too (a checked checkbox or the word "Done"). *Source:* Nick, 2026-12-24.
+
+**COL-09 Solid ink is for buttons only.** Not for selected tabs, filters, menu items or statuses (A11Y-12, BRAND-08). Checkboxes, radios and switches keep their ink fill when on. *Source:* Nick, 2026-12-23.
+
 ## Approved pairs (checked by `review/scripts/check-tokens.mjs`)
 
 | Background | Text | Light | Dark |

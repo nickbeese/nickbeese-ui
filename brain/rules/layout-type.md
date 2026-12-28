@@ -25,3 +25,9 @@
 **LT-12 Icons scale with their label (BRAND-07).** Inside buttons, segmented controls and chips the icon is about 1.25x the label size: 18px beside a 14px label, 20px beside 16 to 18px, 24px beside 20px and up. A selected-state tick is no smaller than the other icons. Icons sized in em in HTML follow the label automatically. *Source:* Nick, 2026-12-20; Lucide's 24px grid leaves about a third of the box as padding, so a 14px icon draws a 9px tick.
 
 **LT-13 Cards need a ground.** White cards sit on the grey canvas (`--canvas` #F4F3F1 light, #1C1A19 dark; cards `--canvas-card`, white / #2A2725). Never put white cards on a white or near-white page: the hairline border is all that separates them and the page goes flat. The grey canvas creates elevation and hierarchy without shadows. Plain text pages with no cards can stay on `--background`. Use one ground per region: canvas behind the card grid, and full-width bands (stage, brand, pop) for the moments between. *Source:* Nick's portfolio deck and feedback (2026-12-18); Refactoring UI, "depth"; Material 3 surface tones.
+
+**LT-14 Controls fit their content.** Buttons, drop lists and segmented controls are as wide as what's in them, never the full width of the page. Fields stop at 448px and text areas at 672px, and are shorter when the answer is short. On a phone a field may fill the column. *Source:* Nick, 2026-12-21; GOV.UK (field width matches the answer).
+
+**LT-15 Panels are centred with 16px around them.** Dialogs sit in the middle of the screen, on phones too, with at least 16px to every edge. If the content is taller, the panel scrolls inside. *Source:* Nick, 2026-12-25.
+
+**LT-16 Outlines are thin.** Fields, drop lists, outline buttons, menus and panels use a 1px line. Control outlines use `border-strong`, which is dark enough at 1px (4.6:1 or better on the page). Checkboxes, radios and switches keep 2px because they are small. *Source:* Nick, 2026-12-25.

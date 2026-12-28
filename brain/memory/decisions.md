@@ -4,6 +4,12 @@ Every accept or reject from Nick, newest first. One line each: date, decision, w
 
 | Date | Decision | Why / note | Became rule |
 |---|---|---|---|
+| 2026-12-28 | Selected tabs and filters are bold with a dark line, never a solid ink fill | Filled options looked like buttons. Replaces the 18 December ink fill | A11Y-12, COL-09 |
+| 2026-12-28 | Thin focus: 2px gap + 2px ring, and one 2px line on fields | The 6px ring was heavy and reached the label above. Still meets WCAG 2.4.13 (AAA). Replaces 9 December | A11Y-04 |
+| 2026-12-28 | Buttons, drop lists and fields all 44px, never full width, thin outlines | A row of controls should line up | INT-14, LT-14, LT-16 |
+| 2026-12-28 | Outline buttons and drop lists have no white fill; statuses never look like buttons; errors use a warning triangle | Only controls look like controls | BRAND-08, A11Y-09 |
+| 2026-12-28 | Save always in view; Delete last and asks first; panels centred with 16px around them | Save was missed at the bottom of a long form; something was deleted by accident | INT-15, INT-16, LT-15 |
+| 2026-12-28 | Empty optional sections are hidden; finished items get a green tick and strikethrough, no coloured background | Coloured backgrounds were too busy | INT-17, COL-08 |
 | 2026-12-18 | Build dashboard foundations in nickbeese-ui first (Dense tokens, status and chart tokens, dashboard blocks); Finance designed fresh later | Phase 1 of the personal dashboard plan | modes/dense.md, COL-05, COL-06 |
 | 2026-12-18 | Five anti-references approved: generic SaaS, ad-cluttered news, Dribbble-bait, corporate stock photo, dark-pattern ecommerce | Opposite of editorial confidence and the accessibility bar | taste/anti-references.md, ETHICS-01 |
 | 2026-12-18 | Taste references: vanschneider.com, NYT, Apple, GOV.UK, Monocle, Soho House | Editorial confidence with total clarity | taste/references.md |

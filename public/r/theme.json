@@ -122,10 +122,10 @@
       "scale-text-display-lg": "96px",
       "scale-text-display-lg--line-height": "0.92",
       "scale-spacing-control-sm": "44px",
-      "scale-spacing-control": "56px",
+      "scale-spacing-control": "44px",
       "scale-spacing-control-lg": "68px",
-      "scale-spacing-input": "52px",
-      "scale-spacing-focus-ring": "3px",
+      "scale-spacing-input": "44px",
+      "scale-spacing-focus-ring": "2px",
       "scale-spacing-row": "48px",
       "scale-spacing-row-compact": "40px"
     },
@@ -189,12 +189,21 @@
     "@utility focus-ring": {
       "outline": "2px solid transparent",
       "outline-offset": "2px",
-      "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)"
+      "box-shadow": "0 0 0 2px var(--focus-inner), 0 0 0 4px var(--focus-outer)"
+    },
+    "@utility focus-field": {
+      "outline": "2px solid transparent",
+      "border-color": "var(--focus-outer)",
+      "box-shadow": "0 0 0 2px var(--focus-outer)"
+    },
+    "@utility focus-ring-inset": {
+      "outline": "2px solid var(--focus-outer)",
+      "outline-offset": "-4px"
     },
     "@utility focus-ring-bright": {
       "outline": "2px solid transparent",
       "outline-offset": "2px",
-      "box-shadow": "0 0 0 3px #111010, 0 0 0 6px var(--focus-halo)"
+      "box-shadow": "0 0 0 2px #111010, 0 0 0 4px var(--focus-halo)"
     },
     "@utility font-label-caps": {
       "font-family": "var(--font-label)",
@@ -217,10 +226,10 @@
       "--scale-text-h2--line-height": "1.2",
       "--scale-text-h1": "28px",
       "--scale-text-h1--line-height": "1.1",
-      "--scale-spacing-control-sm": "36px",
-      "--scale-spacing-control": "36px",
+      "--scale-spacing-control-sm": "44px",
+      "--scale-spacing-control": "44px",
       "--scale-spacing-control-lg": "44px",
-      "--scale-spacing-input": "40px",
+      "--scale-spacing-input": "44px",
       "--scale-spacing-row": "40px",
       "--scale-spacing-row-compact": "32px",
       "--text-sm": "13px",
@@ -246,7 +255,7 @@
         "outline": "2px solid transparent"
       },
       "a:focus-visible": {
-        "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)",
+        "box-shadow": "0 0 0 2px var(--focus-inner), 0 0 0 4px var(--focus-outer)",
         "border-radius": "4px"
       },
       "@media (forced-colors: active)": {

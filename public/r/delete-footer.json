@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "delete-footer",
+  "title": "Delete Footer",
+  "description": "Panel buttons: Delete that asks first, and Save. Always in view.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/button.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/dialog.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/delete-footer.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Trash2 } from \"lucide-react\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { DialogFooter } from \"@/components/ui/dialog\"\n\n/** Moves focus without scrolling the fields behind the footer. */\nconst focusQuietly = (el: HTMLButtonElement | null) => el?.focus({ preventScroll: true })\n\n/**\n * The buttons at the bottom of an edit panel: Delete on the left, which asks first, and Save on the right (INT-15, INT-16).\n * Leave out `onDelete` when adding something new. `children` is the save button.\n * <DeleteFooter what=\"event\" onDelete={remove}><Button>Save changes</Button></DeleteFooter>\n */\nfunction DeleteFooter({\n  what,\n  onDelete,\n  busy,\n  children,\n}: {\n  /** The thing being deleted, as it reads in a sentence: \"event\". */\n  what: string\n  onDelete?: () => void\n  busy?: boolean\n  children: React.ReactNode\n}) {\n  const [asking, setAsking] = React.useState(false)\n  const [kept, setKept] = React.useState(false)\n  const question = React.useId()\n\n  if (asking)\n    return (\n      <DialogFooter key=\"confirm\" role=\"group\" aria-labelledby={question} className=\"justify-start\">\n        <span id={question} className=\"basis-full font-semibold\">\n          Delete this {what} for good?\n        </span>\n        <Button\n          type=\"button\"\n          variant=\"outline\"\n          disabled={busy}\n          ref={focusQuietly}\n          onClick={() => {\n            setKept(true)\n            setAsking(false)\n          }}\n        >\n          Keep it\n        </Button>\n        <Button type=\"button\" variant=\"danger\" disabled={busy} onClick={onDelete}>\n          <Trash2 aria-hidden /> Delete\n        </Button>\n      </DialogFooter>\n    )\n\n  return (\n    <DialogFooter key=\"actions\">\n      {onDelete && (\n        // After \"Keep it\", focus comes back here\n        <Button type=\"button\" variant=\"ghost\" disabled={busy} ref={kept ? focusQuietly : undefined} onClick={() => setAsking(true)} className=\"-ml-3 mr-auto px-3\">\n          <Trash2 aria-hidden /> Delete\n        </Button>\n      )}\n      {children}\n    </DialogFooter>\n  )\n}\n\nexport { DeleteFooter }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

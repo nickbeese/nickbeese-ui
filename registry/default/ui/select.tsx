@@ -23,6 +23,8 @@ function SelectTrigger({ className, children, ...props }: React.ComponentProps<t
       data-slot="select-trigger"
       className={cn(
         fieldStyles,
+        // As wide as its value, with no fill (LT-14, BRAND-08)
+        "w-fit min-w-44 max-w-full bg-transparent",
         "flex min-h-input cursor-pointer items-center justify-between gap-2 px-4 text-left dense:px-3 data-[placeholder]:text-muted-foreground",
         "[&>span]:line-clamp-1",
         className
@@ -49,7 +51,7 @@ function SelectContent({
         data-slot="select-content"
         position={position}
         className={cn(
-          "relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] overflow-hidden rounded-md border-2 border-foreground bg-surface text-foreground shadow-lg",
+          "relative z-50 max-h-(--radix-select-content-available-height) min-w-[8rem] overflow-hidden rounded-md border border-foreground bg-surface text-foreground shadow-lg",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
           position === "popper" && "w-full min-w-(--radix-select-trigger-width) data-[side=bottom]:translate-y-1.5 data-[side=top]:-translate-y-1.5",
           className
@@ -83,7 +85,7 @@ function SelectItem({ className, children, ...props }: React.ComponentProps<type
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex min-h-11 w-full cursor-pointer select-none items-center rounded-sm py-2 pl-3 pr-10 text-base outline-none dense:min-h-9 dense:py-1.5",
+        "relative flex min-h-[44px] w-full cursor-pointer select-none items-center rounded-sm py-2 pl-3 pr-10 text-base outline-none dense:min-h-[36px] dense:py-1.5",
         "data-[highlighted]:bg-surface-2 data-[highlighted]:shadow-[inset_0_0_0_2px_var(--foreground)]",
         "data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground",
         className

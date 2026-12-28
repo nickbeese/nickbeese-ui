@@ -11,7 +11,7 @@ Nick's personal design system: colours, fonts, focus rings and ready-made React 
 | `tokens/tokens.json` | **The one file to edit.** Every colour, font, size and corner radius lives here. |
 | `scripts/` | Small scripts that turn `tokens.json` into CSS other code can use. |
 | `src/styles/` | The generated CSS (don't edit by hand; run `npm run tokens`). |
-| `registry/default/ui/` | The 18 components (button, input, dialog…) plus 10 dashboard blocks (stat tile, charts, app shell…) and 10 showcase blocks (cover, chapter divider, big number, phase timeline…). Built on shadcn/ui + Radix, restyled with our tokens. |
+| `registry/default/ui/` | The 21 components (button, input, dialog…) plus 10 dashboard blocks (stat tile, charts, app shell…) and 10 showcase blocks (cover, chapter divider, big number, phase timeline…). Built on shadcn/ui + Radix, restyled with our tokens. |
 | `public/r/` | The "registry": one JSON file per component, so any new app can install them with one command. |
 | `public/tokens.css` | One stylesheet with every token + fonts, for plain HTML pages. |
 | `brain/` | **The design brain:** principles, rules with sources, modes, taste, playbooks, patterns, the review kit and check scripts. Start with [`brain/README.md`](brain/README.md). |
@@ -35,7 +35,7 @@ npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/m
 npx shadcn@latest add https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/showcase.json
 ```
 
-**Dense mode** (tools and dashboards): add `class="dense"` to `<html>` or any container. Text, buttons, inputs and table rows shrink to the Dense sizes (14px body, 36px buttons, 40px inputs). `DashboardShell` turns it on for you.
+**Dense mode** (tools and dashboards): add `class="dense"` to `<html>` or any container. Text, buttons, inputs and table rows shrink to the Dense sizes (14px body, 44px buttons and inputs). `DashboardShell` turns it on for you.
 
 Add the fonts once, in your `index.html` `<head>`:
 
@@ -81,7 +81,8 @@ npm run build      # checks types, rebuilds registry + demo
 - **Aqua `#00DCC8` is the brand.** Fill only, always with dark text. Ink (black/off-white) is the main button colour.
 - **Never pair white with yellow.**
 - **Red is for errors only. Pink isn't used.**
-- **Focus rings:** two tones, 3px each, black + white. Never removed.
+- **Focus rings:** thin: a 2px gap and a 2px ring, or one 2px line around a field. Never removed.
+- **Controls:** buttons, drop lists and fields are all 44px tall, never full width. Solid ink is for buttons only.
 - **Free fonts only:** Inter Tight, Inter, Instrument Serif, Archivo.
 - **Icons:** Lucide, 2px stroke, 16/20/24/32.
 - Tap targets at least 44px. Text contrast 4.5:1 in both themes.

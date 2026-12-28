@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
   [
-    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-md border-2 border-transparent",
+    "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 whitespace-nowrap rounded-md border border-transparent",
     "font-display font-medium leading-none tracking-normal no-underline",
     "transition-[background-color,color,box-shadow,transform] duration-fast ease-ds active:scale-[.97] motion-reduce:active:scale-100",
     "outline-none focus-visible:focus-ring",
@@ -20,7 +20,8 @@ const buttonVariants = cva(
         default: "bg-primary text-primary-foreground hover:bg-primary-hover",
         /** Aqua fill, dark label. The brand moment: use once per view. */
         brand: "bg-brand text-brand-foreground hover:bg-brand-hover focus-visible:focus-ring-bright",
-        outline: "border-foreground bg-transparent text-foreground hover:bg-surface-2",
+        /** An outline with no fill, so the page or card shows through. */
+        outline: "border-border-strong bg-transparent text-foreground hover:border-foreground hover:bg-foreground/5",
         ghost:
           "bg-transparent px-4.5 text-foreground underline decoration-2 underline-offset-[5px] hover:bg-surface-2",
         /** Destructive actions only. */
@@ -32,10 +33,11 @@ const buttonVariants = cva(
         blue: "bg-pop-blue text-pop-blue-foreground hover:brightness-95",
       },
       size: {
-        sm: "min-h-control-sm px-5.5 text-base dense:px-3.5",
-        default: "min-h-control px-7.5 text-[18px] dense:px-4 dense:text-base",
+        sm: "min-h-control-sm px-4 text-base dense:px-3.5",
+        default: "min-h-control px-5 text-base dense:px-4",
+        /** One hero button standing alone on a Loud page. Never in a row with fields (INT-14). */
         lg: "min-h-control-lg px-9.5 text-xl [&_svg:not([class*='size-'])]:size-6 dense:px-5 dense:text-base dense:[&_svg:not([class*='size-'])]:size-5",
-        icon: "size-13 p-0 dense:size-control",
+        icon: "size-control p-0",
         "icon-sm": "size-control-sm p-0",
       },
     },

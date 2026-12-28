@@ -77,20 +77,37 @@ const denseBase = { "font-size": "var(--text-body)", "line-height": "var(--text-
 const decl = (obj, indent = "  ") =>
   Object.entries(obj).map(([k, v]) => `${indent}--${k}: ${v};`).join("\n");
 
+// ---- focus rings (A11Y-04) ----------------------------------------------------
+const w = parseFloat(t.size["focus-ring"]);
+const ring = `0 0 0 ${w}px var(--focus-inner), 0 0 0 ${w * 2}px var(--focus-outer)`;
+const ringField = `0 0 0 ${w}px var(--focus-outer)`;
+const ringBright = `0 0 0 ${w}px #111010, 0 0 0 ${w * 2}px var(--focus-halo)`;
+
 // ---- shared CSS (utilities + base) -------------------------------------------
 const sharedCss = `
-/* Two-tone focus ring: 3px inner + 3px outer. Never pink. */
+/* Focus ring: a 2px gap, then a 2px ring. Never pink. */
 @utility focus-ring {
   outline: 2px solid transparent;
   outline-offset: 2px;
-  box-shadow: 0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer);
+  box-shadow: ${ring};
 }
-/* For bright fills (aqua, yellow, lime, orange): black ring hugging the fill,
+/* Fields: one solid line that hugs the edge, so it never reaches the label above. */
+@utility focus-field {
+  outline: 2px solid transparent;
+  border-color: var(--focus-outer);
+  box-shadow: ${ringField};
+}
+/* Inside a container that clips its edges: the ring is drawn inside the control, so none of it is cut off. */
+@utility focus-ring-inset {
+  outline: 2px solid var(--focus-outer);
+  outline-offset: -4px;
+}
+/* For bright fills (aqua, yellow, lime, orange): ink ring hugging the fill,
    white halo outside in dark mode only. Keeps white away from yellow. */
 @utility focus-ring-bright {
   outline: 2px solid transparent;
   outline-offset: 2px;
-  box-shadow: 0 0 0 3px #111010, 0 0 0 6px var(--focus-halo);
+  box-shadow: ${ringBright};
 }
 @utility font-label-caps {
   font-family: var(--font-label);
@@ -114,7 +131,7 @@ const sharedCss = `
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
   a { color: var(--brand-text); text-decoration-thickness: 2px; text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid transparent; }
-  a:focus-visible { box-shadow: 0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer); border-radius: 4px; }
+  a:focus-visible { box-shadow: ${ring}; border-radius: 4px; }
   ::selection { background: var(--brand); color: var(--brand-foreground); }
   @media (forced-colors: active) {
     :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 3px; }
@@ -210,12 +227,21 @@ const themeItem = {
     "@utility focus-ring": {
       outline: "2px solid transparent",
       "outline-offset": "2px",
-      "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)",
+      "box-shadow": ring,
+    },
+    "@utility focus-field": {
+      outline: "2px solid transparent",
+      "border-color": "var(--focus-outer)",
+      "box-shadow": ringField,
+    },
+    "@utility focus-ring-inset": {
+      outline: "2px solid var(--focus-outer)",
+      "outline-offset": "-4px",
     },
     "@utility focus-ring-bright": {
       outline: "2px solid transparent",
       "outline-offset": "2px",
-      "box-shadow": "0 0 0 3px #111010, 0 0 0 6px var(--focus-halo)",
+      "box-shadow": ringBright,
     },
     "@utility font-label-caps": {
       "font-family": "var(--font-label)",
@@ -231,7 +257,7 @@ const themeItem = {
       "h1, h2, h3, h4": { "font-family": "var(--font-display)", "letter-spacing": "-0.02em" },
       ":focus-visible": { outline: "2px solid transparent" },
       "a:focus-visible": {
-        "box-shadow": "0 0 0 3px var(--focus-inner), 0 0 0 6px var(--focus-outer)",
+        "box-shadow": ring,
         "border-radius": "4px",
       },
       "@media (forced-colors: active)": {
