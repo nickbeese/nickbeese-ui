@@ -101,10 +101,10 @@ rounded:
   full: 999px
 spacing:
   control-sm: 44px
-  control: 56px
+  control: 44px
   control-lg: 68px
-  input: 52px
-  focus-ring: 3px
+  input: 44px
+  focus-ring: 2px
   row: 48px
   row-compact: 40px
 motion:
@@ -138,10 +138,10 @@ dense:
     h2: { size: 20px, lineHeight: 1.2 }
     h1: { size: 28px, lineHeight: 1.1 }
   spacing:
-    control-sm: 36px
-    control: 36px
+    control-sm: 44px
+    control: 44px
     control-lg: 44px
-    input: 40px
+    input: 44px
     row: 40px
     row-compact: 32px
 ---
@@ -162,10 +162,10 @@ Inter Tight for headings (700 to 800), Inter for body (16px / 1.55), Archivo 600
 4px base, mostly multiples of 8. Editorial grid: 12 columns desktop, 4 mobile. Sections separated by a 2px ink rule with a caps label. 45 to 75 characters per line for reading. Reflows at 320px and 200% zoom.
 
 ## Elevation & Depth
-Mostly flat. Cards use a 1px border, not shadows. Dialogs and menus use a 2px ink border and a soft shadow. Dark mode surfaces get lighter as they rise.
+Mostly flat. Cards use a 1px border, not shadows. Dialogs and menus use a 1px ink border and a soft shadow, centred with 16px around them. Dark mode surfaces get lighter as they rise.
 
 ## Shapes
-Soft rectangles, never pills: 6px tags, 12px buttons and inputs, 16px cards, 24px dialogs; full radius only for avatars, radios and switches. Buttons 44/56/68px tall, inputs 52px, every target at least 44px.
+Soft rectangles, never pills: 6px tags, 12px buttons and inputs, 16px cards, 24px dialogs; full radius only for avatars, radios and switches. Buttons, drop lists and inputs are all 44px tall with 1px outlines, as wide as their content and never full width; one 68px hero button may stand alone on a Loud page.
 
 ## Motion & Micro-interaction
 150ms state changes, 200 to 250ms panels, ease `cubic-bezier(.2,.7,.2,1)`. Motion explains; one playful moment per flow in Loud mode. Reduced motion means no motion. No bounce easing in product UI.
@@ -174,7 +174,7 @@ Soft rectangles, never pills: 6px tags, 12px buttons and inputs, 16px cards, 24p
 Plain with a playful edge. Plain when people are getting something done or fixing a problem; personality in headlines, empty states and brand moments. Never joke in errors or about money or data. Buttons are verbs, sentence case, front-loaded. See `brain/rules/content.md`.
 
 ## Components
-18 shadcn/ui-based components in `registry/default/ui/`: button, label, input, textarea, select, checkbox, radio-group, switch, tabs, card, dialog, dropdown-menu, tooltip, sonner (toasts), badge, avatar, table, alert. Plus a Dense dashboard kit: dashboard-shell, page-header, stat-tile, sparkline, chart-card, line-chart, bar-chart, status-badge, empty-state, activity-list. Install from the shadcn registry in `public/r/`. Focus: two-tone ring, 3px white + 3px ink (light) or 3px ink + 3px white (dark); on bright fills a 3px ink ring.
+21 shadcn/ui-based components in `registry/default/ui/`: button, label, input, textarea, select, field-error, checkbox, radio-group, switch, segmented, tabs, card, dialog, delete-footer, dropdown-menu, tooltip, sonner (toasts), badge, avatar, table, alert. Plus a Dense dashboard kit: dashboard-shell, page-header, stat-tile, sparkline, chart-card, line-chart, bar-chart, status-badge, empty-state, activity-list. Install from the shadcn registry in `public/r/`. Focus: a 2px gap then a 2px ring (ink in light, white in dark); fields get one 2px line hugging the edge; on bright fills a 2px ink ring. Selected tabs and filters are bold with a 3px ink line, never a solid fill. Statuses are a plain icon and word. Errors use a warning triangle. Save stays in view; Delete is last and asks first. Finished items get a green tick and a strikethrough.
 
 ## Do's and Don'ts
 - Do use tokens; don't hard-code colours.

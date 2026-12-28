@@ -97,6 +97,12 @@ const pairs = [
   ["A11Y-03", "border-strong", "surface", 3, "Control border on card"],
   ["A11Y-04", "focus-outer", "background", 3, "Focus ring outer stroke on page"],
   ["A11Y-04", "focus-outer", "surface", 3, "Focus ring outer stroke on card"],
+  ["A11Y-04", "focus-outer", "surface-2", 3, "Focus ring on subtle panel"],
+  ["A11Y-04", "focus-outer", "canvas", 3, "Focus ring on grey canvas"],
+  ["A11Y-04", "focus-outer", "canvas-card", 3, "Focus ring on showcase card"],
+  ["A11Y-04", "focus-outer", "focus-inner", 3, "Focus ring against its gap"],
+  ["A11Y-04", "focus-outer", "border-strong", 3, "Focused field line against its resting border"],
+  ["A11Y-03", "border-strong", "surface-2", 3, "Control border on subtle panel"],
 ];
 
 const results = [];
@@ -107,7 +113,7 @@ for (const theme of ["light", "dark"]) {
     const r = contrast(a, b);
     results.push({ id, theme, label, fg, bg, ratio: +r.toFixed(2), min, pass: r >= min, aaa: r >= 7 });
   }
-  // Bright-fill focus ring: 3px ink ring against the bright fill must be >= 3:1
+  // Bright-fill focus ring: 2px ink ring against the bright fill must be >= 3:1
   for (const fill of ["brand", "pop-lime", "pop-yellow", "pop-orange"]) {
     const r = contrast("#111010", val(fill, theme));
     results.push({ id: "A11Y-04", theme, label: `Ink focus ring against ${fill}`, ratio: +r.toFixed(2), min: 3, pass: r >= 3 });
@@ -124,11 +130,16 @@ for (const theme of ["light", "dark"]) {
 }
 // A11Y-04: focus ring width
 const ring = parseFloat(t.size["focus-ring"]);
-results.push({ id: "A11Y-04", theme: "both", label: "Focus ring stroke >= 3px", pass: ring >= 3, note: t.size["focus-ring"] });
+results.push({ id: "A11Y-04", theme: "both", label: "Focus ring stroke >= 2px (SC 2.4.13)", pass: ring >= 2, note: t.size["focus-ring"] });
 // SYS-03: every chart token has both themes
 for (const [name, v] of Object.entries(t.chart ?? {})) {
   if (name.startsWith("$")) continue;
   if (!v.light || !v.dark) results.push({ id: "SYS-03", theme: "both", label: `chart-${name} has light and dark`, pass: false });
+}
+// INT-14: buttons, drop lists and fields share one height, in both modes
+for (const [mode, size] of [["default", t.size], ["dense", t.dense?.size ?? {}]]) {
+  const h = ["control-sm", "control", "input"].map((k) => size[k]);
+  results.push({ id: "INT-14", theme: "both", label: `One 44px control height (${mode})`, pass: h.every((v) => v === "44px"), note: h.join(" / ") });
 }
 // A11Y-05: Dense controls never shrink below 36px
 for (const [k, v] of Object.entries(t.dense?.size ?? {})) {

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented",
+  "title": "Segmented",
+  "description": "Pick one of a few options: bold with a dark line, never a solid fill.",
+  "dependencies": [],
+  "registryDependencies": [
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/theme.json",
+    "https://raw.githubusercontent.com/nickbeese/nickbeese-ui/main/public/r/utils.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/ui/segmented.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport interface SegmentedOption<T extends string> {\n  value: T\n  label: string\n}\n\n/**\n * Pick one of a few options, for filters and view switches. The chosen one is bold with a dark line under it,\n * never a solid fill, so it can't be mistaken for a button (A11Y-12). As wide as its options, never full width.\n * Radio buttons underneath, so arrow keys and screen readers work as expected.\n */\nfunction Segmented<T extends string>({\n  legend,\n  options,\n  value,\n  onValueChange,\n  className,\n}: {\n  /** Says what is being chosen. Read by screen readers only. */\n  legend: string\n  options: SegmentedOption<T>[]\n  value: T\n  onValueChange: (value: T) => void\n  className?: string\n}) {\n  const name = React.useId()\n  return (\n    <fieldset data-slot=\"segmented\" className={cn(\"m-0 min-w-0 border-0 p-0\", className)}>\n      <legend className=\"sr-only\">{legend}</legend>\n      <div className=\"inline-flex max-w-full flex-wrap gap-x-5 border-b border-border\">\n        {options.map((o) => (\n          <label\n            key={o.value}\n            className={cn(\n              \"-mb-px flex min-h-control cursor-pointer items-center border-b-[3px] border-transparent px-0.5 pt-[3px] text-base font-medium text-muted-foreground\",\n              \"hover:border-border-strong hover:text-foreground\",\n              \"has-[:checked]:border-foreground has-[:checked]:font-bold has-[:checked]:text-foreground\",\n              \"has-[:focus-visible]:rounded-sm has-[:focus-visible]:focus-ring\"\n            )}\n          >\n            <input\n              type=\"radio\"\n              id={`${name}-${o.value}`}\n              name={name}\n              value={o.value}\n              checked={value === o.value}\n              onChange={() => onValueChange(o.value)}\n              className=\"sr-only\"\n            />\n            {/* The hidden bold copy holds the width, so nothing moves when the choice changes. */}\n            <span\n              data-label={o.label}\n              className=\"grid whitespace-nowrap after:invisible after:h-0 after:overflow-hidden after:font-bold after:content-[attr(data-label)]\"\n            >\n              {o.label}\n            </span>\n          </label>\n        ))}\n      </div>\n    </fieldset>\n  )\n}\n\nexport { Segmented }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

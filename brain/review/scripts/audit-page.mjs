@@ -127,19 +127,21 @@ for (const theme of ["light", "dark"]) {
         await page.setViewportSize({ width: w, height: 844 });
         for (const id of g.opts) {
           const sel = g.kind === "radio" ? `#${id}` : `[data-audit-opt="${id}"]`;
-          const res = await page.evaluate(({ sel, kind }) => {
+          const res = await page.evaluate(async ({ sel, kind }) => {
             const el = document.querySelector(sel); if (!el) return null;
-            if (kind === "radio") { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); } else el.click();
+            if (kind === "radio") { el.checked = true; el.dispatchEvent(new Event("change", { bubbles: true })); }
+            else { el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, button: 0 })); el.focus(); el.click(); } // Radix tabs switch on mousedown
+            await new Promise((r) => setTimeout(r, 220)); // let the state change and its 150ms transition finish
             const box = (e) => (kind === "radio" ? (e.id && document.querySelector(`label[for="${e.id}"]`)) || e.closest("label") || e : e);
             const peers = kind === "radio" ? [...document.querySelectorAll(`input[type=radio][name="${el.name}"]`)] : [...el.closest("[role=tablist]").querySelectorAll("[role=tab]")];
             const rgb = (c) => { const m = c.match(/[\d.]+/g); return m ? m.slice(0, 4).map(Number) : [0, 0, 0, 0]; };
             const bgOf = (e) => { for (let n = e; n; n = n.parentElement) { const c = rgb(getComputedStyle(n).backgroundColor); if ((c[3] ?? 1) > 0.5) return c; } return [255, 255, 255, 1]; };
             const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
             const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
-            const edge = (e) => { const s = getComputedStyle(e); const w = parseFloat(s.borderTopWidth); const inset = /inset/.test(s.boxShadow); return { border: w >= 2 && s.borderTopStyle !== "none" ? rgb(s.borderTopColor) : null, inset }; };
+            const edge = (e) => { const s = getComputedStyle(e); const w = parseFloat(s.borderTopWidth); const inset = /inset/.test(s.boxShadow); const line = rgb(s.borderBottomColor); const under = parseFloat(s.borderBottomWidth) >= 2 && s.borderBottomStyle !== "none" && (line[3] ?? 1) > 0.5; return { border: w >= 2 && s.borderTopStyle !== "none" ? rgb(s.borderTopColor) : under ? line : null, inset }; };
             const me = box(el), others = peers.filter((p) => p !== el).map(box);
             const myBg = bgOf(me);
-            // Compare fills; a 2px+ border on the selected option only also counts as the indicator
+            // Compare fills; a 2px+ border or underline on the selected option only also counts as the indicator
             const minRatio = Math.min(...others.map((o) => { const e1 = edge(me), e2 = edge(o); let r = ratio(myBg, bgOf(o)); if (e1.border && !e2.border) r = Math.max(r, ratio(e1.border, bgOf(o))); return r; }));
             // Wrap/spill: every visible child box inside the option, and all children on one line
             const issues = [];
@@ -172,8 +174,10 @@ for (const theme of ["light", "dark"]) {
   }
 
   // 4. Focus walk (transitions off so we read the final ring, not a frame mid-animation)
+  // Start from a fresh page: the tab presses above leave the browser's focus starting point halfway down
+  await page.reload({ waitUntil: "networkidle" }).catch(() => {});
+  await setTheme(page, theme);
   await page.addStyleTag({ content: "*,*::before,*::after{transition:none!important;animation:none!important}" });
-  await page.evaluate(() => { document.activeElement?.blur(); window.scrollTo(0, 0); });
   let last = null, same = 0;
   const seen = new Set();
   for (let i = 0; i < 80; i++) {
@@ -181,7 +185,9 @@ for (const theme of ["light", "dark"]) {
     const f = await page.evaluate(() => {
       const el = document.activeElement;
       if (!el || el === document.body) return null;
-      const s = getComputedStyle(el);
+      // A visually hidden radio or checkbox shows its ring on its label
+      const own = el.getBoundingClientRect();
+      const s = getComputedStyle(own.width <= 2 && own.height <= 2 ? el.closest("label") ?? el : el);
       const spreads = [...s.boxShadow.matchAll(/(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px/g)].map((m) => +m[4]);
       const ringPx = Math.max(0, ...spreads);
       const outlinePx = s.outlineStyle !== "none" && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.outlineColor) ? parseFloat(s.outlineWidth) : 0;
@@ -194,7 +200,7 @@ for (const theme of ["light", "dark"]) {
     last = f.key;
     if (seen.has(f.key)) break; // wrapped around
     seen.add(f.key);
-    if (theme === "light" && f.ringPx < 3 && f.outlinePx < 3) add("error", "A11Y-04", "Focus indicator thinner than 3px (or missing)", `${f.name} ring ${f.ringPx}px, outline ${f.outlinePx}px`);
+    if (theme === "light" && f.ringPx < 2 && f.outlinePx < 2) add("error", "A11Y-04", "Focus indicator thinner than 2px (or missing)", `${f.name} ring ${f.ringPx}px, outline ${f.outlinePx}px`);
     if (i === 3) await page.screenshot({ path: join(outDir, `${theme}-focus-sample.png`) });
   }
   if (theme === "light") add("info", "A11Y-06", `Focus walk reached ${seen.size} elements`);

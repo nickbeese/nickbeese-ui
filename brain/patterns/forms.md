@@ -10,12 +10,12 @@ Adapted from the GOV.UK Design System (OGL v3.0). See README for attribution.
 ## Labels, hints, errors
 - Labels sit above the field, always visible. Never use placeholder text as a label.
 - Hint text sits between the label and the field, linked with `aria-describedby`.
-- Field width matches the expected answer (a postcode field is short).
+- Fields are never full width (LT-14). Field width matches the expected answer (a postcode field is short).
 - Mark optional fields "(optional)" rather than marking required ones with asterisks.
 
 ## Error messages
 - Validate on submit, not while typing.
-- Each error appears above the field, below the hint, with an icon, the danger colour and a 4px danger bar on the left of the field group.
+- Each error appears above the field, below the hint, with a warning triangle, the danger colour and a 4px danger bar on the left of the field group.
 - Say what to do: "Enter your email address", "Enter a date in the past", "The amount must be £1 or more".
 - Keep the person's input in the field so they can fix it.
 
@@ -29,6 +29,9 @@ Adapted from the GOV.UK Design System (OGL v3.0). See README for attribution.
 
 ## Check your answers
 - End multi-page forms with a page listing every answer with a "Change" link beside it. Then one clear submit button that says what happens ("Send application").
+
+## Saving and deleting
+- Save stays in view while the fields scroll (INT-15). Delete goes at the very bottom and asks first (INT-16).
 
 ## Confirmation
 - After submitting, show a confirmation with what happens next and any reference number, in a big aqua panel (brand moment).

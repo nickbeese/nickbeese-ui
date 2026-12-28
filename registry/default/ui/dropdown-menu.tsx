@@ -7,11 +7,11 @@ import { Check, ChevronRight, Circle } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 const menuSurface =
-  "z-50 min-w-[12rem] overflow-hidden rounded-md border-2 border-foreground bg-surface p-1.5 text-foreground shadow-lg " +
+  "z-50 min-w-[12rem] overflow-hidden rounded-md border border-foreground bg-surface p-1.5 text-foreground shadow-lg " +
   "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
 
 const menuItem =
-  "relative flex min-h-11 cursor-pointer select-none items-center gap-2.5 rounded-sm px-3 py-2 text-base outline-none dense:min-h-9 dense:py-1.5 " +
+  "relative flex min-h-[44px] cursor-pointer select-none items-center gap-2.5 rounded-sm px-3 py-2 text-base outline-none dense:min-h-[36px] dense:py-1.5 " +
   "data-[highlighted]:bg-surface-2 data-[highlighted]:shadow-[inset_0_0_0_2px_var(--foreground)] " +
   "data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground " +
   "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5"

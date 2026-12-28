@@ -89,10 +89,10 @@
   --text-display-lg: 96px;
   --text-display-lg--line-height: 0.92;
   --spacing-control-sm: 44px;
-  --spacing-control: 56px;
+  --spacing-control: 44px;
   --spacing-control-lg: 68px;
-  --spacing-input: 52px;
-  --spacing-focus-ring: 3px;
+  --spacing-input: 44px;
+  --spacing-focus-ring: 2px;
   --spacing-row: 48px;
   --spacing-row-compact: 40px;
   --ease-ds: cubic-bezier(.2,.7,.2,1);
@@ -203,10 +203,10 @@
   --text-h2--line-height: 1.2;
   --text-h1: 28px;
   --text-h1--line-height: 1.1;
-  --spacing-control-sm: 36px;
-  --spacing-control: 36px;
+  --spacing-control-sm: 44px;
+  --spacing-control: 44px;
   --spacing-control-lg: 44px;
-  --spacing-input: 40px;
+  --spacing-input: 44px;
   --spacing-row: 40px;
   --spacing-row-compact: 32px;
   --text-sm: 13px;

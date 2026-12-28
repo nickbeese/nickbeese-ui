@@ -85,7 +85,7 @@ function DashboardNavLink({ item }: { item: NavItem }) {
       {Icon && <Icon className="size-5 shrink-0 dense:size-4" aria-hidden />}
       <span className="whitespace-nowrap">{item.label}</span>
       {item.badge != null && (
-        <span className="ml-auto rounded-sm bg-foreground px-1.5 text-[12px] font-semibold leading-5 text-background tabular-nums">
+        <span className="ml-auto text-small font-semibold text-muted-foreground tabular-nums">
           {item.badge}
           {item.badgeLabel && <span className="sr-only"> {item.badgeLabel}</span>}
         </span>

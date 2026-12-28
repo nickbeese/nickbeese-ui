@@ -14,7 +14,7 @@ Brief → Explore 3 ways → Build → Script checks → Critique panel → Gate
 |---|---|---|
 | `CONSTITUTION.md` | 12 principles in priority order | Always |
 | `DESIGN.md` | Identity in Google's open DESIGN.md format, generated from `tokens/tokens.json` | Any tool or agent that wants the look |
-| `rules/hard.json` | 22 checkable rules, each with ID, source and check | Always; enforced by scripts |
+| `rules/hard.json` | 32 checkable rules, each with ID, source and check | Always; enforced by scripts |
 | `rules/*.md` | Accessibility, interaction, layout and type, colour, motion, content and voice: each rule with an ID, a reason and a source | When building and reviewing |
 | `modes/` | Loud, Dense, Sketch: sizes, colour volume, motion, voice per context | Picked in the brief |
 | `taste/` | References (what to take, what to leave), anti-references, approved exemplars | Exploring and art direction |

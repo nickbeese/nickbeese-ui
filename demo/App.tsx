@@ -27,11 +27,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { DeleteFooter } from "@/components/ui/delete-footer"
+import { FieldError } from "@/components/ui/field-error"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Segmented } from "@/components/ui/segmented"
 import { Toaster } from "@/components/ui/sonner"
+import { StatusBadge } from "@/components/ui/status-badge"
 import { Switch } from "@/components/ui/switch"
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -49,6 +53,8 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 
 export function App() {
   const [dark, setDark] = React.useState(() => window.matchMedia("(prefers-color-scheme: dark)").matches)
+  const [show, setShow] = React.useState<"open" | "done" | "all">("open")
+  const [editing, setEditing] = React.useState(false)
   const [pinned, setPinned] = React.useState(true)
   React.useEffect(() => {
     document.documentElement.classList.toggle("dark", dark)
@@ -101,9 +107,9 @@ export function App() {
             <Button variant="blue">Electric</Button>
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <Button size="sm">Small 44</Button>
-            <Button>Default 56</Button>
-            <Button size="lg">Large 68</Button>
+            <Button size="sm">Small</Button>
+            <Button>Default</Button>
+            <Button size="lg">Hero 68</Button>
             <Button size="icon" aria-label="Notifications">
               <Bell aria-hidden />
             </Button>
@@ -118,16 +124,14 @@ export function App() {
 
         <Section title="Form fields">
           <div className="grid gap-6 md:grid-cols-2">
-            <div className="grid gap-2">
+            <div className="grid content-start gap-2">
               <Label htmlFor="name">Full name</Label>
               <Input id="name" placeholder="Nick Beese" autoComplete="name" />
             </div>
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
               <Input id="email" type="email" aria-invalid="true" aria-describedby="email-error" defaultValue="nick@" />
-              <p id="email-error" className="m-0 flex items-center gap-1.5 text-sm font-medium text-danger">
-                <TriangleAlert className="size-4" aria-hidden /> Enter a full email address, like name@example.com
-              </p>
+              <FieldError id="email-error">Enter a full email address, like name@example.com</FieldError>
             </div>
             <div className="grid gap-2">
               <Label htmlFor="role">Role</Label>
@@ -184,7 +188,17 @@ export function App() {
           </div>
         </Section>
 
-        <Section title="Tabs">
+        <Section title="Tabs and filters">
+          <Segmented
+            legend="Show projects"
+            options={[
+              { value: "open", label: "To do" },
+              { value: "done", label: "Done" },
+              { value: "all", label: "Everything" },
+            ]}
+            value={show}
+            onValueChange={setShow}
+          />
           <Tabs defaultValue="overview">
             <TabsList aria-label="Project sections">
               <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -202,7 +216,7 @@ export function App() {
             {[
               { t: "Brand refresh", b: <Badge variant="brand">Live</Badge>, i: "NB" },
               { t: "Mobile app", b: <Badge variant="yellow">Draft</Badge>, i: "MA" },
-              { t: "Old site", b: <Badge variant="danger">Blocked</Badge>, i: "OS" },
+              { t: "Old site", b: <StatusBadge status="danger">Blocked</StatusBadge>, i: "OS" },
             ].map((c) => (
               <Card key={c.t}>
                 <CardHeader>
@@ -231,7 +245,13 @@ export function App() {
             <Badge variant="yellow">Neon</Badge>
             <Badge variant="orange">Tangerine</Badge>
             <Badge variant="blue">Electric</Badge>
-            <Badge variant="danger">Error</Badge>
+          </div>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <StatusBadge status="success">Connected</StatusBadge>
+            <StatusBadge status="warning">Due Friday</StatusBadge>
+            <StatusBadge status="danger">Not syncing</StatusBadge>
+            <StatusBadge status="progress">In review</StatusBadge>
+            <StatusBadge status="closed">Cancelled</StatusBadge>
           </div>
         </Section>
 
@@ -256,6 +276,44 @@ export function App() {
                     </Button>
                   </DialogClose>
                 </DialogFooter>
+              </DialogContent>
+            </Dialog>
+
+            <Dialog open={editing} onOpenChange={setEditing}>
+              <DialogTrigger asChild>
+                <Button variant="outline">Edit event</Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Edit event</DialogTitle>
+                  <DialogDescription>Save stays in view while the fields scroll.</DialogDescription>
+                </DialogHeader>
+                {["Title", "Place", "Date", "Start time", "End time", "Bring"].map((l) => (
+                  <div key={l} className="grid gap-2">
+                    <Label htmlFor={`edit-${l}`}>{l}</Label>
+                    <Input id={`edit-${l}`} />
+                  </div>
+                ))}
+                <div className="grid gap-2">
+                  <Label htmlFor="edit-notes">Notes</Label>
+                  <Textarea id="edit-notes" />
+                </div>
+                <DeleteFooter
+                  what="event"
+                  onDelete={() => {
+                    setEditing(false)
+                    toast.success("Event deleted")
+                  }}
+                >
+                  <Button
+                    onClick={() => {
+                      setEditing(false)
+                      toast.success("Event saved")
+                    }}
+                  >
+                    Save changes
+                  </Button>
+                </DeleteFooter>
               </DialogContent>
             </Dialog>
 
@@ -339,7 +397,7 @@ export function App() {
                 <TableRow key={id}>
                   <TableCell className="font-medium">{id}</TableCell>
                   <TableCell>
-                    <Badge variant={s === "Overdue" ? "danger" : "default"}>{s}</Badge>
+                    {s === "Overdue" ? <StatusBadge status="warning">{s}</StatusBadge> : <Badge>{s}</Badge>}
                   </TableCell>
                   <TableCell className="text-right tabular-nums">{a}</TableCell>
                 </TableRow>

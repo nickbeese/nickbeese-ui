@@ -9,17 +9,20 @@ const u = (n) => `${BASE}/${n}.json`
 
 // name: [npm dependencies, other items it needs, description]
 const ui = {
-  button: [["radix-ui", "class-variance-authority"], [], "Ink, aqua, outline, ghost, danger and loud colour buttons. 44/56/68px."],
+  button: [["radix-ui", "class-variance-authority"], [], "Ink, aqua, outline, ghost, danger and loud colour buttons. 44px, plus a 68px hero size."],
   label: [["radix-ui"], [], "Form label."],
-  input: [[], [], "52px text input with 2px border and two-tone focus ring."],
+  input: [[], [], "44px text input with a thin border and a thin focus line."],
   textarea: [[], ["input"], "Auto-growing multi-line input."],
   select: [["radix-ui", "lucide-react"], ["input"], "Accessible select menu."],
+  "field-error": [["lucide-react"], [], "What's wrong with a field, with a warning triangle."],
   checkbox: [["radix-ui", "lucide-react"], [], "24px checkbox with indeterminate state."],
   "radio-group": [["radix-ui"], [], "Radio buttons."],
   switch: [["radix-ui"], [], "On/off switch."],
+  segmented: [[], [], "Pick one of a few options: bold with a dark line, never a solid fill."],
   tabs: [["radix-ui"], [], "Underlined tabs with keyboard support."],
   card: [[], [], "Content card."],
-  dialog: [["radix-ui", "lucide-react"], [], "Modal dialog with focus trap and 44px close button."],
+  dialog: [["radix-ui", "lucide-react"], [], "Centered panel with focus trap, 44px close button and main buttons that stay in view."],
+  "delete-footer": [["lucide-react"], ["button", "dialog"], "Panel buttons: Delete that asks first, and Save. Always in view."],
   "dropdown-menu": [["radix-ui", "lucide-react"], [], "Menu with items, checkboxes, radios and submenus."],
   tooltip: [["radix-ui"], [], "Hint on hover/focus (supplementary info only)."],
   sonner: [["sonner", "lucide-react"], [], "Toast notifications (call toast() from 'sonner')."],
@@ -31,7 +34,7 @@ const ui = {
 
 // Dashboard blocks (Dense by default). name: [npm deps, other items, description, extra lib items]
 const dashboard = {
-  "status-badge": [["lucide-react"], ["badge"], "Status with an icon and a word: success, warning, danger, progress, neutral.", []],
+  "status-badge": [["lucide-react"], [], "Status with an icon and a word: success, warning, danger, progress, neutral.", []],
   sparkline: [[], [], "Tiny trend line for stat tiles.", ["chart-utils"]],
   "stat-tile": [["lucide-react"], [], "Headline number: label, value, change, period. StatGrid lays tiles out.", []],
   "chart-card": [[], ["table"], "Frame for a chart: finding as title, legend, text summary, 'Show the data' table.", ["chart-utils"]],
