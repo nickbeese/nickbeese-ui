@@ -9,12 +9,12 @@ import { cn } from "@/lib/utils"
  *   Inside a stage band the text, border, link and focus tokens are re-pointed,
  *   so every component inside just works without per-element overrides.
  * - page: the normal page background.
- * - brand: aqua. One per page at most; text is always dark.
+ * - brand: a calm grey, one step deeper than the canvas.
  */
 const tones = {
   canvas: "bg-canvas text-foreground",
   stage:
-    "bg-stage text-stage-foreground [--foreground:var(--stage-foreground)] [--muted-foreground:var(--stage-muted)] [--border:var(--stage-muted)] [--border-strong:var(--stage-foreground)] [--brand-text:var(--brand)] [--primary:var(--stage-foreground)] [--primary-foreground:var(--stage)] [--primary-hover:var(--stage-muted)] [--focus-inner:var(--stage)] [--focus-outer:var(--stage-foreground)] [--canvas-card:var(--stage-card)]",
+    "bg-stage text-stage-foreground [--foreground:var(--stage-foreground)] [--muted-foreground:var(--stage-muted)] [--border:var(--stage-muted)] [--border-strong:var(--stage-foreground)] [--brand-text:var(--stage-foreground)] [--primary:var(--stage-foreground)] [--primary-foreground:var(--stage)] [--primary-hover:var(--stage-muted)] [--focus-inner:var(--stage)] [--focus-outer:var(--stage-foreground)] [--canvas-card:var(--stage-card)]",
   page: "bg-background text-foreground",
   brand:
     "bg-brand text-brand-foreground [--foreground:var(--brand-foreground)] [--muted-foreground:var(--brand-foreground)] [--border:var(--brand-foreground)] [--border-strong:var(--brand-foreground)] [--focus-inner:var(--brand)] [--focus-outer:var(--brand-foreground)]",

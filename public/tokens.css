@@ -15,10 +15,10 @@
   --primary: #111010;
   --primary-hover: #34302D;
   --primary-foreground: #FFFFFF;
-  --brand: #00DCC8;
-  --brand-hover: #00C4B2;
+  --brand: #E3DED8;
+  --brand-hover: #D5CFC8;
   --brand-foreground: #111010;
-  --brand-text: #00665D;
+  --brand-text: #111010;
   --danger: #B3261E;
   --danger-foreground: #FFFFFF;
   --success: #1A6B35;
@@ -115,10 +115,10 @@
   --primary: #F4F1EC;
   --primary-hover: #FFFFFF;
   --primary-foreground: #0E0D0D;
-  --brand: #00DCC8;
-  --brand-hover: #4DEBDA;
-  --brand-foreground: #0E0D0D;
-  --brand-text: #2EE0CF;
+  --brand: #3A3633;
+  --brand-hover: #4A4642;
+  --brand-foreground: #F4F1EC;
+  --brand-text: #F4F1EC;
   --danger: #FF8A7E;
   --danger-foreground: #0E0D0D;
   --success: #6FD08C;
@@ -159,10 +159,10 @@
     --primary: #F4F1EC;
     --primary-hover: #FFFFFF;
     --primary-foreground: #0E0D0D;
-    --brand: #00DCC8;
-    --brand-hover: #4DEBDA;
-    --brand-foreground: #0E0D0D;
-    --brand-text: #2EE0CF;
+    --brand: #3A3633;
+    --brand-hover: #4A4642;
+    --brand-foreground: #F4F1EC;
+    --brand-text: #F4F1EC;
     --danger: #FF8A7E;
     --danger-foreground: #0E0D0D;
     --success: #6FD08C;
@@ -237,7 +237,7 @@
   outline: 2px solid var(--focus-outer);
   outline-offset: -4px;
 }
-/* For bright fills (aqua, yellow, lime, orange): ink ring hugging the fill,
+/* For bright fills (yellow, lime, orange): ink ring hugging the fill,
    white halo outside in dark mode only. Keeps white away from yellow. */
 .focus-ring-bright {
   outline: 2px solid transparent;
@@ -264,7 +264,7 @@
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
-  a { color: var(--brand-text); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a { color: var(--brand-text); text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid transparent; }
   a:focus-visible { box-shadow: 0 0 0 2px var(--focus-inner), 0 0 0 4px var(--focus-outer); border-radius: 4px; }
   ::selection { background: var(--brand); color: var(--brand-foreground); }

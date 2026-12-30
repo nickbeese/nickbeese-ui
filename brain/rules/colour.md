@@ -4,7 +4,7 @@ Values live in `tokens/tokens.json`. Hard rules: BRAND-01 to BRAND-03, A11Y-01 t
 
 **COL-01 Ink is the main action colour.** Primary buttons are ink (near-black in light, off-white in dark). Calm by default.
 
-**COL-02 Aqua is the brand moment.** One key fill per view: a header band, the one hero button, selection. Text on aqua is dark. Aqua-coloured text uses `brand-text`.
+**COL-02 The brand is black and white.** Big areas are white, warm grey or ink. The `brand` fill is a calm grey. No aqua backgrounds: they were too loud. Links use `brand-text` (ink) and are always underlined. *Source:* Nick, 2026-12-30.
 
 **COL-03 The loud palette is a budget.** Lime, neon yellow, tangerine and electric blue appear as full-width bands, tags or a single loud button. One or two per view, never all at once. In Dense mode, at most one, and only for status or a highlight. *Source:* Constitution P7.
 
@@ -26,8 +26,8 @@ Values live in `tokens/tokens.json`. Hard rules: BRAND-01 to BRAND-03, A11Y-01 t
 |---|---|---|---|
 | background | foreground | 18.2:1 AAA | 17.2:1 AAA |
 | background | muted-foreground | 9.0:1 AAA | 8.8:1 AAA |
-| background | brand-text | 6.6:1 AA | 11.7:1 AAA |
-| brand (aqua) | brand-foreground | 10.9:1 AAA | 11.2:1 AAA |
+| background | brand-text | 18.2:1 AAA | 17.2:1 AAA |
+| brand (grey) | brand-foreground | 14.2:1 AAA | 10.6:1 AAA |
 | pop-yellow | ink | 17.3:1 AAA | 17.3:1 AAA |
 | pop-lime | ink | 14.4:1 AAA | 14.4:1 AAA |
 | pop-orange | ink | 6.6:1 AA | 6.6:1 AA |

@@ -78,7 +78,7 @@ npm run build      # checks types, rebuilds registry + demo
 
 ## Rules that matter
 
-- **Aqua `#00DCC8` is the brand.** Fill only, always with dark text. Ink (black/off-white) is the main button colour.
+- **The brand is black and white.** Warm greys for calm areas, ink (black/off-white) for main buttons. No aqua backgrounds.
 - **Never pair white with yellow.**
 - **Red is for errors only. Pink isn't used.**
 - **Focus rings:** thin: a 2px gap and a 2px ring, or one 2px line around a field. Never removed.

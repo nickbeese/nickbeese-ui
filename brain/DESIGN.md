@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: nickbeese-ui
-description: "Premium, bold, playful. Loud colour used with confidence, big type, soft rectangles, a very high accessibility bar."
+description: "Premium, bold, calm. Black and white, big type, soft rectangles, a very high accessibility bar."
 colors:
   light:
     background: "#FBFAF8"
@@ -16,10 +16,10 @@ colors:
     primary: "#111010"
     primary-hover: "#34302D"
     primary-foreground: "#FFFFFF"
-    brand: "#00DCC8"
-    brand-hover: "#00C4B2"
+    brand: "#E3DED8"
+    brand-hover: "#D5CFC8"
     brand-foreground: "#111010"
-    brand-text: "#00665D"
+    brand-text: "#111010"
     danger: "#B3261E"
     danger-foreground: "#FFFFFF"
     success: "#1A6B35"
@@ -49,10 +49,10 @@ colors:
     primary: "#F4F1EC"
     primary-hover: "#FFFFFF"
     primary-foreground: "#0E0D0D"
-    brand: "#00DCC8"
-    brand-hover: "#4DEBDA"
-    brand-foreground: "#0E0D0D"
-    brand-text: "#2EE0CF"
+    brand: "#3A3633"
+    brand-hover: "#4A4642"
+    brand-foreground: "#F4F1EC"
+    brand-text: "#F4F1EC"
     danger: "#FF8A7E"
     danger-foreground: "#0E0D0D"
     success: "#6FD08C"
@@ -153,7 +153,7 @@ dense:
 Nick's personal design system, used for every interface made for him. Premium, bold and playful, inspired by vanschneider.com, the New York Times, Apple, GOV.UK, Monocle and Soho House: editorial confidence with total clarity. The full rules, process and review kit live in `brain/` (start with `CONSTITUTION.md`). Accessibility is the floor: WCAG 2.2 AA always, AAA where it costs little.
 
 ## Colors
-Ink (near-black / off-white) is the main action colour. Aqua `#00DCC8` is the brand moment, used as a fill with dark text; aqua-coloured text uses `brand-text`. Loud colours (lime, neon yellow, tangerine, electric blue) are a budget: one or two per view, as bands, tags or a single loud button. Red is for errors only; success (green) and warning (amber) always come with an icon and a word. Charts use their own tested series order (deep aqua, electric blue, deep tangerine, violet). Pink is never used. **White never touches yellow.** Neutrals are warm. Light and dark themes are both designed.
+Ink (near-black / off-white) is the main action colour. The brand is black and white: big areas are white, warm grey or ink, and the `brand` fill is a calm grey `#E3DED8`. Links are ink and underlined. Loud colours (lime, neon yellow, tangerine, electric blue) are a budget: one or two per view, as bands, tags or a single loud button. Red is for errors only; success (green) and warning (amber) always come with an icon and a word. Charts use their own tested series order (deep aqua, electric blue, deep tangerine, violet). Pink is never used. **White never touches yellow.** Neutrals are warm. Light and dark themes are both designed.
 
 ## Typography
 Inter Tight for headings (700 to 800), Inter for body (16px / 1.55), Archivo 600 at 125% width in caps for labels, Instrument Serif italic for one or two accent words inside big headings. All free (OFL). Dense tools use a smaller scale: add `class="dense"` (see `brain/modes/dense.md`).
@@ -181,5 +181,5 @@ Plain with a playful edge. Plain when people are getting something done or fixin
 - Do keep one loud thing per view; don't scatter the palette.
 - Do write real copy; don't use lorem ipsum.
 - Do design every state (empty, loading, error, long text, 320px, dark).
-- Don't put white on yellow, aqua text on light backgrounds, or remove focus rings.
+- Don't put white on yellow, use aqua backgrounds, or remove focus rings.
 - Don't drift toward the anti-references: generic SaaS gradients, ad clutter, pale low-contrast UI, stock photos, dark patterns.

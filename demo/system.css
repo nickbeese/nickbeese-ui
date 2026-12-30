@@ -1,0 +1,21 @@
+/* The showcase page is strictly black and white, so status colours are drawn in ink here.
+   Every status still reads, because it always has an icon and a word (A11Y-09). */
+:root.mono,
+.mono .dark {
+  --danger: var(--foreground);
+  --danger-foreground: var(--background);
+  --success: var(--foreground);
+  --success-foreground: var(--background);
+  --warning: var(--foreground);
+  --warning-foreground: var(--background);
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* The one playful moment: a line draws itself through a finished item. */
+.strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1.5px;
+  transition: background-size 350ms cubic-bezier(.2,.7,.2,1), color 150ms;
+}
+.strike[data-done="true"] { background-size: 100% 1.5px; color: var(--muted-foreground); }
+@media (forced-colors: active) { .strike[data-done="true"] { text-decoration: line-through; } }

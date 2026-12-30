@@ -17,5 +17,5 @@ export default defineConfig({
       { find: "@/components/ui", replacement: r("registry/default/ui") },
     ],
   },
-  build: { outDir: r("dist"), emptyOutDir: true },
+  build: { outDir: r("dist"), emptyOutDir: true, rollupOptions: { input: [r("demo/index.html"), r("demo/system.html")] } },
 })

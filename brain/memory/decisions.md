@@ -4,6 +4,7 @@ Every accept or reject from Nick, newest first. One line each: date, decision, w
 
 | Date | Decision | Why / note | Became rule |
 |---|---|---|---|
+| 2026-12-30 | No loud aqua backgrounds: the brand fill is a calm grey, links are ink and underlined (draft, waiting for Nick's OK) | "I don't like the loud aqua backgrounds" | COL-02, BRAND-02 |
 | 2026-12-28 | Selected tabs and filters are bold with a dark line, never a solid ink fill | Filled options looked like buttons. Replaces the 18 December ink fill | A11Y-12, COL-09 |
 | 2026-12-28 | Thin focus: 2px gap + 2px ring, and one 2px line on fields | The 6px ring was heavy and reached the label above. Still meets WCAG 2.4.13 (AAA). Replaces 9 December | A11Y-04 |
 | 2026-12-28 | Buttons, drop lists and fields all 44px, never full width, thin outlines | A row of controls should line up | INT-14, LT-14, LT-16 |
