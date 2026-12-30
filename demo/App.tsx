@@ -73,8 +73,11 @@ export function App() {
             <i className="font-serif font-normal normal-case tracking-normal">components</i>
           </h1>
           <div className="flex flex-wrap gap-3">
-            <Button asChild variant="outline" className="border-brand-foreground text-brand-foreground hover:bg-brand-hover focus-visible:focus-ring-bright">
+            <Button asChild variant="outline">
               <a href="#/dashboard">See the dashboard kit</a>
+            </Button>
+            <Button asChild variant="outline">
+              <a href="./system.html">See the showcase</a>
             </Button>
             <Button variant="default" onClick={() => setDark((d) => !d)} aria-pressed={dark}>
               {dark ? <Sun aria-hidden /> : <Moon aria-hidden />}
@@ -240,7 +243,7 @@ export function App() {
           <div className="flex flex-wrap gap-2">
             <Badge>Default</Badge>
             <Badge variant="solid">Solid</Badge>
-            <Badge variant="brand">Aqua</Badge>
+            <Badge variant="brand">Brand</Badge>
             <Badge variant="lime">Lime</Badge>
             <Badge variant="yellow">Neon</Badge>
             <Badge variant="orange">Tangerine</Badge>

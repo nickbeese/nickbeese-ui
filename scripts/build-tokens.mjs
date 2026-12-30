@@ -102,7 +102,7 @@ const sharedCss = `
   outline: 2px solid var(--focus-outer);
   outline-offset: -4px;
 }
-/* For bright fills (aqua, yellow, lime, orange): ink ring hugging the fill,
+/* For bright fills (yellow, lime, orange): ink ring hugging the fill,
    white halo outside in dark mode only. Keeps white away from yellow. */
 @utility focus-ring-bright {
   outline: 2px solid transparent;
@@ -129,7 +129,7 @@ const sharedCss = `
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
-  a { color: var(--brand-text); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a { color: var(--brand-text); text-decoration-line: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
   :focus-visible { outline: 2px solid transparent; }
   a:focus-visible { box-shadow: ${ring}; border-radius: 4px; }
   ::selection { background: var(--brand); color: var(--brand-foreground); }

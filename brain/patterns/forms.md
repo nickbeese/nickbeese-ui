@@ -34,4 +34,4 @@ Adapted from the GOV.UK Design System (OGL v3.0). See README for attribution.
 - Save stays in view while the fields scroll (INT-15). Delete goes at the very bottom and asks first (INT-16).
 
 ## Confirmation
-- After submitting, show a confirmation with what happens next and any reference number, in a big aqua panel (brand moment).
+- After submitting, show a confirmation with what happens next and any reference number, in a calm grey panel.

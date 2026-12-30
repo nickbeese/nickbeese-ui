@@ -7,7 +7,7 @@
 | Type | display 64/96 caps for heroes, h1 40, body-lg 18 for long reading |
 | Buttons, drop lists, inputs | all 44px (INT-14); one 68px hero button may stand alone |
 | Spacing | generous: sections 96 to 160px apart on desktop, 64px on mobile |
-| Colour volume | aqua hero band plus one or two loud bands per page |
+| Colour volume | black, white and warm grey; loud colours only when the brief asks for them, one per page |
 | Motion | one considered moment per page (MO-03) |
 | Imagery | big, art-directed photography or illustration with a point of view |
 | Voice | the playful edge is on: headlines and empty states can have personality |

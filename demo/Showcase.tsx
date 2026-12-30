@@ -20,7 +20,7 @@ const career = [
   { name: "Hallmark", from: "2001", to: "2004" },
   { name: "BBC", from: "2004", to: "2014" },
   { name: "Prime Video", from: "2014", to: "2023" },
-  { name: "ID.me", from: "2023", to: "2026" },
+  { name: "IDMe", from: "2023", to: "2026" },
 ]
 
 export function Showcase() {
@@ -47,7 +47,7 @@ export function Showcase() {
 
       <main id="main">
         <Band tone="canvas" aria-labelledby="why">
-          <SectionHeader id="why" title="Why I joined ID.me" />
+          <SectionHeader id="why" title="Why I joined IDMe" />
           <ol className="m-0 grid list-none gap-5 p-0 md:grid-cols-3">
             {["Modernize", "Fix + lead accessibility", "Mentor and grow the team"].map((t, i) => (
               <li key={t}>
@@ -58,7 +58,7 @@ export function Showcase() {
               </li>
             ))}
           </ol>
-          <SectionFooter name="ID.me" />
+          <SectionFooter name="IDMe" />
         </Band>
 
         <ChapterDivider
@@ -69,7 +69,7 @@ export function Showcase() {
             { label: "What I did", value: "Cut 14 screens to 6, simplified the UX, and fixed devices and camera permissions" },
             { label: "Result", value: "Improved pass rates" },
           ]}
-          name="ID.me"
+          name="IDMe"
           label="Video selfie module"
         />
 
@@ -83,7 +83,7 @@ export function Showcase() {
               <BigNumber label="Accessibility training" value="823" unit="people trained" />
             </Card>
           </div>
-          <SectionFooter name="ID.me" label="Video selfie module" />
+          <SectionFooter name="IDMe" label="Video selfie module" />
         </Band>
 
         <Band tone="stage" aria-labelledby="atv">

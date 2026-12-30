@@ -9,7 +9,7 @@ const u = (n) => `${BASE}/${n}.json`
 
 // name: [npm dependencies, other items it needs, description]
 const ui = {
-  button: [["radix-ui", "class-variance-authority"], [], "Ink, aqua, outline, ghost, danger and loud colour buttons. 44px, plus a 68px hero size."],
+  button: [["radix-ui", "class-variance-authority"], [], "Ink, grey, outline, ghost, danger and loud colour buttons. 44px, plus a 68px hero size."],
   label: [["radix-ui"], [], "Form label."],
   input: [[], [], "44px text input with a thin border and a thin focus line."],
   textarea: [[], ["input"], "Auto-growing multi-line input."],
@@ -27,7 +27,7 @@ const ui = {
   tooltip: [["radix-ui"], [], "Hint on hover/focus (supplementary info only)."],
   sonner: [["sonner", "lucide-react"], [], "Toast notifications (call toast() from 'sonner')."],
   badge: [["radix-ui", "class-variance-authority"], [], "Tags in outline, solid and loud colours."],
-  avatar: [["radix-ui"], [], "Round avatar with aqua initials fallback."],
+  avatar: [["radix-ui"], [], "Round avatar with grey initials fallback."],
   table: [[], [], "Data table with caps headers and sideways scroll."],
   alert: [["class-variance-authority"], [], "Inline notice: default, brand, success, warning, danger."],
 }

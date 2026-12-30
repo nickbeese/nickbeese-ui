@@ -18,8 +18,8 @@ const buttonVariants = cva(
       variant: {
         /** Ink fill. The default, main action. */
         default: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        /** Aqua fill, dark label. The brand moment: use once per view. */
-        brand: "bg-brand text-brand-foreground hover:bg-brand-hover focus-visible:focus-ring-bright",
+        /** Calm grey fill, no outline. A quiet second action beside the ink button. */
+        brand: "bg-brand text-brand-foreground hover:bg-brand-hover",
         /** An outline with no fill, so the page or card shows through. */
         outline: "border-border-strong bg-transparent text-foreground hover:border-foreground hover:bg-foreground/5",
         ghost:
